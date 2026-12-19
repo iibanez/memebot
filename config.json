@@ -1,6 +1,6 @@
 {
-  "starting_cash_usd": 1000.0,
-  "position_size_usd": 50.0,
+  "starting_cash_usd": 200.0,
+  "position_size_usd": 20.0,
   "max_open_positions": 5,
   "loop_seconds": 60,
   "min_liquidity_usd": 25000,

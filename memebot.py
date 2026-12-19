@@ -29,8 +29,8 @@ TRADES_FILE = os.path.join(HERE, "trades.csv")
 CONFIG_FILE = os.path.join(HERE, "config.json")
 
 DEFAULT_CONFIG = {
-    "starting_cash_usd": 1000.0,
-    "position_size_usd": 50.0,      # cuánto "compra" por operación
+    "starting_cash_usd": 200.0,
+    "position_size_usd": 20.0,      # cuánto "compra" por operación
     "max_open_positions": 5,
     "loop_seconds": 60,
 
