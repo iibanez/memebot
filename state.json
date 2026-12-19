@@ -1,5 +1,5 @@
 {
-  "cash": 182.63747631839306,
+  "cash": 162.63747631839306,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -8,12 +8,26 @@
       "qty": 51225.37135733869,
       "cost_usd": 20.0,
       "opened_at": 1797711027.4245942,
-      "peak_price": 0.00039192900241372136,
+      "peak_price": 0.0004336537183219353,
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0003862,
-      "last_checked": 1797711326.3499095,
-      "last_liquidity": 43512.41
+      "last_checked": 1797711628.592067,
+      "last_liquidity": 46055.9
+    },
+    "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": {
+      "token": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "symbol": "SixM",
+      "entry_price": 0.00015590697210597366,
+      "qty": 127640.21859441602,
+      "cost_usd": 20.0,
+      "opened_at": 1797711628.592067,
+      "peak_price": 0.0001549,
+      "url": "https://dexscreener.com/solana/5juwcq5z7rzgxup6xt5cppvwyb1zxpjpoii5finl7kts",
+      "pair_address": "5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
+      "mkt_entry_price": 0.0001549,
+      "last_checked": 1797711628.592067,
+      "last_liquidity": 26652.66
     }
   },
   "cooldown": {
