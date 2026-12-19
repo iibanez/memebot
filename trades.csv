@@ -11,3 +11,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-19 19:25:22,SELL,Santa,EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump,0.0001348,15.64,-4.36,-21.78,stop loss -20.0%
 2026-12-19 20:10:27,BUY,BAWK,8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump,0.0003862,20.0,,,entry
 2026-12-19 20:20:28,BUY,SixM,HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump,0.0001549,20.0,,,entry
+2026-12-19 20:25:37,SELL,SixM,HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump,0.00015881984171095247,20.04,0.04,0.2,trailing +2.5%
