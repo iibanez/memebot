@@ -1,25 +1,11 @@
 {
-  "cash": 180.9029133088393,
-  "positions": {
-    "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": {
-      "token": "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8",
-      "symbol": "INUTILITY",
-      "entry_price": 0.0002465136681265026,
-      "qty": 80725.74697881653,
-      "cost_usd": 20.0,
-      "opened_at": 1797687322.2426698,
-      "peak_price": 0.00033847992364683624,
-      "url": "https://dexscreener.com/solana/djw3ggvvtvctebwjisr2j1gpjkkysnxvrymrqy7xwjmf",
-      "pair_address": "Djw3GgvvTvCTebWJiSR2J1gPJKkYSnXVrYmrQy7xWjmF",
-      "mkt_entry_price": 0.000245,
-      "last_checked": 1797689427.6319337,
-      "last_liquidity": 38327.96
-    }
-  },
+  "cash": 208.4533998665047,
+  "positions": {},
   "cooldown": {
-    "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351
+    "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
+    "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429
   },
-  "realized_pnl": 0.902913308839274,
-  "wins": 1,
+  "realized_pnl": 8.453399866504672,
+  "wins": 2,
   "losses": 0
 }
