@@ -16,3 +16,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-19 21:10:53,BUY,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.0004877,20.0,,,entry
 2026-12-19 21:30:32,SELL,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.00039016,15.66,-4.34,-21.7,stop loss -20.0%
 2026-12-19 23:10:25,BUY,BAWK,8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump,0.0002949,20.0,,,entry
+2026-12-19 23:25:22,BUY,CA,As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump,0.0001549,20.0,,,entry
