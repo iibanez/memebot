@@ -1,5 +1,5 @@
 {
-  "cash": 184.09478780813973,
+  "cash": 164.09478780813973,
   "positions": {
     "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": {
       "token": "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/azqvhqnywughxtsgbueptztnctq3q8ftwnmffwrcu6od",
       "pair_address": "AZQvhqNywuGhxTsgbueptztncTQ3Q8FTWnMffwrCu6od",
       "mkt_entry_price": 0.0001685,
-      "last_checked": 1797706540.9234385,
-      "last_liquidity": 28639.61
+      "last_checked": 1797706848.7860959,
+      "last_liquidity": 28358.0
+    },
+    "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": {
+      "token": "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump",
+      "symbol": "NR",
+      "entry_price": 0.0001574139861253311,
+      "qty": 126418.24586130396,
+      "cost_usd": 20.0,
+      "opened_at": 1797706848.7860959,
+      "peak_price": 0.0001564,
+      "url": "https://dexscreener.com/solana/8x66ij6x4s67jcuceuyafeokrswy4aqsvuj9dmfkxmug",
+      "pair_address": "8X66ij6x4s67JcuCEUyAFEokrsWy4aQSvuj9dmfkXmUG",
+      "mkt_entry_price": 0.0001564,
+      "last_checked": 1797706848.7860959,
+      "last_liquidity": 26967.13
     }
   },
   "cooldown": {
