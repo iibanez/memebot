@@ -1,6 +1,21 @@
 {
-  "cash": 204.09478780813973,
-  "positions": {},
+  "cash": 184.09478780813973,
+  "positions": {
+    "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": {
+      "token": "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump",
+      "symbol": "Santa",
+      "entry_price": 0.0001695715060255087,
+      "qty": 117354.62204957026,
+      "cost_usd": 20.0,
+      "opened_at": 1797705325.0673285,
+      "peak_price": 0.0001685,
+      "url": "https://dexscreener.com/solana/azqvhqnywughxtsgbueptztnctq3q8ftwnmffwrcu6od",
+      "pair_address": "AZQvhqNywuGhxTsgbueptztncTQ3Q8FTWnMffwrCu6od",
+      "mkt_entry_price": 0.0001685,
+      "last_checked": 1797705325.0673285,
+      "last_liquidity": 29431.54
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
