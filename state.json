@@ -1,19 +1,10 @@
 {
-  "cash": 180.0,
-  "positions": {
-    "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": {
-      "token": "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump",
-      "symbol": "SCLAUDE",
-      "entry_price": 0.00018518192301313958,
-      "qty": 107461.89301959022,
-      "cost_usd": 20.0,
-      "opened_at": 1797666960.2005355,
-      "peak_price": 0.000184,
-      "url": "https://dexscreener.com/solana/ew1q8hcf9eu9uwjzzvdjsz4qjtgbma1e8qm9h1bmji3a"
-    }
+  "cash": 200.9029133088393,
+  "positions": {},
+  "cooldown": {
+    "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351
   },
-  "cooldown": {},
-  "realized_pnl": 0.0,
-  "wins": 0,
+  "realized_pnl": 0.902913308839274,
+  "wins": 1,
   "losses": 0
 }

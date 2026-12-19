@@ -1,2 +1,3 @@
 time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-19 07:56:00,BUY,SCLAUDE,6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump,0.000184,20.0,,,entry
+2026-12-19 08:00:46,SELL,SCLAUDE,6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump,0.0001967426848320028,20.9,0.9,4.51,trailing +6.8%
