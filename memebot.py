@@ -158,6 +158,22 @@ class DexScreener:
                     out[p.token] = p
         return out
 
+    def candles(self, pair_address, since_ts, now):
+        """Velas de 1 minuto (ts, o, h, l, c) del token base, de la más vieja a la
+        más nueva, que empiezan después de since_ts. None si no hay datos."""
+        if not pair_address:
+            return None
+        n = min(1000, int((now - since_ts) / 60) + 3)
+        url = (f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pair_address}"
+               f"/ohlcv/minute?aggregate=1&limit={n}&currency=usd&token=base")
+        try:
+            rows = http_json(url)["data"]["attributes"]["ohlcv_list"]
+        except Exception as e:
+            log(f"aviso: velas de {pair_address[:8]} fallaron: {e}")
+            return None
+        start = (int(since_ts) // 60 + 1) * 60   # primera vela completa tras la revisión anterior
+        return sorted((r[0], r[1], r[2], r[3], r[4]) for r in rows if r[0] >= start)
+
 
 # ----------------------------------------------------------------------------
 # Estado de la cartera
@@ -172,6 +188,10 @@ class Position:
     opened_at: float
     peak_price: float
     url: str = ""
+    pair_address: str = ""
+    mkt_entry_price: float = 0.0   # precio de mercado al entrar (sin slippage)
+    last_checked: float = 0.0      # última vez que se revisaron las velas
+    last_liquidity: float = 0.0
 
 
 @dataclass
@@ -260,7 +280,9 @@ class Trader:
         self.s.cash -= size
         self.s.positions[p.token] = asdict(Position(
             token=p.token, symbol=p.symbol, entry_price=eff_price, qty=qty,
-            cost_usd=size, opened_at=now, peak_price=p.price_usd, url=p.url))
+            cost_usd=size, opened_at=now, peak_price=p.price_usd, url=p.url,
+            pair_address=p.pair_address, mkt_entry_price=p.price_usd,
+            last_checked=now, last_liquidity=p.liquidity_usd))
         log(f"COMPRA  {p.symbol:<10} ${size:.2f} @ {p.price_usd:.8g} "
             f"(slip {slip:.2f}%, liq ${p.liquidity_usd:,.0f}, h1 {p.change_h1:+.0f}%)")
         log_trade({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
@@ -270,10 +292,12 @@ class Trader:
         return True
 
     # -- ventas --
-    def close(self, mint, p: Pair, reason, now):
+    def close(self, mint, price, liquidity, reason, now, limit_order=False):
+        """limit_order=True: orden límite (take profit) → se llena al precio
+        pedido sin deslizamiento extra. Si no, es una venta a mercado."""
         pos = Position(**self.s.positions.pop(mint))
-        gross = pos.qty * p.price_usd
-        slip = slippage_pct(self.cfg, gross, p.liquidity_usd)
+        gross = pos.qty * price
+        slip = 0.0 if limit_order else slippage_pct(self.cfg, gross, liquidity)
         proceeds = gross * (1 - slip / 100) * (1 - self.cfg["fee_pct"] / 100)
         pnl = proceeds - pos.cost_usd
         pnl_pct = 100 * pnl / pos.cost_usd
@@ -285,39 +309,74 @@ class Trader:
         log(f"VENTA   {pos.symbol:<10} ${proceeds:.2f}  PnL {pnl:+.2f} ({pnl_pct:+.1f}%)  [{reason}]")
         log_trade({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
                    "side": "SELL", "symbol": pos.symbol, "token": mint,
-                   "price": p.price_usd, "usd": round(proceeds, 2),
+                   "price": price, "usd": round(proceeds, 2),
                    "pnl_usd": round(pnl, 2), "pnl_pct": round(pnl_pct, 2), "reason": reason})
 
-    def exit_reason(self, pos: Position, p: Pair, now):
-        cfg = self.cfg
-        # comparamos contra el precio de mercado de entrada (sin slippage) para las señales
-        mkt_entry = pos.entry_price / (1 + cfg["base_slippage_pct"] / 100)
-        chg = 100 * (p.price_usd / mkt_entry - 1)
-        from_peak = 100 * (p.price_usd / pos.peak_price - 1)
-        peak_gain = 100 * (pos.peak_price / mkt_entry - 1)
-        if p.liquidity_usd < cfg["min_liquidity_exit_usd"]:
-            return "liquidez desplomada"
-        if chg <= cfg["stop_loss_pct"]:
-            return f"stop loss {chg:+.1f}%"
-        if chg >= cfg["take_profit_pct"]:
-            return f"take profit {chg:+.1f}%"
-        if peak_gain >= cfg["trailing_activate_pct"] and from_peak <= -cfg["trailing_stop_pct"]:
-            return f"trailing {from_peak:+.1f}% desde máximo"
-        if (now - pos.opened_at) / 60 >= cfg["max_hold_minutes"]:
-            return f"tiempo máximo ({chg:+.1f}%)"
-        return None
+    def _mkt_entry(self, pos: Position):
+        return pos.mkt_entry_price or pos.entry_price / (1 + self.cfg["base_slippage_pct"] / 100)
+
+    def _levels(self, pos: Position, peak):
+        """Precios de las órdenes que tendríamos programadas en el exchange."""
+        cfg, e = self.cfg, self._mkt_entry(pos)
+        stop = e * (1 + cfg["stop_loss_pct"] / 100)
+        kind = "stop loss"
+        if peak >= e * (1 + cfg["trailing_activate_pct"] / 100):
+            trail = peak * (1 - cfg["trailing_stop_pct"] / 100)
+            if trail > stop:
+                stop, kind = trail, "trailing"
+        tp = e * (1 + cfg["take_profit_pct"] / 100)
+        return stop, kind, tp
+
+    def check_orders(self, pos: Position, candles):
+        """Recorre las velas en orden como lo haría el exchange.
+        Devuelve (precio, motivo, es_limite, peak) o (None, None, None, peak).
+        Si en una misma vela se tocan stop y take profit, se asume lo peor (stop)."""
+        e, peak = self._mkt_entry(pos), pos.peak_price
+        pct = lambda px: f"{100 * (px / e - 1):+.1f}%"
+        for ts, o, h, l, c in candles:
+            stop, kind, tp = self._levels(pos, peak)
+            if o <= stop:   # la vela abrió por debajo: hueco, se vende a la apertura
+                return o, f"{kind} con hueco {pct(o)}", False, peak
+            if l <= stop:
+                return stop, f"{kind} {pct(stop)}", False, peak
+            if o >= tp:     # abrió por encima: la orden límite se llena a la apertura
+                return o, f"take profit {pct(o)}", True, peak
+            if h >= tp:
+                return tp, f"take profit {pct(tp)}", True, peak
+            peak = max(peak, h)
+        return None, None, None, peak
 
     def manage_open(self, market, now):
+        cfg = self.cfg
         for mint in list(self.s.positions):
+            d = self.s.positions[mint]
+            pos = Position(**d)
             p = market.get(mint)
-            if p is None:
-                continue  # sin dato este ciclo; reintenta en el siguiente
-            pos = Position(**self.s.positions[mint])
-            if p.price_usd > pos.peak_price:
-                self.s.positions[mint]["peak_price"] = pos.peak_price = p.price_usd
-            reason = self.exit_reason(pos, p, now)
-            if reason:
-                self.close(mint, p, reason, now)
+            if p:
+                d["pair_address"] = pos.pair_address = pos.pair_address or p.pair_address
+                d["last_liquidity"] = p.liquidity_usd
+            liq = p.liquidity_usd if p else pos.last_liquidity
+
+            # 1) órdenes "programadas": se evalúan con las velas desde la última revisión
+            candles = self.feed.candles(pos.pair_address, pos.last_checked or pos.opened_at, now)
+            if candles is None and p:          # sin velas: usamos el precio actual
+                candles = [(now, p.price_usd, p.price_usd, p.price_usd, p.price_usd)]
+            if candles is None:
+                continue                        # sin ningún dato; reintenta luego
+            price, reason, is_limit, peak = self.check_orders(pos, candles)
+            d["peak_price"], d["last_checked"] = peak, now
+            if price is not None:
+                self.close(mint, price, liq, reason, now, limit_order=is_limit)
+                continue
+
+            # 2) salidas que decide el bot en cada revisión (venta a mercado)
+            if not p:
+                continue
+            chg = 100 * (p.price_usd / self._mkt_entry(pos) - 1)
+            if p.liquidity_usd < cfg["min_liquidity_exit_usd"]:
+                self.close(mint, p.price_usd, liq, "liquidez desplomada", now)
+            elif (now - pos.opened_at) / 60 >= cfg["max_hold_minutes"]:
+                self.close(mint, p.price_usd, liq, f"tiempo máximo ({chg:+.1f}%)", now)
 
     def step(self, now=None):
         now = now or time.time()
@@ -375,6 +434,9 @@ class FakeFeed:
 
     def candidate_tokens(self):
         return list(self.tokens)
+
+    def candles(self, pair_address, since_ts, now):
+        return None
 
     def best_pairs(self, mints):
         out = {}
