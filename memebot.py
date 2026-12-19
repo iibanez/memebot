@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""
+memebot — paper trading de memecoins en Solana.
+
+Usa precios reales de DexScreener (con GeckoTerminal como respaldo para
+tokens en tendencia) pero dinero FICTICIO. Nunca firma ni envía transacciones.
+
+Uso:
+  python3 memebot.py run            # bucle continuo (Ctrl+C para parar)
+  python3 memebot.py run --once     # un solo ciclo de escaneo + gestión
+  python3 memebot.py scan           # solo muestra candidatos, no opera
+  python3 memebot.py report         # estado de la cartera y estadísticas
+  python3 memebot.py reset          # reinicia la cartera
+  python3 memebot.py demo           # simulación offline con datos sintéticos
+"""
+import argparse
+import csv
+import json
+import os
+import random
+import sys
+import time
+import urllib.request
+from dataclasses import dataclass, asdict, field
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(HERE, "state.json")
+TRADES_FILE = os.path.join(HERE, "trades.csv")
+CONFIG_FILE = os.path.join(HERE, "config.json")
+
+DEFAULT_CONFIG = {
+    "starting_cash_usd": 1000.0,
+    "position_size_usd": 50.0,      # cuánto "compra" por operación
+    "max_open_positions": 5,
+    "loop_seconds": 60,
+
+    # --- filtros de entrada (anti-basura / anti-rug básicos) ---
+    "min_liquidity_usd": 25000,
+    "max_fdv_usd": 20_000_000,
+    "min_age_minutes": 30,          # evita los primeros minutos (snipers / rugs)
+    "max_age_hours": 72,
+    "min_volume_h1_usd": 20000,
+    "min_txns_h1": 150,
+    "min_buy_sell_ratio_h1": 1.15,  # más compras que ventas en la última hora
+    "min_change_m5_pct": 2.0,       # momentum de corto plazo
+    "min_change_h1_pct": 5.0,
+    "max_change_h1_pct": 150.0,     # no comprar velas ya verticales
+    "cooldown_minutes": 120,        # no recomprar un token recién cerrado
+
+    # --- salidas ---
+    "take_profit_pct": 40.0,
+    "stop_loss_pct": -20.0,
+    "trailing_stop_pct": 15.0,      # se activa al superar trailing_activate_pct
+    "trailing_activate_pct": 20.0,
+    "max_hold_minutes": 240,
+    "min_liquidity_exit_usd": 10000,  # si la liquidez se desploma, salir
+
+    # --- costes simulados ---
+    "fee_pct": 0.5,                 # comisión DEX + priority fee aprox., por lado
+    "base_slippage_pct": 0.5,       # deslizamiento mínimo por lado
+}
+
+
+# ----------------------------------------------------------------------------
+# Datos
+# ----------------------------------------------------------------------------
+UA = {"User-Agent": "memebot-paper/1.0", "Accept": "application/json"}
+
+
+def http_json(url, timeout=15):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+
+@dataclass
+class Pair:
+    token: str          # mint del token base
+    symbol: str
+    pair_address: str
+    price_usd: float
+    liquidity_usd: float
+    fdv_usd: float
+    age_minutes: float
+    volume_h1: float
+    buys_h1: int
+    sells_h1: int
+    change_m5: float
+    change_h1: float
+    url: str = ""
+
+
+def _parse_dexscreener_pair(p):
+    try:
+        if p.get("chainId") != "solana":
+            return None
+        created = p.get("pairCreatedAt") or 0
+        age = (time.time() * 1000 - created) / 60000 if created else 1e9
+        tx = (p.get("txns") or {}).get("h1") or {}
+        pc = p.get("priceChange") or {}
+        return Pair(
+            token=p["baseToken"]["address"],
+            symbol=p["baseToken"].get("symbol", "?"),
+            pair_address=p["pairAddress"],
+            price_usd=float(p.get("priceUsd") or 0),
+            liquidity_usd=float((p.get("liquidity") or {}).get("usd") or 0),
+            fdv_usd=float(p.get("fdv") or p.get("marketCap") or 0),
+            age_minutes=age,
+            volume_h1=float((p.get("volume") or {}).get("h1") or 0),
+            buys_h1=int(tx.get("buys") or 0),
+            sells_h1=int(tx.get("sells") or 0),
+            change_m5=float(pc.get("m5") or 0),
+            change_h1=float(pc.get("h1") or 0),
+            url=p.get("url", ""),
+        )
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+class DexScreener:
+    BASE = "https://api.dexscreener.com"
+
+    def candidate_tokens(self):
+        """Mints de Solana con actividad reciente (perfiles nuevos + boosts)."""
+        mints = []
+        for path in ("/token-profiles/latest/v1",
+                     "/token-boosts/latest/v1",
+                     "/token-boosts/top/v1"):
+            try:
+                for item in http_json(self.BASE + path):
+                    if item.get("chainId") == "solana":
+                        mints.append(item["tokenAddress"])
+            except Exception as e:
+                log(f"aviso: DexScreener {path} falló: {e}")
+        # respaldo: pools en tendencia de GeckoTerminal
+        try:
+            gt = http_json("https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1")
+            for pool in gt.get("data", []):
+                base = pool["relationships"]["base_token"]["data"]["id"]  # "solana_<mint>"
+                mints.append(base.split("_", 1)[1])
+        except Exception as e:
+            log(f"aviso: GeckoTerminal falló: {e}")
+        return list(dict.fromkeys(mints))  # sin duplicados, en orden
+
+    def best_pairs(self, mints):
+        """Devuelve {mint: Pair} con el par de mayor liquidez de cada token."""
+        out = {}
+        for i in range(0, len(mints), 30):  # el endpoint acepta hasta 30
+            chunk = ",".join(mints[i:i + 30])
+            try:
+                pairs = http_json(f"{self.BASE}/tokens/v1/solana/{chunk}")
+            except Exception as e:
+                log(f"aviso: DexScreener tokens falló: {e}")
+                continue
+            for raw in pairs:
+                p = _parse_dexscreener_pair(raw)
+                if p and (p.token not in out or p.liquidity_usd > out[p.token].liquidity_usd):
+                    out[p.token] = p
+        return out
+
+
+# ----------------------------------------------------------------------------
+# Estado de la cartera
+# ----------------------------------------------------------------------------
+@dataclass
+class Position:
+    token: str
+    symbol: str
+    entry_price: float      # precio efectivo pagado (incluye slippage)
+    qty: float
+    cost_usd: float         # USD gastados incluyendo comisiones
+    opened_at: float
+    peak_price: float
+    url: str = ""
+
+
+@dataclass
+class State:
+    cash: float
+    positions: dict = field(default_factory=dict)   # mint -> Position (dict)
+    cooldown: dict = field(default_factory=dict)    # mint -> timestamp de cierre
+    realized_pnl: float = 0.0
+    wins: int = 0
+    losses: int = 0
+
+    @classmethod
+    def load(cls, cfg):
+        if os.path.exists(STATE_FILE):
+            with open(STATE_FILE) as f:
+                return cls(**json.load(f))
+        return cls(cash=cfg["starting_cash_usd"])
+
+    def save(self):
+        tmp = STATE_FILE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(asdict(self), f, indent=2)
+        os.replace(tmp, STATE_FILE)
+
+
+def log_trade(row):
+    new = not os.path.exists(TRADES_FILE)
+    with open(TRADES_FILE, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(row.keys()))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def log(msg):
+    print(time.strftime("%H:%M:%S"), msg, flush=True)
+
+
+# ----------------------------------------------------------------------------
+# Simulación de ejecución
+# ----------------------------------------------------------------------------
+def slippage_pct(cfg, size_usd, liquidity_usd):
+    """Deslizamiento base + impacto de precio aproximado de un AMM x*y=k."""
+    impact = 100 * size_usd / max(liquidity_usd / 2, 1)  # la mitad del pool es el lado cotizado
+    return cfg["base_slippage_pct"] + impact
+
+
+def entry_reasons(cfg, p: Pair):
+    """Lista de motivos por los que NO se compra (vacía = pasa el filtro)."""
+    r = []
+    if p.price_usd <= 0: r.append("sin precio")
+    if p.liquidity_usd < cfg["min_liquidity_usd"]: r.append(f"liq ${p.liquidity_usd:,.0f}")
+    if p.fdv_usd > cfg["max_fdv_usd"]: r.append(f"fdv ${p.fdv_usd:,.0f}")
+    if p.age_minutes < cfg["min_age_minutes"]: r.append(f"muy nuevo {p.age_minutes:.0f}m")
+    if p.age_minutes > cfg["max_age_hours"] * 60: r.append("muy viejo")
+    if p.volume_h1 < cfg["min_volume_h1_usd"]: r.append(f"vol1h ${p.volume_h1:,.0f}")
+    if p.buys_h1 + p.sells_h1 < cfg["min_txns_h1"]: r.append(f"txns {p.buys_h1 + p.sells_h1}")
+    ratio = p.buys_h1 / max(p.sells_h1, 1)
+    if ratio < cfg["min_buy_sell_ratio_h1"]: r.append(f"b/s {ratio:.2f}")
+    if p.change_m5 < cfg["min_change_m5_pct"]: r.append(f"m5 {p.change_m5:+.1f}%")
+    if not (cfg["min_change_h1_pct"] <= p.change_h1 <= cfg["max_change_h1_pct"]):
+        r.append(f"h1 {p.change_h1:+.1f}%")
+    return r
+
+
+def score(p: Pair):
+    """Ranking simple: presión compradora * momentum, ponderado por liquidez."""
+    ratio = p.buys_h1 / max(p.sells_h1, 1)
+    return ratio * (p.change_m5 + p.change_h1 / 4) * (p.liquidity_usd ** 0.25)
+
+
+class Trader:
+    def __init__(self, cfg, state: State, feed):
+        self.cfg, self.s, self.feed = cfg, state, feed
+
+    # -- compras --
+    def try_open(self, p: Pair, now):
+        cfg = self.cfg
+        size = min(cfg["position_size_usd"], self.s.cash)
+        if size < 1:
+            return False
+        slip = slippage_pct(cfg, size, p.liquidity_usd)
+        fee = size * cfg["fee_pct"] / 100
+        eff_price = p.price_usd * (1 + slip / 100)
+        qty = (size - fee) / eff_price
+        self.s.cash -= size
+        self.s.positions[p.token] = asdict(Position(
+            token=p.token, symbol=p.symbol, entry_price=eff_price, qty=qty,
+            cost_usd=size, opened_at=now, peak_price=p.price_usd, url=p.url))
+        log(f"COMPRA  {p.symbol:<10} ${size:.2f} @ {p.price_usd:.8g} "
+            f"(slip {slip:.2f}%, liq ${p.liquidity_usd:,.0f}, h1 {p.change_h1:+.0f}%)")
+        log_trade({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
+                   "side": "BUY", "symbol": p.symbol, "token": p.token,
+                   "price": p.price_usd, "usd": round(size, 2), "pnl_usd": "", "pnl_pct": "",
+                   "reason": "entry"})
+        return True
+
+    # -- ventas --
+    def close(self, mint, p: Pair, reason, now):
+        pos = Position(**self.s.positions.pop(mint))
+        gross = pos.qty * p.price_usd
+        slip = slippage_pct(self.cfg, gross, p.liquidity_usd)
+        proceeds = gross * (1 - slip / 100) * (1 - self.cfg["fee_pct"] / 100)
+        pnl = proceeds - pos.cost_usd
+        pnl_pct = 100 * pnl / pos.cost_usd
+        self.s.cash += proceeds
+        self.s.realized_pnl += pnl
+        self.s.cooldown[mint] = now
+        if pnl >= 0: self.s.wins += 1
+        else: self.s.losses += 1
+        log(f"VENTA   {pos.symbol:<10} ${proceeds:.2f}  PnL {pnl:+.2f} ({pnl_pct:+.1f}%)  [{reason}]")
+        log_trade({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
+                   "side": "SELL", "symbol": pos.symbol, "token": mint,
+                   "price": p.price_usd, "usd": round(proceeds, 2),
+                   "pnl_usd": round(pnl, 2), "pnl_pct": round(pnl_pct, 2), "reason": reason})
+
+    def exit_reason(self, pos: Position, p: Pair, now):
+        cfg = self.cfg
+        # comparamos contra el precio de mercado de entrada (sin slippage) para las señales
+        mkt_entry = pos.entry_price / (1 + cfg["base_slippage_pct"] / 100)
+        chg = 100 * (p.price_usd / mkt_entry - 1)
+        from_peak = 100 * (p.price_usd / pos.peak_price - 1)
+        peak_gain = 100 * (pos.peak_price / mkt_entry - 1)
+        if p.liquidity_usd < cfg["min_liquidity_exit_usd"]:
+            return "liquidez desplomada"
+        if chg <= cfg["stop_loss_pct"]:
+            return f"stop loss {chg:+.1f}%"
+        if chg >= cfg["take_profit_pct"]:
+            return f"take profit {chg:+.1f}%"
+        if peak_gain >= cfg["trailing_activate_pct"] and from_peak <= -cfg["trailing_stop_pct"]:
+            return f"trailing {from_peak:+.1f}% desde máximo"
+        if (now - pos.opened_at) / 60 >= cfg["max_hold_minutes"]:
+            return f"tiempo máximo ({chg:+.1f}%)"
+        return None
+
+    def manage_open(self, market, now):
+        for mint in list(self.s.positions):
+            p = market.get(mint)
+            if p is None:
+                continue  # sin dato este ciclo; reintenta en el siguiente
+            pos = Position(**self.s.positions[mint])
+            if p.price_usd > pos.peak_price:
+                self.s.positions[mint]["peak_price"] = pos.peak_price = p.price_usd
+            reason = self.exit_reason(pos, p, now)
+            if reason:
+                self.close(mint, p, reason, now)
+
+    def step(self, now=None):
+        now = now or time.time()
+        cfg = self.cfg
+        mints = self.feed.candidate_tokens()
+        mints = list(dict.fromkeys(list(self.s.positions) + mints))
+        market = self.feed.best_pairs(mints)
+
+        self.manage_open(market, now)
+
+        cands = []
+        for mint, p in market.items():
+            if mint in self.s.positions:
+                continue
+            if now - self.s.cooldown.get(mint, 0) < cfg["cooldown_minutes"] * 60:
+                continue
+            if not entry_reasons(cfg, p):
+                cands.append(p)
+        cands.sort(key=score, reverse=True)
+        for p in cands:
+            if len(self.s.positions) >= cfg["max_open_positions"]:
+                break
+            self.try_open(p, now)
+
+        self.s.save()
+        eq = self.equity(market)
+        log(f"ciclo: {len(market)} tokens vistos, {len(cands)} pasan filtro, "
+            f"{len(self.s.positions)} abiertas | caja ${self.s.cash:.2f} | equity ~${eq:.2f}")
+        return market
+
+    def equity(self, market):
+        eq = self.s.cash
+        for mint, d in self.s.positions.items():
+            p = market.get(mint)
+            eq += d["qty"] * p.price_usd if p else d["cost_usd"]
+        return eq
+
+
+# ----------------------------------------------------------------------------
+# Feed sintético para el modo demo (sin red)
+# ----------------------------------------------------------------------------
+class FakeFeed:
+    def __init__(self, n=40, seed=7):
+        rnd = random.Random(seed)
+        self.rnd = rnd
+        self.tokens = {}
+        for i in range(n):
+            mint = f"FAKE{i:03d}"
+            self.tokens[mint] = {
+                "symbol": f"MEME{i}", "price": 10 ** rnd.uniform(-6, -2),
+                "liq": rnd.uniform(5e3, 3e5), "age": rnd.uniform(5, 3000),
+                "drift": rnd.gauss(0, 0.01), "rug": rnd.random() < 0.15,
+                "hist": [],
+            }
+
+    def candidate_tokens(self):
+        return list(self.tokens)
+
+    def best_pairs(self, mints):
+        out = {}
+        for m in mints:
+            t = self.tokens[m]
+            t["age"] += 1
+            shock = self.rnd.gauss(t["drift"], 0.06)
+            if t["rug"] and self.rnd.random() < 0.03:
+                shock, t["liq"] = -0.9, t["liq"] * 0.05
+            t["price"] *= max(0.01, 1 + shock)
+            t["liq"] *= 1 + shock / 3
+            t["hist"].append(t["price"])
+            h = t["hist"]
+            m5 = 100 * (h[-1] / h[-6] - 1) if len(h) > 5 else 0
+            h1 = 100 * (h[-1] / h[-61] - 1) if len(h) > 60 else m5 * 3
+            vol = t["liq"] * self.rnd.uniform(0.2, 2)
+            buys = int(self.rnd.uniform(50, 600) * (1.3 if m5 > 0 else 0.8))
+            sells = int(self.rnd.uniform(50, 600))
+            out[m] = Pair(m, t["symbol"], m, t["price"], t["liq"], t["liq"] * 8,
+                          t["age"], vol, buys, sells, m5, h1)
+        return out
+
+
+# ----------------------------------------------------------------------------
+# CLI
+# ----------------------------------------------------------------------------
+def load_config():
+    cfg = dict(DEFAULT_CONFIG)
+    if os.path.exists(CONFIG_FILE):
+        with open(CONFIG_FILE) as f:
+            cfg.update(json.load(f))
+    else:
+        with open(CONFIG_FILE, "w") as f:
+            json.dump(DEFAULT_CONFIG, f, indent=2)
+    return cfg
+
+
+def cmd_report(cfg):
+    s = State.load(cfg)
+    total = s.wins + s.losses
+    print(f"Caja:           ${s.cash:,.2f}")
+    print(f"PnL realizado:  ${s.realized_pnl:+,.2f}  "
+          f"({100 * s.realized_pnl / cfg['starting_cash_usd']:+.1f}% sobre ${cfg['starting_cash_usd']:,.0f})")
+    print(f"Operaciones:    {total}  |  ganadoras {s.wins}  perdedoras {s.losses}"
+          + (f"  |  win rate {100 * s.wins / total:.0f}%" if total else ""))
+    print(f"Abiertas:       {len(s.positions)}")
+    for d in s.positions.values():
+        mins = (time.time() - d["opened_at"]) / 60
+        print(f"  - {d['symbol']:<10} costo ${d['cost_usd']:.2f}  hace {mins:.0f} min  {d['url']}")
+
+
+def cmd_scan(cfg):
+    feed = DexScreener()
+    market = feed.best_pairs(feed.candidate_tokens())
+    rows = sorted(market.values(), key=score, reverse=True)
+    print(f"{len(rows)} tokens de Solana con datos\n")
+    print(f"{'SYM':<10}{'precio':>13}{'liq':>11}{'edad':>7}{'m5%':>7}{'h1%':>8}{'b/s':>6}  resultado")
+    for p in rows[:40]:
+        why = entry_reasons(cfg, p)
+        print(f"{p.symbol[:9]:<10}{p.price_usd:>13.6g}{p.liquidity_usd/1e3:>10.0f}k"
+              f"{p.age_minutes/60:>6.0f}h{p.change_m5:>7.1f}{p.change_h1:>8.1f}"
+              f"{p.buys_h1/max(p.sells_h1,1):>6.2f}  {'✅ COMPRA' if not why else ', '.join(why)}")
+
+
+def cmd_demo(cfg, steps):
+    global STATE_FILE, TRADES_FILE
+    STATE_FILE = os.path.join(HERE, "demo_state.json")
+    TRADES_FILE = os.path.join(HERE, "demo_trades.csv")
+    for f in (STATE_FILE, TRADES_FILE):
+        if os.path.exists(f):
+            os.remove(f)
+    s = State(cash=cfg["starting_cash_usd"])
+    t = Trader(cfg, s, FakeFeed())
+    now = time.time()
+    market = {}
+    for i in range(steps):
+        market = t.step(now + i * 60)  # cada paso = 1 minuto simulado
+    total = s.wins + s.losses
+    print(f"\nDEMO ({steps} min simulados, datos FALSOS): equity ${t.equity(market):.2f}, "
+          f"PnL realizado ${s.realized_pnl:+.2f}, {total} cierres, "
+          f"win rate {100 * s.wins / total:.0f}%" if total else "\nDEMO: sin cierres")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Paper trading de memecoins en Solana")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run"); r.add_argument("--once", action="store_true")
+    sub.add_parser("scan"); sub.add_parser("report"); sub.add_parser("reset")
+    d = sub.add_parser("demo"); d.add_argument("--steps", type=int, default=300)
+    a = ap.parse_args()
+    cfg = load_config()
+
+    if a.cmd == "report":
+        return cmd_report(cfg)
+    if a.cmd == "scan":
+        return cmd_scan(cfg)
+    if a.cmd == "demo":
+        return cmd_demo(cfg, a.steps)
+    if a.cmd == "reset":
+        for f in (STATE_FILE, TRADES_FILE):
+            if os.path.exists(f):
+                os.remove(f)
+        return print("Cartera reiniciada.")
+
+    trader = Trader(cfg, State.load(cfg), DexScreener())
+    log("PAPER TRADING — dinero ficticio, precios reales. Ctrl+C para parar.")
+    while True:
+        try:
+            trader.step()
+        except Exception as e:
+            log(f"error en ciclo: {e}")
+        if a.once:
+            break
+        try:
+            time.sleep(cfg["loop_seconds"])
+        except KeyboardInterrupt:
+            break
+    cmd_report(cfg)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

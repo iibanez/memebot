@@ -1,0 +1,4 @@
+__pycache__/
+demo_state.json
+demo_trades.csv
+*.tmp

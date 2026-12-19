@@ -1,0 +1,34 @@
+name: paper-trade
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # cada 5 min (GitHub puede retrasarlo)
+  workflow_dispatch: {}      # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trade        # nunca dos ciclos a la vez
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ciclo de paper trading
+        run: python3 memebot.py run --once
+      - name: Guardar cartera
+        run: |
+          git config user.name "memebot"
+          git config user.email "memebot@users.noreply.github.com"
+          git add -f state.json trades.csv 2>/dev/null || true
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "ciclo $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -X theirs || true
+          git push
