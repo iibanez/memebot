@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-19 20:05 UTC_
+_Actualizado: 2026-12-19 20:10 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$202.64** (+1.3%) |
-| Caja disponible | $202.64 |
+| **Valor total (equity)** | **$202.42** (+1.2%) |
+| Caja disponible | $182.64 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+2.64 |
 | Operaciones cerradas | 5 (ganadoras 3, perdedoras 2, win rate 60%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.78 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-19 20:10:27 | BUY | BAWK | $20.0 |  | entry |
 | 2026-12-19 19:25:22 | SELL | Santa | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-19 19:05:22 | SELL | NR | $22.9 | +2.90 (+14.5%) | trailing +17.2% |
 | 2026-12-19 19:00:48 | BUY | NR | $20.0 |  | entry |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-19 14:15:25 | SELL | INUTILITY | $27.55 | +7.55 (+37.8%) | take profit +40.0% |
 | 2026-12-19 13:35:22 | BUY | INUTILITY | $20.0 |  | entry |
 | 2026-12-19 08:00:46 | SELL | SCLAUDE | $20.9 | +0.90 (+4.5%) | trailing +6.8% |
-| 2026-12-19 07:56:00 | BUY | SCLAUDE | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
