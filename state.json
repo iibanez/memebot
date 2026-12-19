@@ -1,29 +1,15 @@
 {
-  "cash": 182.67847123873455,
-  "positions": {
-    "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
-      "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
-      "symbol": "BAWK",
-      "entry_price": 0.00038847937013831074,
-      "qty": 51225.37135733869,
-      "cost_usd": 20.0,
-      "opened_at": 1797711027.4245942,
-      "peak_price": 0.000456427277968597,
-      "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
-      "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
-      "mkt_entry_price": 0.0003862,
-      "last_checked": 1797713724.9110558,
-      "last_liquidity": 40968.02
-    }
-  },
+  "cash": 198.3349112732123,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
     "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": 1797708322.2532544,
     "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": 1797707122.6563194,
-    "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": 1797711937.3690631
+    "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": 1797711937.3690631,
+    "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": 1797714053.3197696
   },
-  "realized_pnl": 2.678471238734499,
+  "realized_pnl": -1.665088726787733,
   "wins": 4,
-  "losses": 2
+  "losses": 3
 }
