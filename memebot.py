@@ -226,6 +226,44 @@ def log_trade(row):
         w.writerow(row)
 
 
+def write_summary(cfg, s, market, equity, now):
+    """SALDO.md: resumen legible que GitHub muestra directamente."""
+    start = cfg["starting_cash_usd"]
+    total = s.wins + s.losses
+    L = [f"# Saldo (paper trading — dinero ficticio)", "",
+         f"_Actualizado: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now))}_", "",
+         "| | |", "|---|---|",
+         f"| **Valor total (equity)** | **${equity:,.2f}** ({100 * (equity / start - 1):+.1f}%) |",
+         f"| Caja disponible | ${s.cash:,.2f} |",
+         f"| Saldo inicial | ${start:,.2f} |",
+         f"| PnL realizado | ${s.realized_pnl:+,.2f} |",
+         f"| Operaciones cerradas | {total} (ganadoras {s.wins}, perdedoras {s.losses}"
+         + (f", win rate {100 * s.wins / total:.0f}%)" if total else ")") + " |", ""]
+    L += ["## Posiciones abiertas", ""]
+    if s.positions:
+        L += ["| Token | Invertido | Valor actual | PnL | Abierta hace |", "|---|---|---|---|---|"]
+        for mint, d in s.positions.items():
+            p = market.get(mint)
+            val = d["qty"] * p.price_usd if p else d["cost_usd"]
+            L.append(f"| [{d['symbol']}]({d['url']}) | ${d['cost_usd']:.2f} | ${val:.2f} | "
+                     f"{100 * (val / d['cost_usd'] - 1):+.1f}% | {(now - d['opened_at']) / 60:.0f} min |")
+    else:
+        L.append("Ninguna.")
+    L += ["", "## Últimas operaciones", ""]
+    if os.path.exists(TRADES_FILE):
+        with open(TRADES_FILE) as f:
+            rows = list(csv.DictReader(f))[-10:][::-1]
+        L += ["| Hora (UTC) | Lado | Token | USD | PnL | Motivo |", "|---|---|---|---|---|---|"]
+        for r in rows:
+            pnl = f"{float(r['pnl_usd']):+.2f} ({float(r['pnl_pct']):+.1f}%)" if r["pnl_usd"] else ""
+            L.append(f"| {r['time']} | {r['side']} | {r['symbol']} | ${r['usd']} | {pnl} | {r['reason']} |")
+    else:
+        L.append("Todavía no hay operaciones.")
+    L += ["", "Historial completo: [trades.csv](trades.csv)", ""]
+    with open(os.path.join(HERE, "SALDO.md"), "w") as f:
+        f.write("\n".join(L))
+
+
 def log(msg):
     print(time.strftime("%H:%M:%S"), msg, flush=True)
 
@@ -266,6 +304,7 @@ def score(p: Pair):
 class Trader:
     def __init__(self, cfg, state: State, feed):
         self.cfg, self.s, self.feed = cfg, state, feed
+        self.write_summary = not isinstance(feed, FakeFeed)
 
     # -- compras --
     def try_open(self, p: Pair, now):
@@ -403,6 +442,8 @@ class Trader:
 
         self.s.save()
         eq = self.equity(market)
+        if self.write_summary:
+            write_summary(self.cfg, self.s, market, eq, now)
         log(f"ciclo: {len(market)} tokens vistos, {len(cands)} pasan filtro, "
             f"{len(self.s.positions)} abiertas | caja ${self.s.cash:.2f} | equity ~${eq:.2f}")
         return market
