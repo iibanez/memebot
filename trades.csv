@@ -4,3 +4,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-19 13:35:22,BUY,INUTILITY,595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8,0.000245,20.0,,,entry
 2026-12-19 14:15:25,SELL,INUTILITY,595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8,0.000343,27.55,7.55,37.75,take profit +40.0%
 2026-12-19 16:20:27,BUY,Santa,EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump,0.0001436,20.0,,,entry
+2026-12-19 16:30:33,SELL,Santa,EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump,0.00011488,15.64,-4.36,-21.79,stop loss -20.0%
