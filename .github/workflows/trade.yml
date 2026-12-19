@@ -2,7 +2,7 @@ name: paper-trade
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # cada 5 min (GitHub puede retrasarlo)
+    - cron: "*/5 * * * *"   # cada 5 min
   workflow_dispatch: {}      # botón "Run workflow" para lanzarlo a mano
 
 permissions:
