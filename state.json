@@ -1,5 +1,5 @@
 {
-  "cash": 169.6316821583654,
+  "cash": 149.6316821583654,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797723929.6439965,
-      "last_liquidity": 36916.43
+      "last_checked": 1797724226.9030576,
+      "last_liquidity": 36622.73
+    },
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
+      "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
+      "symbol": "INSTAR",
+      "entry_price": 0.0005929689205209106,
+      "qty": 33559.93764819625,
+      "cost_usd": 20.0,
+      "opened_at": 1797724226.9030576,
+      "peak_price": 0.0005896,
+      "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
+      "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+      "mkt_entry_price": 0.0005896,
+      "last_checked": 1797724226.9030576,
+      "last_liquidity": 56029.58
     }
   },
   "cooldown": {
