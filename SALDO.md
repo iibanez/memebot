@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-19 19:20 UTC_
+_Actualizado: 2026-12-19 19:25 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$205.69** (+2.8%) |
-| Caja disponible | $186.99 |
+| **Valor total (equity)** | **$202.64** (+1.3%) |
+| Caja disponible | $202.64 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+6.99 |
-| Operaciones cerradas | 4 (ganadoras 3, perdedoras 1, win rate 75%) |
+| PnL realizado | $+2.64 |
+| Operaciones cerradas | 5 (ganadoras 3, perdedoras 2, win rate 60%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [Santa](https://dexscreener.com/solana/azqvhqnywughxtsgbueptztnctq3q8ftwnmffwrcu6od) | $20.00 | $18.69 | -6.5% | 45 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-19 19:25:22 | SELL | Santa | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-19 19:05:22 | SELL | NR | $22.9 | +2.90 (+14.5%) | trailing +17.2% |
 | 2026-12-19 19:00:48 | BUY | NR | $20.0 |  | entry |
 | 2026-12-19 18:35:25 | BUY | Santa | $20.0 |  | entry |

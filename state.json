@@ -1,28 +1,13 @@
 {
-  "cash": 186.99404864392378,
-  "positions": {
-    "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": {
-      "token": "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump",
-      "symbol": "Santa",
-      "entry_price": 0.0001695715060255087,
-      "qty": 117354.62204957026,
-      "cost_usd": 20.0,
-      "opened_at": 1797705325.0673285,
-      "peak_price": 0.0001767875928275654,
-      "url": "https://dexscreener.com/solana/azqvhqnywughxtsgbueptztnctq3q8ftwnmffwrcu6od",
-      "pair_address": "AZQvhqNywuGhxTsgbueptztncTQ3Q8FTWnMffwrCu6od",
-      "mkt_entry_price": 0.0001685,
-      "last_checked": 1797708026.1399107,
-      "last_liquidity": 28792.19
-    }
-  },
+  "cash": 202.63747631839306,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
-    "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": 1797697833.2439764,
+    "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump": 1797708322.2532544,
     "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": 1797707122.6563194
   },
-  "realized_pnl": 6.9940486439237475,
+  "realized_pnl": 2.6374763183930163,
   "wins": 3,
-  "losses": 1
+  "losses": 2
 }
