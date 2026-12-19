@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-19 23:05 UTC_
+_Actualizado: 2026-12-19 23:10 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$193.99** (-3.0%) |
-| Caja disponible | $193.99 |
+| **Valor total (equity)** | **$193.78** (-3.1%) |
+| Caja disponible | $173.99 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-6.01 |
 | Operaciones cerradas | 8 (ganadoras 4, perdedoras 4, win rate 50%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.78 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-19 23:10:25 | BUY | BAWK | $20.0 |  | entry |
 | 2026-12-19 21:30:32 | SELL | INSTAR | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-19 21:10:53 | BUY | INSTAR | $20.0 |  | entry |
 | 2026-12-19 21:00:53 | SELL | BAWK | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-19 19:25:22 | SELL | Santa | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-19 19:05:22 | SELL | NR | $22.9 | +2.90 (+14.5%) | trailing +17.2% |
 | 2026-12-19 19:00:48 | BUY | NR | $20.0 |  | entry |
-| 2026-12-19 18:35:25 | BUY | Santa | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
