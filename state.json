@@ -1,21 +1,6 @@
 {
-  "cash": 180.0117955546983,
-  "positions": {
-    "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": {
-      "token": "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH",
-      "symbol": "ETHCH",
-      "entry_price": 0.00013557828368298208,
-      "qty": 146778.66882082287,
-      "cost_usd": 20.0,
-      "opened_at": 1797804037.5591297,
-      "peak_price": 0.0001347,
-      "url": "https://dexscreener.com/solana/jajaej3fmvmod3fvjowchfa3aax8wurh7dyylwxchfhe",
-      "pair_address": "JAJAEj3FMvMod3FvJoWCHFA3AAx8WuRH7dYyLWXCHfhe",
-      "mkt_entry_price": 0.0001347,
-      "last_checked": 1797804037.5591297,
-      "last_liquidity": 26310.69
-    }
-  },
+  "cash": 224814666.3312716,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -38,10 +23,11 @@
     "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528,
-    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
+    "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141
   },
-  "realized_pnl": 0.011795554698299071,
-  "wins": 17,
+  "realized_pnl": 224814466.3312716,
+  "wins": 18,
   "losses": 13,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
