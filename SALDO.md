@@ -1,11 +1,11 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 00:40 UTC_
+_Actualizado: 2026-12-20 00:45 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$191.78** (-4.1%) |
-| Caja disponible | $152.30 |
+| **Valor total (equity)** | **$192.94** (-3.5%) |
+| Caja disponible | $132.30 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-7.70 |
 | Operaciones cerradas | 10 (ganadoras 5, perdedoras 5, win rate 50%) |
@@ -14,13 +14,15 @@ _Actualizado: 2026-12-20 00:40 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.70 | -1.5% | 90 min |
-| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $19.77 | -1.1% | 0 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.69 | -1.6% | 95 min |
+| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $21.17 | +5.9% | 5 min |
+| [BOOBILLIONS](https://dexscreener.com/solana/9bncxehdxpbwt4gkhrtaoeybjejbh6a3zlcynwzedqsp) | $20.00 | $19.78 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 00:45:28 | BUY | BOOBILLIONS | $20.0 |  | entry |
 | 2026-12-20 00:40:32 | BUY | SANTABALLS | $20.0 |  | entry |
 | 2026-12-20 00:05:23 | SELL | INSTAR | $22.67 | +2.67 (+13.4%) | trailing +15.8% |
 | 2026-12-19 23:50:26 | BUY | INSTAR | $20.0 |  | entry |
@@ -30,6 +32,5 @@ _Actualizado: 2026-12-20 00:40 UTC_
 | 2026-12-19 21:30:32 | SELL | INSTAR | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-19 21:10:53 | BUY | INSTAR | $20.0 |  | entry |
 | 2026-12-19 21:00:53 | SELL | BAWK | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
-| 2026-12-19 20:25:37 | SELL | SixM | $20.04 | +0.04 (+0.2%) | trailing +2.5% |
 
 Historial completo: [trades.csv](trades.csv)

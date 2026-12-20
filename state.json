@@ -1,5 +1,5 @@
 {
-  "cash": 152.30405949993366,
+  "cash": 132.30405949993366,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -8,12 +8,12 @@
       "qty": 67076.61668771552,
       "cost_usd": 20.0,
       "opened_at": 1797721825.2977185,
-      "peak_price": 0.0002949,
+      "peak_price": 0.00029844982566870675,
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797727232.338247,
-      "last_liquidity": 39080.86
+      "last_checked": 1797727528.6408534,
+      "last_liquidity": 39108.85
     },
     "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": {
       "token": "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump",
@@ -22,12 +22,26 @@
       "qty": 92406.22481352619,
       "cost_usd": 20.0,
       "opened_at": 1797727232.338247,
-      "peak_price": 0.000214,
+      "peak_price": 0.00023440868794796034,
       "url": "https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g",
       "pair_address": "Dr1mJLGqasC82NzNiqtTikFPGiJEh4zLmquitie9qj6G",
       "mkt_entry_price": 0.000214,
-      "last_checked": 1797727232.338247,
-      "last_liquidity": 30198.54
+      "last_checked": 1797727528.6408534,
+      "last_liquidity": 31309.7
+    },
+    "9ey1Gmz9391ptEEiBDLJCg5JAVjQZ1faAeYxusBwpump": {
+      "token": "9ey1Gmz9391ptEEiBDLJCg5JAVjQZ1faAeYxusBwpump",
+      "symbol": "BOOBILLIONS",
+      "entry_price": 0.0002498491901152847,
+      "qty": 79648.04685105362,
+      "cost_usd": 20.0,
+      "opened_at": 1797727528.6408534,
+      "peak_price": 0.0002483,
+      "url": "https://dexscreener.com/solana/9bncxehdxpbwt4gkhrtaoeybjejbh6a3zlcynwzedqsp",
+      "pair_address": "9bNcXeHDxpBWT4GkhRTAoeyBJejBH6A3ZLCynwZedqsP",
+      "mkt_entry_price": 0.0002483,
+      "last_checked": 1797727528.6408534,
+      "last_liquidity": 32279.23
     }
   },
   "cooldown": {
