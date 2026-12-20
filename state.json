@@ -1,5 +1,5 @@
 {
-  "cash": 172.30405949993366,
+  "cash": 152.30405949993366,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797726922.03215,
-      "last_liquidity": 36561.79
+      "last_checked": 1797727232.338247,
+      "last_liquidity": 39080.86
+    },
+    "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": {
+      "token": "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump",
+      "symbol": "SANTABALLS",
+      "entry_price": 0.0002153534574121795,
+      "qty": 92406.22481352619,
+      "cost_usd": 20.0,
+      "opened_at": 1797727232.338247,
+      "peak_price": 0.000214,
+      "url": "https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g",
+      "pair_address": "Dr1mJLGqasC82NzNiqtTikFPGiJEh4zLmquitie9qj6G",
+      "mkt_entry_price": 0.000214,
+      "last_checked": 1797727232.338247,
+      "last_liquidity": 30198.54
     }
   },
   "cooldown": {
