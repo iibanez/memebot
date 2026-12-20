@@ -1,6 +1,21 @@
 {
-  "cash": 203.34278942318895,
-  "positions": {},
+  "cash": 183.34278942318895,
+  "positions": {
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
+      "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
+      "symbol": "INSTAR",
+      "entry_price": 0.0006677601416473925,
+      "qty": 29801.119831599797,
+      "cost_usd": 20.0,
+      "opened_at": 1797735638.2785063,
+      "peak_price": 0.000664,
+      "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
+      "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+      "mkt_entry_price": 0.000664,
+      "last_checked": 1797735638.2785063,
+      "last_liquidity": 60344.21
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,

@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 02:55 UTC_
+_Actualizado: 2026-12-20 03:00 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$203.34** (+1.7%) |
-| Caja disponible | $203.34 |
+| **Valor total (equity)** | **$203.13** (+1.6%) |
+| Caja disponible | $183.34 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+3.34 |
 | Operaciones cerradas | 18 (ganadoras 11, perdedoras 7, win rate 61%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $19.79 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 03:00:38 | BUY | INSTAR | $20.0 |  | entry |
 | 2026-12-20 02:35:35 | SELL | BAWK | $20.7 | +0.70 (+3.5%) | trailing +5.8% |
 | 2026-12-20 02:20:27 | SELL | LOLCOIN | $21.06 | +1.06 (+5.3%) | trailing +7.8% |
 | 2026-12-20 02:20:27 | SELL | WAVE | $27.57 | +7.57 (+37.9%) | take profit +40.0% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-20 01:25:23 | SELL | SANTABALLS | $22.66 | +2.66 (+13.3%) | trailing +15.9% |
 | 2026-12-20 01:20:47 | BUY | OS | $20.0 |  | entry |
 | 2026-12-20 01:20:47 | SELL | SANTANA | $21.22 | +1.22 (+6.1%) | trailing +8.6% |
-| 2026-12-20 01:10:26 | SELL | DECLAUDE | $27.55 | +7.55 (+37.8%) | take profit +40.0% |
 
 Historial completo: [trades.csv](trades.csv)
