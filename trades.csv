@@ -44,3 +44,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-20 07:30:45,BUY,DOGEMAS,6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump,0.0003007,20.0,,,entry
 2026-12-20 07:35:22,SELL,DOGEMAS,6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump,0.00024056000000000001,15.65,-4.35,-21.74,stop loss -20.0%
 2026-12-20 09:05:42,BUY,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.0009728,20.0,,,entry
+2026-12-20 12:15:28,BUY,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.000326,20.0,,,entry

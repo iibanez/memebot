@@ -1,5 +1,5 @@
 {
-  "cash": 182.72264159970538,
+  "cash": 162.72264159970538,
   "positions": {
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0009728,
-      "last_checked": 1797768628.9868906,
-      "last_liquidity": 68897.77
+      "last_checked": 1797768928.8814428,
+      "last_liquidity": 67417.42
+    },
+    "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": {
+      "token": "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump",
+      "symbol": "PEPEMAS",
+      "entry_price": 0.0003279791131214863,
+      "qty": 60674.59543568211,
+      "cost_usd": 20.0,
+      "opened_at": 1797768928.8814428,
+      "peak_price": 0.000326,
+      "url": "https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4",
+      "pair_address": "ADCCBcyxPCS8CqJcY4m91fVmiXHJvk3FQiTZ37VSvae4",
+      "mkt_entry_price": 0.000326,
+      "last_checked": 1797768928.8814428,
+      "last_liquidity": 37351.79
     }
   },
   "cooldown": {
