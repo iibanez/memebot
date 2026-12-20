@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 02:30 UTC_
+_Actualizado: 2026-12-20 02:35 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$205.41** (+2.7%) |
-| Caja disponible | $182.64 |
+| **Valor total (equity)** | **$203.34** (+1.7%) |
+| Caja disponible | $203.34 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+2.64 |
-| Operaciones cerradas | 17 (ganadoras 10, perdedoras 7, win rate 59%) |
+| PnL realizado | $+3.34 |
+| Operaciones cerradas | 18 (ganadoras 11, perdedoras 7, win rate 61%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $22.77 | +13.9% | 200 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 02:35:35 | SELL | BAWK | $20.7 | +0.70 (+3.5%) | trailing +5.8% |
 | 2026-12-20 02:20:27 | SELL | LOLCOIN | $21.06 | +1.06 (+5.3%) | trailing +7.8% |
 | 2026-12-20 02:20:27 | SELL | WAVE | $27.57 | +7.57 (+37.9%) | take profit +40.0% |
 | 2026-12-20 02:15:27 | BUY | LOLCOIN | $20.0 |  | entry |
@@ -29,6 +28,5 @@ _Actualizado: 2026-12-20 02:30 UTC_
 | 2026-12-20 01:20:47 | BUY | OS | $20.0 |  | entry |
 | 2026-12-20 01:20:47 | SELL | SANTANA | $21.22 | +1.22 (+6.1%) | trailing +8.6% |
 | 2026-12-20 01:10:26 | SELL | DECLAUDE | $27.55 | +7.55 (+37.8%) | take profit +40.0% |
-| 2026-12-20 01:00:41 | BUY | SANTANA | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
