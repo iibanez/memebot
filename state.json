@@ -1,21 +1,6 @@
 {
-  "cash": 182.51259318617647,
-  "positions": {
-    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
-      "token": "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH",
-      "symbol": "RUNES",
-      "entry_price": 9.205356801007506e-05,
-      "qty": 216178.47553526645,
-      "cost_usd": 20.0,
-      "opened_at": 1797791125.4807923,
-      "peak_price": 0.00010394563537636716,
-      "url": "https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg",
-      "pair_address": "7g6HQkEYv4y6K4zAyfyooNwCWGTquT7zNgcqDpDaNJzg",
-      "mkt_entry_price": 9.145e-05,
-      "last_checked": 1797792026.4006932,
-      "last_liquidity": 26859.27
-    }
-  },
+  "cash": 207.1009356608785,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -36,10 +21,11 @@
     "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": 1797778523.318525,
     "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786,
     "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
-    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935
+    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
+    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797792330.1634302
   },
-  "realized_pnl": 2.512593186176474,
-  "wins": 16,
+  "realized_pnl": 7.100935660878491,
+  "wins": 17,
   "losses": 12,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935
