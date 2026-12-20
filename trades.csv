@@ -41,3 +41,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-20 03:30:46,SELL,Claudn't,GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump,0.0003847466169942057,20.51,0.51,2.57,trailing con hueco +4.9%
 2026-12-20 04:30:45,BUY,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.0002871,20.0,,,entry
 2026-12-20 04:45:36,SELL,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.00022968,15.65,-4.35,-21.75,stop loss -20.0%
+2026-12-20 07:30:45,BUY,DOGEMAS,6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump,0.0003007,20.0,,,entry

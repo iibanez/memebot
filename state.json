@@ -1,6 +1,21 @@
 {
-  "cash": 207.07161123773545,
-  "positions": {},
+  "cash": 187.07161123773545,
+  "positions": {
+    "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": {
+      "token": "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump",
+      "symbol": "DOGEMAS",
+      "entry_price": 0.0003025487921505173,
+      "qty": 65774.51477677622,
+      "cost_usd": 20.0,
+      "opened_at": 1797751845.4845867,
+      "peak_price": 0.0003007,
+      "url": "https://dexscreener.com/solana/hhqepj9976jwrsfwsu3g4bhx7xacbxzhyfvdlvbejebq",
+      "pair_address": "HhQePJ9976JwrsFWSu3g4BHx7xAcbXZhyFVdLVBeJEbQ",
+      "mkt_entry_price": 0.0003007,
+      "last_checked": 1797751845.4845867,
+      "last_liquidity": 34834.27
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
