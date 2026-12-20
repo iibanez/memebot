@@ -1,19 +1,19 @@
 {
-  "cash": 183.34278942318895,
+  "cash": 190.90739481366683,
   "positions": {
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
-      "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
-      "symbol": "INSTAR",
-      "entry_price": 0.0006677601416473925,
-      "qty": 29801.119831599797,
+    "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": {
+      "token": "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump",
+      "symbol": "Claudn't",
+      "entry_price": 0.00036910533886500463,
+      "qty": 53914.14835990264,
       "cost_usd": 20.0,
-      "opened_at": 1797735638.2785063,
-      "peak_price": 0.000802419806462407,
-      "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
-      "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
-      "mkt_entry_price": 0.000664,
-      "last_checked": 1797736838.4895432,
-      "last_liquidity": 64895.61
+      "opened_at": 1797737123.8586898,
+      "peak_price": 0.0003669,
+      "url": "https://dexscreener.com/solana/55f4usdxc8zzqibhchuqhn1qpard6xtoa6dac8gjj1z5",
+      "pair_address": "55F4usdxC8zzqiBhchUQHn1QParD6xToA6DaC8gjJ1z5",
+      "mkt_entry_price": 0.0003669,
+      "last_checked": 1797737123.8586898,
+      "last_liquidity": 39575.14
     }
   },
   "cooldown": {
@@ -23,7 +23,7 @@
     "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": 1797707122.6563194,
     "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": 1797711937.3690631,
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": 1797734135.1446939,
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797725123.0331087,
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797737123.8586898,
     "As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump": 1797723929.6439965,
     "9ey1Gmz9391ptEEiBDLJCg5JAVjQZ1faAeYxusBwpump": 1797727826.2798877,
     "EAyUeqxTvXLizwAvLt6k65aQv72KvGf8mLYDjVHppump": 1797729026.854912,
@@ -33,7 +33,7 @@
     "5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump": 1797733227.6219833,
     "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": 1797733227.6219833
   },
-  "realized_pnl": 3.3427894231889095,
-  "wins": 11,
+  "realized_pnl": 10.907394813666803,
+  "wins": 12,
   "losses": 7
 }
