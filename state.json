@@ -1,5 +1,5 @@
 {
-  "cash": 146.93766009698507,
+  "cash": 106.93766009698507,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -12,8 +12,8 @@
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797728123.3167071,
-      "last_liquidity": 37780.13
+      "last_checked": 1797728441.757137,
+      "last_liquidity": 36840.49
     },
     "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": {
       "token": "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump",
@@ -26,8 +26,36 @@
       "url": "https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g",
       "pair_address": "Dr1mJLGqasC82NzNiqtTikFPGiJEh4zLmquitie9qj6G",
       "mkt_entry_price": 0.000214,
-      "last_checked": 1797728123.3167071,
-      "last_liquidity": 27680.99
+      "last_checked": 1797728441.757137,
+      "last_liquidity": 30352.72
+    },
+    "EAyUeqxTvXLizwAvLt6k65aQv72KvGf8mLYDjVHppump": {
+      "token": "EAyUeqxTvXLizwAvLt6k65aQv72KvGf8mLYDjVHppump",
+      "symbol": "DECLAUDE",
+      "entry_price": 0.000247525033984377,
+      "qty": 80395.90856598377,
+      "cost_usd": 20.0,
+      "opened_at": 1797728441.757137,
+      "peak_price": 0.000246,
+      "url": "https://dexscreener.com/solana/bgipfw4n815gdypqr8rcrtavs9tnajcdn6paqaqbvgdw",
+      "pair_address": "BgipFw4n815GdYPQr8RcRTAVS9TNAJcdN6PAqAQBvgDw",
+      "mkt_entry_price": 0.000246,
+      "last_checked": 1797728441.757137,
+      "last_liquidity": 33352.09
+    },
+    "EyA6CRknJtAASQnP4U3Kst2KoxQpSzcYfvzygGYopump": {
+      "token": "EyA6CRknJtAASQnP4U3Kst2KoxQpSzcYfvzygGYopump",
+      "symbol": "SANTANA",
+      "entry_price": 0.00015491124186084684,
+      "qty": 128460.65760595803,
+      "cost_usd": 20.0,
+      "opened_at": 1797728441.757137,
+      "peak_price": 0.0001539,
+      "url": "https://dexscreener.com/solana/dqxeds7yfclygblrmyygm3phlfb3r31ouc98rpalu27f",
+      "pair_address": "DqxedS7YfCLYGbLrMYYgm3PHLFb3r31oUc98rPaLu27f",
+      "mkt_entry_price": 0.0001539,
+      "last_checked": 1797728441.757137,
+      "last_liquidity": 25465.18
     }
   },
   "cooldown": {
