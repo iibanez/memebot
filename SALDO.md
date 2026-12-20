@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 04:25 UTC_
+_Actualizado: 2026-12-20 04:30 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$211.42** (+5.7%) |
-| Caja disponible | $211.42 |
+| **Valor total (equity)** | **$211.20** (+5.6%) |
+| Caja disponible | $191.42 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+11.42 |
 | Operaciones cerradas | 20 (ganadoras 13, perdedoras 7, win rate 65%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [PEPEMAS](https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4) | $20.00 | $19.78 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 04:30:45 | BUY | PEPEMAS | $20.0 |  | entry |
 | 2026-12-20 03:30:46 | SELL | Claudn't | $20.51 | +0.51 (+2.6%) | trailing con hueco +4.9% |
 | 2026-12-20 03:25:23 | BUY | Claudn't | $20.0 |  | entry |
 | 2026-12-20 03:25:23 | SELL | INSTAR | $27.56 | +7.56 (+37.8%) | take profit +40.0% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-20 02:20:27 | SELL | WAVE | $27.57 | +7.57 (+37.9%) | take profit +40.0% |
 | 2026-12-20 02:15:27 | BUY | LOLCOIN | $20.0 |  | entry |
 | 2026-12-20 01:40:28 | BUY | WAVE | $20.0 |  | entry |
-| 2026-12-20 01:30:39 | SELL | OS | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
