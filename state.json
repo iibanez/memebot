@@ -1,21 +1,6 @@
 {
-  "cash": 184.3594287872308,
-  "positions": {
-    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
-      "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
-      "symbol": "FROGBOY",
-      "entry_price": 0.0002984943044618824,
-      "qty": 66667.93872625205,
-      "cost_usd": 20.0,
-      "opened_at": 1797800437.772081,
-      "peak_price": 0.00030521022667870373,
-      "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
-      "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
-      "mkt_entry_price": 0.0002967,
-      "last_checked": 1797800722.9410088,
-      "last_liquidity": 36323.15
-    }
-  },
+  "cash": 200.0117955546983,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -37,12 +22,14 @@
     "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786,
     "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
-    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528
+    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528,
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336
   },
-  "realized_pnl": 4.359428787230797,
+  "realized_pnl": 0.011795554698299071,
   "wins": 17,
-  "losses": 12,
+  "losses": 13,
   "loss_cooldown": {
-    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935
+    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336
   }
 }
