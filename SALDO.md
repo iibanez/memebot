@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 00:10 UTC_
+_Actualizado: 2026-12-20 00:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$189.82** (-5.1%) |
+| **Valor total (equity)** | **$189.92** (-5.0%) |
 | Caja disponible | $172.30 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-7.70 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-20 00:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $17.52 | -12.4% | 60 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $17.61 | -11.9% | 65 min |
 
 ## Últimas operaciones
 
