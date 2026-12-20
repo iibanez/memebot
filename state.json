@@ -1,6 +1,21 @@
 {
-  "cash": 202.51259318617647,
-  "positions": {},
+  "cash": 182.51259318617647,
+  "positions": {
+    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
+      "token": "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH",
+      "symbol": "RUNES",
+      "entry_price": 9.205356801007506e-05,
+      "qty": 216178.47553526645,
+      "cost_usd": 20.0,
+      "opened_at": 1797791125.4807923,
+      "peak_price": 9.145e-05,
+      "url": "https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg",
+      "pair_address": "7g6HQkEYv4y6K4zAyfyooNwCWGTquT7zNgcqDpDaNJzg",
+      "mkt_entry_price": 9.145e-05,
+      "last_checked": 1797791125.4807923,
+      "last_liquidity": 25000.34
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
