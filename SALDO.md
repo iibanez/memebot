@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 12:20 UTC_
+_Actualizado: 2026-12-20 12:25 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$199.53** (-0.2%) |
+| **Valor total (equity)** | **$202.46** (+1.2%) |
 | Caja disponible | $178.39 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-1.61 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-20 12:20 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [PEPEMAS](https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4) | $20.00 | $21.15 | +5.7% | 5 min |
+| [PEPEMAS](https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4) | $20.00 | $24.07 | +20.3% | 10 min |
 
 ## Últimas operaciones
 
