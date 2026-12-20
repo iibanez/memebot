@@ -1,5 +1,5 @@
 {
-  "cash": 135.70395773458185,
+  "cash": 158.36756595586823,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797729647.1803837,
-      "last_liquidity": 37674.54
-    },
-    "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": {
-      "token": "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump",
-      "symbol": "SANTABALLS",
-      "entry_price": 0.0002153534574121795,
-      "qty": 92406.22481352619,
-      "cost_usd": 20.0,
-      "opened_at": 1797727232.338247,
-      "peak_price": 0.000264511238438332,
-      "url": "https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g",
-      "pair_address": "Dr1mJLGqasC82NzNiqtTikFPGiJEh4zLmquitie9qj6G",
-      "mkt_entry_price": 0.000214,
-      "last_checked": 1797729647.1803837,
-      "last_liquidity": 33748.97
+      "last_checked": 1797729923.824721,
+      "last_liquidity": 37353.23
     },
     "42fEcC8RE3XeZTsm7LNxcqeNiaSffRbQfRt26FQ1pump": {
       "token": "42fEcC8RE3XeZTsm7LNxcqeNiaSffRbQfRt26FQ1pump",
@@ -36,12 +22,12 @@
       "qty": 89398.45651662629,
       "cost_usd": 20.0,
       "opened_at": 1797729647.1803837,
-      "peak_price": 0.0002212,
+      "peak_price": 0.00024365059210926398,
       "url": "https://dexscreener.com/solana/eepewrctsb5c5vfywf7nnoacdegzvmddtwnzqotfe9k",
       "pair_address": "EEPewRCTsB5c5VfyWF7NnoACDegzVMDdTwNzqoTfe9K",
       "mkt_entry_price": 0.0002212,
-      "last_checked": 1797729647.1803837,
-      "last_liquidity": 30206.05
+      "last_checked": 1797729923.824721,
+      "last_liquidity": 28243.39
     }
   },
   "cooldown": {
@@ -55,9 +41,10 @@
     "As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump": 1797723929.6439965,
     "9ey1Gmz9391ptEEiBDLJCg5JAVjQZ1faAeYxusBwpump": 1797727826.2798877,
     "EAyUeqxTvXLizwAvLt6k65aQv72KvGf8mLYDjVHppump": 1797729026.854912,
-    "EyA6CRknJtAASQnP4U3Kst2KoxQpSzcYfvzygGYopump": 1797729647.1803837
+    "EyA6CRknJtAASQnP4U3Kst2KoxQpSzcYfvzygGYopump": 1797729647.1803837,
+    "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": 1797729923.824721
   },
-  "realized_pnl": -4.296042265418208,
-  "wins": 7,
+  "realized_pnl": -1.6324340441318164,
+  "wins": 8,
   "losses": 6
 }
