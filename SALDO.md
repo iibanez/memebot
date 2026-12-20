@@ -1,27 +1,27 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 00:45 UTC_
+_Actualizado: 2026-12-20 00:50 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$192.94** (-3.5%) |
-| Caja disponible | $132.30 |
+| **Valor total (equity)** | **$186.06** (-7.0%) |
+| Caja disponible | $146.94 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-7.70 |
-| Operaciones cerradas | 10 (ganadoras 5, perdedoras 5, win rate 50%) |
+| PnL realizado | $-13.06 |
+| Operaciones cerradas | 11 (ganadoras 5, perdedoras 6, win rate 45%) |
 
 ## Posiciones abiertas
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.69 | -1.6% | 95 min |
-| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $21.17 | +5.9% | 5 min |
-| [BOOBILLIONS](https://dexscreener.com/solana/9bncxehdxpbwt4gkhrtaoeybjejbh6a3zlcynwzedqsp) | $20.00 | $19.78 | -1.1% | 0 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.71 | -1.4% | 100 min |
+| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $19.41 | -3.0% | 10 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 00:50:26 | SELL | BOOBILLIONS | $14.63 | -5.37 (-26.8%) | stop loss con hueco -25.2% |
 | 2026-12-20 00:45:28 | BUY | BOOBILLIONS | $20.0 |  | entry |
 | 2026-12-20 00:40:32 | BUY | SANTABALLS | $20.0 |  | entry |
 | 2026-12-20 00:05:23 | SELL | INSTAR | $22.67 | +2.67 (+13.4%) | trailing +15.8% |
@@ -31,6 +31,5 @@ _Actualizado: 2026-12-20 00:45 UTC_
 | 2026-12-19 23:10:25 | BUY | BAWK | $20.0 |  | entry |
 | 2026-12-19 21:30:32 | SELL | INSTAR | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-19 21:10:53 | BUY | INSTAR | $20.0 |  | entry |
-| 2026-12-19 21:00:53 | SELL | BAWK | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
