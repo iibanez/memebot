@@ -1,21 +1,6 @@
 {
-  "cash": 190.90739481366683,
-  "positions": {
-    "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": {
-      "token": "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump",
-      "symbol": "Claudn't",
-      "entry_price": 0.00036910533886500463,
-      "qty": 53914.14835990264,
-      "cost_usd": 20.0,
-      "opened_at": 1797737123.8586898,
-      "peak_price": 0.0003669,
-      "url": "https://dexscreener.com/solana/55f4usdxc8zzqibhchuqhn1qpard6xtoa6dac8gjj1z5",
-      "pair_address": "55F4usdxC8zzqiBhchUQHn1QParD6xToA6DaC8gjJ1z5",
-      "mkt_entry_price": 0.0003669,
-      "last_checked": 1797737123.8586898,
-      "last_liquidity": 39575.14
-    }
-  },
+  "cash": 211.42216080541655,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -31,9 +16,10 @@
     "GwNxtDhjTk8Mzz2mjGccKKf2V2GvC3YVJHRFpiWCpump": 1797729923.824721,
     "42fEcC8RE3XeZTsm7LNxcqeNiaSffRbQfRt26FQ1pump": 1797730239.7217097,
     "5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump": 1797733227.6219833,
-    "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": 1797733227.6219833
+    "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": 1797733227.6219833,
+    "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": 1797737446.4509783
   },
-  "realized_pnl": 10.907394813666803,
-  "wins": 12,
+  "realized_pnl": 11.42216080541653,
+  "wins": 13,
   "losses": 7
 }
