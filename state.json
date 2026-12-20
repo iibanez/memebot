@@ -1,6 +1,21 @@
 {
-  "cash": 204.3594287872308,
-  "positions": {},
+  "cash": 184.3594287872308,
+  "positions": {
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
+      "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
+      "symbol": "FROGBOY",
+      "entry_price": 0.0002984943044618824,
+      "qty": 66667.93872625205,
+      "cost_usd": 20.0,
+      "opened_at": 1797800437.772081,
+      "peak_price": 0.0002967,
+      "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
+      "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
+      "mkt_entry_price": 0.0002967,
+      "last_checked": 1797800437.772081,
+      "last_liquidity": 38184.78
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
