@@ -12,6 +12,7 @@ Uso:
   python3 memebot.py report         # estado de la cartera y estadísticas
   python3 memebot.py reset          # reinicia la cartera
   python3 memebot.py demo           # simulación offline con datos sintéticos
+  python3 memebot.py test-webhook   # envía un evento de prueba al webhook sombra
 """
 import argparse
 import csv
@@ -19,7 +20,9 @@ import json
 import os
 import random
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, asdict, field
 
@@ -27,6 +30,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.json")
 TRADES_FILE = os.path.join(HERE, "trades.csv")
 CONFIG_FILE = os.path.join(HERE, "config.json")
+ENV_FILE = os.path.join(HERE, ".env")
+
+DEFAULT_GROKBOT_WEBHOOK_URL = (
+    "https://api2.cursor.sh/automations/webhook/b02f3f7b-6918-5aa2-b85f-04b8d31df456"
+)
+RUGCHECK_SUMMARY = "https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary"
+RUGCHECK_REPORT = "https://api.rugcheck.xyz/v1/tokens/{mint}/report"
+BURN_ADDRESSES = {
+    "11111111111111111111111111111111",
+    "1nc1nerator11111111111111111111111111111111",
+}
 
 DEFAULT_CONFIG = {
     "starting_cash_usd": 200.0,
@@ -45,13 +59,31 @@ DEFAULT_CONFIG = {
     "min_change_m5_pct": 2.0,       # momentum de corto plazo
     "min_change_h1_pct": 5.0,
     "max_change_h1_pct": 150.0,     # no comprar velas ya verticales
-    "cooldown_minutes": 120,        # no recomprar un token recién cerrado
+    "cooldown_minutes": 360,        # no recomprar un token recién cerrado
+    "cooldown_loss_minutes": 720,   # tras un stop / pérdida, esperar más
+
+    # --- filtros on-chain / RugCheck (si la API falla, no se rechaza) ---
+    "onchain_checks_enabled": True,
+    "onchain_timeout_seconds": 4,
+    "reject_mint_authority": True,
+    "reject_freeze_authority": True,
+    "max_single_holder_pct": 25.0,  # excluye LP, AMM, lockers y burn
+    "max_top10_holder_pct": 60.0,
+    "max_rugcheck_score": 40,       # score_normalised 0-100; >40 ≈ Danger
+    "reject_rugged": True,
+    "reject_rugcheck_danger": True,
+    "rugcheck_ignore_risks": ["Low Liquidity"],  # ya filtramos liquidez en DexScreener
+    "solana_rpc_urls": [
+        "https://api.mainnet-beta.solana.com",
+        "https://solana-rpc.publicnode.com",
+    ],
 
     # --- salidas ---
-    "take_profit_pct": 40.0,
+    "take_profit_pct": 25.0,
     "stop_loss_pct": -20.0,
-    "trailing_stop_pct": 15.0,      # se activa al superar trailing_activate_pct
-    "trailing_activate_pct": 20.0,
+    "trailing_stop_pct": 10.0,      # se activa al superar trailing_activate_pct
+    "trailing_activate_pct": 18.0,
+    "stop_gap_close_pct": 8.0,      # si el cierre atraviesa el stop de más, fill al cierre
     "max_hold_minutes": 240,
     "min_liquidity_exit_usd": 10000,  # si la liquidez se desploma, salir
 
@@ -65,12 +97,47 @@ DEFAULT_CONFIG = {
 # Datos
 # ----------------------------------------------------------------------------
 UA = {"User-Agent": "memebot-paper/1.0", "Accept": "application/json"}
+_WEBHOOK_THREADS = []
+_ONCHAIN_CACHE = {}
 
 
-def http_json(url, timeout=15):
-    req = urllib.request.Request(url, headers=UA)
+def load_dotenv(path=None):
+    """Carga KEY=VALUE desde .env sin pisar variables ya definidas."""
+    path = path or ENV_FILE
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path) as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, val = line.split("=", 1)
+                key, val = key.strip(), val.strip().strip('"').strip("'")
+                if key:
+                    os.environ.setdefault(key, val)
+    except OSError as e:
+        log(f"aviso: no se pudo leer .env: {e}")
+
+
+def http_json(url, timeout=15, data=None, headers=None):
+    hdrs = dict(UA)
+    if headers:
+        hdrs.update(headers)
+    body = None
+    if data is not None:
+        body = json.dumps(data).encode()
+        hdrs["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=hdrs)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
+
+
+def http_json_or_none(url, timeout=4, data=None, headers=None):
+    try:
+        return http_json(url, timeout=timeout, data=data, headers=headers)
+    except Exception:
+        return None
 
 
 @dataclass
@@ -88,6 +155,7 @@ class Pair:
     change_m5: float
     change_h1: float
     url: str = ""
+    name: str = ""
 
 
 def _parse_dexscreener_pair(p):
@@ -98,9 +166,10 @@ def _parse_dexscreener_pair(p):
         age = (time.time() * 1000 - created) / 60000 if created else 1e9
         tx = (p.get("txns") or {}).get("h1") or {}
         pc = p.get("priceChange") or {}
+        base = p["baseToken"]
         return Pair(
-            token=p["baseToken"]["address"],
-            symbol=p["baseToken"].get("symbol", "?"),
+            token=base["address"],
+            symbol=base.get("symbol", "?"),
             pair_address=p["pairAddress"],
             price_usd=float(p.get("priceUsd") or 0),
             liquidity_usd=float((p.get("liquidity") or {}).get("usd") or 0),
@@ -112,6 +181,7 @@ def _parse_dexscreener_pair(p):
             change_m5=float(pc.get("m5") or 0),
             change_h1=float(pc.get("h1") or 0),
             url=p.get("url", ""),
+            name=base.get("name") or "",
         )
     except (KeyError, TypeError, ValueError):
         return None
@@ -176,6 +246,311 @@ class DexScreener:
 
 
 # ----------------------------------------------------------------------------
+# Filtros on-chain / RugCheck (stdlib, timeout corto, fallback si falla la API)
+# ----------------------------------------------------------------------------
+def _rpc_call(cfg, method, params):
+    timeout = cfg.get("onchain_timeout_seconds", 4)
+    payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    for url in cfg.get("solana_rpc_urls") or DEFAULT_CONFIG["solana_rpc_urls"]:
+        data = http_json_or_none(url, timeout=timeout, data=payload)
+        if data and "result" in data:
+            return data["result"]
+    return None
+
+
+def fetch_mint_authorities(cfg, mint):
+    """Devuelve {'mintAuthority', 'freezeAuthority', 'supply'} o None si no hay dato."""
+    result = _rpc_call(cfg, "getAccountInfo", [mint, {"encoding": "jsonParsed"}])
+    try:
+        info = result["value"]["data"]["parsed"]["info"]
+        return {
+            "mintAuthority": info.get("mintAuthority"),
+            "freezeAuthority": info.get("freezeAuthority"),
+            "supply": float(info.get("supply") or 0),
+            "decimals": int(info.get("decimals") or 0),
+        }
+    except (TypeError, KeyError, ValueError):
+        return None
+
+
+def _collect_addresses(obj, out):
+    if isinstance(obj, str) and 32 <= len(obj) <= 44:
+        out.add(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            _collect_addresses(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _collect_addresses(v, out)
+
+
+def _excluded_holder_addresses(pair_address, report):
+    excl = set(BURN_ADDRESSES)
+    if pair_address:
+        excl.add(pair_address)
+    if not report:
+        return excl
+    known = report.get("knownAccounts") or {}
+    if isinstance(known, dict):
+        for addr, meta in known.items():
+            kind = (meta or {}).get("type", "") if isinstance(meta, dict) else ""
+            if kind in ("AMM", "LOCKER", "DEX"):
+                excl.add(addr)
+    _collect_addresses(report.get("markets") or [], excl)
+    _collect_addresses(report.get("lockers") or {}, excl)
+    return excl
+
+
+def _concentration_reasons(cfg, holders, exclude):
+    cleaned = []
+    for h in holders or []:
+        addr = h.get("address") or ""
+        owner = h.get("owner") or ""
+        if addr in exclude or owner in exclude or addr in BURN_ADDRESSES or owner in BURN_ADDRESSES:
+            continue
+        pct = h.get("pct")
+        if pct is None:
+            continue
+        cleaned.append(float(pct))
+    if not cleaned:
+        return []
+    reasons = []
+    top1 = cleaned[0]
+    top10 = sum(cleaned[:10])
+    if top1 > cfg.get("max_single_holder_pct", 25.0):
+        reasons.append(f"holder {top1:.1f}%")
+    if top10 > cfg.get("max_top10_holder_pct", 60.0):
+        reasons.append(f"top10 {top10:.1f}%")
+    return reasons
+
+
+def fetch_rpc_holders(cfg, mint, supply):
+    """Top holders vía getTokenLargestAccounts + owners. None si no se puede excluir LP."""
+    if not supply:
+        return None
+    largest = _rpc_call(cfg, "getTokenLargestAccounts", [mint])
+    try:
+        accounts = largest["value"]
+    except (TypeError, KeyError):
+        return None
+    if not isinstance(accounts, list) or not accounts:
+        return None
+    addrs = [a.get("address") for a in accounts[:20] if a.get("address")]
+    owners = {}
+    if addrs:
+        parsed = _rpc_call(cfg, "getMultipleAccounts", [addrs, {"encoding": "jsonParsed"}])
+        try:
+            for addr, acc in zip(addrs, parsed["value"]):
+                info = (((acc or {}).get("data") or {}).get("parsed") or {}).get("info") or {}
+                owners[addr] = info.get("owner") or ""
+        except (TypeError, KeyError):
+            return None
+    holders = []
+    identified_owner = False
+    for acc in accounts[:20]:
+        addr = acc.get("address") or ""
+        try:
+            amount = float(acc.get("amount") or 0)
+        except (TypeError, ValueError):
+            amount = 0.0
+        owner = owners.get(addr, "")
+        if owner:
+            identified_owner = True
+        holders.append({
+            "address": addr,
+            "owner": owner,
+            "pct": 100.0 * amount / supply if supply else 0.0,
+        })
+    if not identified_owner:
+        return None
+    return holders
+
+
+def fetch_rugcheck_summary(cfg, mint):
+    timeout = cfg.get("onchain_timeout_seconds", 4)
+    return http_json_or_none(RUGCHECK_SUMMARY.format(mint=mint), timeout=timeout)
+
+
+def fetch_rugcheck_report(cfg, mint):
+    timeout = cfg.get("onchain_timeout_seconds", 4)
+    return http_json_or_none(RUGCHECK_REPORT.format(mint=mint), timeout=timeout)
+
+
+def onchain_reasons(cfg, mint, pair_address=""):
+    """Motivos on-chain para NO comprar. Vacía = pasa o no se pudo comprobar."""
+    if not cfg.get("onchain_checks_enabled", True):
+        return []
+    if not mint or str(mint).startswith("FAKE"):
+        return []
+    cache_key = (mint, pair_address)
+    if cache_key in _ONCHAIN_CACHE:
+        return list(_ONCHAIN_CACHE[cache_key])
+
+    reasons = []
+    timeout_note = []
+
+    mint_info = fetch_mint_authorities(cfg, mint)
+    report = None
+    if mint_info is None:
+        timeout_note.append("rpc mint")
+    else:
+        if cfg.get("reject_mint_authority", True) and mint_info.get("mintAuthority"):
+            reasons.append("mint authority activa")
+        if cfg.get("reject_freeze_authority", True) and mint_info.get("freezeAuthority"):
+            reasons.append("freeze authority activa")
+
+    summary = fetch_rugcheck_summary(cfg, mint)
+    if summary is None:
+        timeout_note.append("rugcheck summary")
+    else:
+        if cfg.get("reject_rugged", True) and summary.get("rugged") is True:
+            reasons.append("rugcheck rugged")
+        score_n = summary.get("score_normalised")
+        max_score = cfg.get("max_rugcheck_score", 40)
+        if score_n is not None and float(score_n) > float(max_score):
+            reasons.append(f"rugcheck score {int(float(score_n))}")
+        if cfg.get("reject_rugcheck_danger", True):
+            ignore = set(cfg.get("rugcheck_ignore_risks") or [])
+            for risk in summary.get("risks") or []:
+                name = risk.get("name") or "riesgo"
+                if risk.get("level") == "danger" and name not in ignore:
+                    reasons.append(f"rugcheck {name}")
+
+    # El summary no trae holders ni siempre el flag rugged: el report completo
+    # y/o el RPC cubren concentración y autoridades si hace falta.
+    need_report = (
+        cfg.get("reject_rugged", True)
+        or cfg.get("max_single_holder_pct") is not None
+        or cfg.get("max_top10_holder_pct") is not None
+        or mint_info is None
+    )
+    if need_report:
+        report = fetch_rugcheck_report(cfg, mint)
+        if report is None:
+            timeout_note.append("rugcheck report")
+        else:
+            if cfg.get("reject_rugged", True) and report.get("rugged") is True:
+                if "rugcheck rugged" not in reasons:
+                    reasons.append("rugcheck rugged")
+            if mint_info is None:
+                if cfg.get("reject_mint_authority", True) and report.get("mintAuthority"):
+                    reasons.append("mint authority activa")
+                if cfg.get("reject_freeze_authority", True) and report.get("freezeAuthority"):
+                    reasons.append("freeze authority activa")
+
+    holders = None
+    exclude = _excluded_holder_addresses(pair_address, report)
+    if isinstance(report, dict) and isinstance(report.get("topHolders"), list):
+        holders = report.get("topHolders")
+    else:
+        supply = (mint_info or {}).get("supply") or 0
+        holders = fetch_rpc_holders(cfg, mint, supply)
+        if holders is None:
+            timeout_note.append("holders")
+    if holders:
+        reasons.extend(_concentration_reasons(cfg, holders, exclude))
+
+    if timeout_note:
+        log(f"aviso: on-chain incompleto para {mint[:8]} ({', '.join(timeout_note)}); no se rechaza por API caída")
+
+    # únicos, en orden
+    reasons = list(dict.fromkeys(reasons))
+    _ONCHAIN_CACHE[cache_key] = list(reasons)
+    return reasons
+
+
+def all_entry_reasons(cfg, p: Pair, check_onchain=True):
+    reasons = entry_reasons(cfg, p)
+    if reasons or not check_onchain:
+        return reasons
+    reasons.extend(onchain_reasons(cfg, p.token, p.pair_address))
+    return reasons
+
+
+# ----------------------------------------------------------------------------
+# Webhook sombra (nunca bloquea ni tumba una compra)
+# ----------------------------------------------------------------------------
+def grokbot_webhook_url():
+    return os.environ.get("GROKBOT_WEBHOOK_URL") or DEFAULT_GROKBOT_WEBHOOK_URL
+
+
+def grokbot_webhook_headers():
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    key = os.environ.get("GROKBOT_WEBHOOK_KEY") or ""
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
+
+
+def post_grokbot_webhook(payload, timeout=5):
+    """POST síncrono. Devuelve (ok, detalle). Nunca lanza."""
+    try:
+        http_json(
+            grokbot_webhook_url(),
+            timeout=timeout,
+            data=payload,
+            headers=grokbot_webhook_headers(),
+        )
+        return True, "ok"
+    except urllib.error.HTTPError as e:
+        return False, f"HTTP {e.code}"
+    except Exception as e:
+        return False, str(e)
+
+
+def notify_buy_webhook(payload, timeout=5):
+    """Dispara el webhook en un hilo. Un fallo no afecta la compra."""
+    def _send():
+        try:
+            ok, detail = post_grokbot_webhook(payload, timeout=timeout)
+            if ok:
+                log(f"webhook sombra: buy {payload.get('symbol', '')} enviado")
+            else:
+                log(f"aviso: webhook sombra falló: {detail}")
+        except Exception as e:
+            log(f"aviso: webhook sombra falló: {e}")
+
+    try:
+        t = threading.Thread(target=_send, daemon=True)
+        t.start()
+        _WEBHOOK_THREADS.append(t)
+    except Exception as e:
+        log(f"aviso: no se pudo lanzar webhook sombra: {e}")
+
+
+def flush_webhooks(timeout=5):
+    """Espera un poco a los envíos en vuelo (p. ej. GitHub Actions --once)."""
+    pending = list(_WEBHOOK_THREADS)
+    _WEBHOOK_THREADS.clear()
+    deadline = time.time() + timeout
+    for t in pending:
+        remaining = max(0.0, deadline - time.time())
+        t.join(remaining)
+
+
+def buy_webhook_payload(p: Pair, trade_id, now):
+    ratio = p.buys_h1 / max(p.sells_h1, 1)
+    return {
+        "event": "buy",
+        "source": "memebot",
+        "trade_id": trade_id,
+        "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
+        "mint": p.token,
+        "symbol": p.symbol,
+        "name": p.name or p.symbol,
+        "entry_price": p.price_usd,
+        "liquidity_usd": p.liquidity_usd,
+        "fdv_usd": p.fdv_usd,
+        "age_minutes": round(p.age_minutes, 2),
+        "buy_sell_ratio": round(ratio, 4),
+        "m5_pct": p.change_m5,
+        "h1_pct": p.change_h1,
+        "score": round(score(p), 4),
+        "dex_url": p.url,
+    }
+
+
+# ----------------------------------------------------------------------------
 # Estado de la cartera
 # ----------------------------------------------------------------------------
 @dataclass
@@ -202,12 +577,15 @@ class State:
     realized_pnl: float = 0.0
     wins: int = 0
     losses: int = 0
+    loss_cooldown: dict = field(default_factory=dict)  # mint -> timestamp de pérdida
 
     @classmethod
     def load(cls, cfg):
         if os.path.exists(STATE_FILE):
             with open(STATE_FILE) as f:
-                return cls(**json.load(f))
+                data = json.load(f)
+            data.setdefault("loss_cooldown", {})
+            return cls(**data)
         return cls(cash=cfg["starting_cash_usd"])
 
     def save(self):
@@ -305,6 +683,7 @@ class Trader:
     def __init__(self, cfg, state: State, feed):
         self.cfg, self.s, self.feed = cfg, state, feed
         self.write_summary = not isinstance(feed, FakeFeed)
+        self.shadow_webhook = not isinstance(feed, FakeFeed)
 
     # -- compras --
     def try_open(self, p: Pair, now):
@@ -324,10 +703,16 @@ class Trader:
             last_checked=now, last_liquidity=p.liquidity_usd))
         log(f"COMPRA  {p.symbol:<10} ${size:.2f} @ {p.price_usd:.8g} "
             f"(slip {slip:.2f}%, liq ${p.liquidity_usd:,.0f}, h1 {p.change_h1:+.0f}%)")
+        trade_id = f"{int(now)}-{p.token[:8]}"
         log_trade({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
                    "side": "BUY", "symbol": p.symbol, "token": p.token,
                    "price": p.price_usd, "usd": round(size, 2), "pnl_usd": "", "pnl_pct": "",
                    "reason": "entry"})
+        if self.shadow_webhook:
+            try:
+                notify_buy_webhook(buy_webhook_payload(p, trade_id, now))
+            except Exception as e:
+                log(f"aviso: webhook sombra no enviado: {e}")
         return True
 
     # -- ventas --
@@ -343,6 +728,8 @@ class Trader:
         self.s.cash += proceeds
         self.s.realized_pnl += pnl
         self.s.cooldown[mint] = now
+        if pnl < 0:
+            self.s.loss_cooldown[mint] = now
         if pnl >= 0: self.s.wins += 1
         else: self.s.losses += 1
         log(f"VENTA   {pos.symbol:<10} ${proceeds:.2f}  PnL {pnl:+.2f} ({pnl_pct:+.1f}%)  [{reason}]")
@@ -372,11 +759,15 @@ class Trader:
         Si en una misma vela se tocan stop y take profit, se asume lo peor (stop)."""
         e, peak = self._mkt_entry(pos), pos.peak_price
         pct = lambda px: f"{100 * (px / e - 1):+.1f}%"
+        gap_pts = float(self.cfg.get("stop_gap_close_pct", 8.0))
         for ts, o, h, l, c in candles:
             stop, kind, tp = self._levels(pos, peak)
             if o <= stop:   # la vela abrió por debajo: hueco, se vende a la apertura
                 return o, f"{kind} con hueco {pct(o)}", False, peak
             if l <= stop:
+                # Si el cierre queda muy por debajo del stop, no asumir fill perfecto.
+                if c < stop and 100 * (stop - c) / e >= gap_pts:
+                    return c, f"{kind} con hueco {pct(c)}", False, peak
                 return stop, f"{kind} {pct(stop)}", False, peak
             if o >= tp:     # abrió por encima: la orden límite se llena a la apertura
                 return o, f"take profit {pct(o)}", True, peak
@@ -427,13 +818,21 @@ class Trader:
         self.manage_open(market, now)
 
         cands = []
+        check_onchain = not isinstance(self.feed, FakeFeed)
         for mint, p in market.items():
             if mint in self.s.positions:
                 continue
             if now - self.s.cooldown.get(mint, 0) < cfg["cooldown_minutes"] * 60:
                 continue
-            if not entry_reasons(cfg, p):
-                cands.append(p)
+            loss_cd = cfg.get("cooldown_loss_minutes", 0) * 60
+            if loss_cd and now - self.s.loss_cooldown.get(mint, 0) < loss_cd:
+                continue
+            why = all_entry_reasons(cfg, p, check_onchain=check_onchain)
+            if why:
+                if not entry_reasons(cfg, p):
+                    log(f"SKIP    {p.symbol:<10} on-chain: {', '.join(why)}")
+                continue
+            cands.append(p)
         cands.sort(key=score, reverse=True)
         for p in cands:
             if len(self.s.positions) >= cfg["max_open_positions"]:
@@ -444,6 +843,7 @@ class Trader:
         eq = self.equity(market)
         if self.write_summary:
             write_summary(self.cfg, self.s, market, eq, now)
+        flush_webhooks(timeout=5)
         log(f"ciclo: {len(market)} tokens vistos, {len(cands)} pasan filtro, "
             f"{len(self.s.positions)} abiertas | caja ${self.s.cash:.2f} | equity ~${eq:.2f}")
         return market
@@ -497,7 +897,7 @@ class FakeFeed:
             buys = int(self.rnd.uniform(50, 600) * (1.3 if m5 > 0 else 0.8))
             sells = int(self.rnd.uniform(50, 600))
             out[m] = Pair(m, t["symbol"], m, t["price"], t["liq"], t["liq"] * 8,
-                          t["age"], vol, buys, sells, m5, h1)
+                          t["age"], vol, buys, sells, m5, h1, name=t["symbol"])
         return out
 
 
@@ -536,7 +936,7 @@ def cmd_scan(cfg):
     print(f"{len(rows)} tokens de Solana con datos\n")
     print(f"{'SYM':<10}{'precio':>13}{'liq':>11}{'edad':>7}{'m5%':>7}{'h1%':>8}{'b/s':>6}  resultado")
     for p in rows[:40]:
-        why = entry_reasons(cfg, p)
+        why = all_entry_reasons(cfg, p, check_onchain=True)
         print(f"{p.symbol[:9]:<10}{p.price_usd:>13.6g}{p.liquidity_usd/1e3:>10.0f}k"
               f"{p.age_minutes/60:>6.0f}h{p.change_m5:>7.1f}{p.change_h1:>8.1f}"
               f"{p.buys_h1/max(p.sells_h1,1):>6.2f}  {'✅ COMPRA' if not why else ', '.join(why)}")
@@ -561,11 +961,27 @@ def cmd_demo(cfg, steps):
           f"win rate {100 * s.wins / total:.0f}%" if total else "\nDEMO: sin cierres")
 
 
+def cmd_test_webhook():
+    load_dotenv()
+    payload = {"event": "test", "source": "memebot"}
+    key_set = bool(os.environ.get("GROKBOT_WEBHOOK_KEY"))
+    print(f"POST {grokbot_webhook_url()}")
+    print(f"Authorization: {'Bearer ***' if key_set else '(sin GROKBOT_WEBHOOK_KEY)'}")
+    ok, detail = post_grokbot_webhook(payload, timeout=5)
+    if ok:
+        print("webhook ok")
+        return 0
+    print(f"webhook falló: {detail}")
+    return 1
+
+
 def main():
+    load_dotenv()
     ap = argparse.ArgumentParser(description="Paper trading de memecoins en Solana")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--once", action="store_true")
     sub.add_parser("scan"); sub.add_parser("report"); sub.add_parser("reset")
+    sub.add_parser("test-webhook")
     d = sub.add_parser("demo"); d.add_argument("--steps", type=int, default=300)
     a = ap.parse_args()
     cfg = load_config()
@@ -576,6 +992,8 @@ def main():
         return cmd_scan(cfg)
     if a.cmd == "demo":
         return cmd_demo(cfg, a.steps)
+    if a.cmd == "test-webhook":
+        return cmd_test_webhook()
     if a.cmd == "reset":
         for f in (STATE_FILE, TRADES_FILE):
             if os.path.exists(f):

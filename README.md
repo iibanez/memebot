@@ -8,9 +8,28 @@ GitHub Actions ejecuta un ciclo cada ~5 minutos (`.github/workflows/trade.yml`) 
 - Ajustar la estrategia: edita `config.json` y haz commit.
 - Pausar: pestaña **Actions** → `paper-trade` → **Disable workflow**.
 - Probar sin red: `python3 memebot.py demo`.
+- Probar el webhook sombra: `python3 memebot.py test-webhook`.
+
+## Filtros on-chain
+Además de liquidez, edad y momentum, el bot rechaza un candidato si detecta:
+- **mint authority** o **freeze authority** activa (RPC `getAccountInfo`);
+- **concentración** excesiva: un holder > `max_single_holder_pct` (25%) o top-10 > `max_top10_holder_pct` (60%), excluyendo LP/AMM, lockers y burn;
+- **RugCheck** con `score_normalised` > `max_rugcheck_score` (40), flag `rugged`, o un riesgo `danger` distinto de *Low Liquidity* (la liquidez ya se filtra con DexScreener).
+
+Usa la API pública `https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary` y, si hace falta, el report completo y el RPC de Solana. Timeout corto; si la API cae o limita, **no se rechaza** el token y el motivo queda en el log. `scan` muestra el rechazo on-chain junto al resto de filtros.
 
 ## Cómo se simulan las salidas
-- **Stop loss (−20%) y trailing stop:** se simulan como órdenes programadas en el exchange. En cada ciclo el bot revisa las velas de 1 minuto (GeckoTerminal) desde la revisión anterior. Si el mínimo tocó el stop, vende a ese precio menos el deslizamiento. Si una vela **abrió** por debajo del stop (hueco), vende al precio de apertura, como pasaría en la realidad.
-- **Take profit (+40%):** orden límite, se llena al precio pedido sin deslizamiento extra.
+- **Stop loss (−20%) y trailing stop:** se simulan como órdenes programadas. El trailing se activa al +18% y sigue el máximo a un 10%. En cada ciclo el bot revisa las velas de 1 minuto (GeckoTerminal). Si el mínimo tocó el stop, vende a ese precio menos el deslizamiento. Si la vela **abrió** por debajo del stop, o el **cierre** quedó más de 8 puntos por debajo, vende al precio de apertura/cierre (hueco).
+- **Take profit (+25%):** orden límite, se llena al precio pedido sin deslizamiento extra.
 - Si una misma vela toca el stop y el take profit, se asume lo peor (stop).
 - **Liquidez desplomada y tiempo máximo:** los decide el bot en cada revisión, con venta a mercado.
+- Tras cerrar, no recompra el mismo mint durante 6 h (`cooldown_minutes`); si la salida fue pérdida, 12 h (`cooldown_loss_minutes`).
+
+El take profit bajó de 40% a 25% y el trailing se estrechó porque, en las 25 operaciones cerradas, muchos ganadores llegaban a +20–30% y el trailing ancho devolvía casi todo el beneficio. El stop se mantiene en −20% porque varios trades ganadores primero perforaban −15/−19%.
+
+## Webhook sombra (Grok Bot)
+En cada compra simulada el bot envía un POST JSON no bloqueante (timeout 5 s) a `GROKBOT_WEBHOOK_URL` (por defecto el automation de Grok Bot). Si existe `GROKBOT_WEBHOOK_KEY` en el entorno o en `.env`, añade `Authorization: Bearer …`. Si falta la clave o el HTTP falla, la compra **sigue igual**.
+
+1. En GitHub: Settings → Secrets → `GROKBOT_WEBHOOK_KEY` (y opcionalmente `GROKBOT_WEBHOOK_URL`). El workflow ya las inyecta.
+2. En el EC2: exporta las mismas variables o ponlas en `.env`.
+3. Comprueba con `python3 memebot.py test-webhook`.
