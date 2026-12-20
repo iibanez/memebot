@@ -1,5 +1,5 @@
 {
-  "cash": 207.1009356608785,
+  "cash": 204.3594287872308,
   "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
@@ -22,9 +22,9 @@
     "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786,
     "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
-    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797792330.1634302
+    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528
   },
-  "realized_pnl": 7.100935660878491,
+  "realized_pnl": 4.359428787230797,
   "wins": 17,
   "losses": 12,
   "loss_cooldown": {

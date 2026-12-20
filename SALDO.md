@@ -1,13 +1,13 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 19:00 UTC_
+_Actualizado: 2026-12-20 19:01 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$207.10** (+3.6%) |
-| Caja disponible | $207.10 |
+| **Valor total (equity)** | **$204.36** (+2.2%) |
+| Caja disponible | $204.36 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+7.10 |
+| PnL realizado | $+4.36 |
 | Operaciones cerradas | 29 (ganadoras 17, perdedoras 12, win rate 59%) |
 
 ## Posiciones abiertas
@@ -18,7 +18,7 @@ Ninguna.
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
-| 2026-12-20 18:45:30 | SELL | RUNES | $24.59 | +4.59 (+22.9%) | take profit +25.0% |
+| 2026-12-20 19:01:22 | SELL | RUNES | $21.85 | +1.85 (+9.2%) | trailing +11.8% |
 | 2026-12-20 18:25:25 | BUY | RUNES | $20.0 |  | entry |
 | 2026-12-20 17:40:40 | SELL | SANTAMOUSE | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-20 17:05:22 | BUY | SANTAMOUSE | $20.0 |  | entry |
