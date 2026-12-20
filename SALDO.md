@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 17:15 UTC_
+_Actualizado: 2026-12-20 17:25 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$206.52** (+3.3%) |
+| **Valor total (equity)** | **$203.62** (+1.8%) |
 | Caja disponible | $186.87 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+6.87 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-20 17:15 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [SANTAMOUSE](https://dexscreener.com/solana/cwx1stwpgkkzluhfbyo6zvycq52lc2z7qpuudeydc5sh) | $20.00 | $19.65 | -1.7% | 10 min |
+| [SANTAMOUSE](https://dexscreener.com/solana/cwx1stwpgkkzluhfbyo6zvycq52lc2z7qpuudeydc5sh) | $20.00 | $16.75 | -16.2% | 20 min |
 
 ## Últimas operaciones
 
