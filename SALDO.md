@@ -1,11 +1,11 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 01:35 UTC_
+_Actualizado: 2026-12-20 01:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$191.74** (-4.1%) |
-| Caja disponible | $174.01 |
+| **Valor total (equity)** | **$191.68** (-4.2%) |
+| Caja disponible | $154.01 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-5.99 |
 | Operaciones cerradas | 15 (ganadoras 8, perdedoras 7, win rate 53%) |
@@ -14,12 +14,14 @@ _Actualizado: 2026-12-20 01:35 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $17.74 | -11.3% | 145 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $17.88 | -10.6% | 150 min |
+| [WAVE](https://dexscreener.com/solana/hpmhfdxqht8ceji6rgumbbzb9w97ndzzusrbijcz6tn9) | $20.00 | $19.79 | -1.0% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 01:40:28 | BUY | WAVE | $20.0 |  | entry |
 | 2026-12-20 01:30:39 | SELL | OS | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-20 01:25:23 | SELL | SANTABALLS | $22.66 | +2.66 (+13.3%) | trailing +15.9% |
 | 2026-12-20 01:20:47 | BUY | OS | $20.0 |  | entry |
@@ -29,6 +31,5 @@ _Actualizado: 2026-12-20 01:35 UTC_
 | 2026-12-20 01:00:41 | BUY | DECLAUDE | $20.0 |  | entry |
 | 2026-12-20 00:50:26 | SELL | BOOBILLIONS | $14.63 | -5.37 (-26.8%) | stop loss con hueco -25.2% |
 | 2026-12-20 00:45:28 | BUY | BOOBILLIONS | $20.0 |  | entry |
-| 2026-12-20 00:40:32 | BUY | SANTABALLS | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
