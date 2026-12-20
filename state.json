@@ -1,21 +1,6 @@
 {
-  "cash": 178.38959915354823,
-  "positions": {
-    "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": {
-      "token": "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump",
-      "symbol": "PEPEMAS",
-      "entry_price": 0.0003279791131214863,
-      "qty": 60674.59543568211,
-      "cost_usd": 20.0,
-      "opened_at": 1797768928.8814428,
-      "peak_price": 0.0004051144906640672,
-      "url": "https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4",
-      "pair_address": "ADCCBcyxPCS8CqJcY4m91fVmiXHJvk3FQiTZ37VSvae4",
-      "mkt_entry_price": 0.000326,
-      "last_checked": 1797769526.7924473,
-      "last_liquidity": 41372.58
-    }
-  },
+  "cash": 199.05210151353862,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -33,10 +18,10 @@
     "5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump": 1797733227.6219833,
     "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": 1797733227.6219833,
     "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": 1797737446.4509783,
-    "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": 1797741936.7384984,
+    "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": 1797769833.9740937,
     "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786
   },
-  "realized_pnl": -1.6104008464517872,
-  "wins": 13,
+  "realized_pnl": -0.9478984864613995,
+  "wins": 14,
   "losses": 10
 }

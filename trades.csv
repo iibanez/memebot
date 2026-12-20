@@ -46,3 +46,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-20 09:05:42,BUY,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.0009728,20.0,,,entry
 2026-12-20 12:15:28,BUY,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.000326,20.0,,,entry
 2026-12-20 12:20:26,SELL,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.00077824,15.67,-4.33,-21.67,stop loss -20.0%
+2026-12-20 12:30:33,SELL,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.0003443473170644571,20.66,0.66,3.31,trailing +5.6%
