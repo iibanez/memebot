@@ -1,6 +1,21 @@
 {
-  "cash": 206.8706530111124,
-  "positions": {},
+  "cash": 186.8706530111124,
+  "positions": {
+    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": {
+      "token": "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr",
+      "symbol": "SANTAMOUSE",
+      "entry_price": 0.00014957472504560236,
+      "qty": 133043.86816644913,
+      "cost_usd": 20.0,
+      "opened_at": 1797786322.4555492,
+      "peak_price": 0.0001486,
+      "url": "https://dexscreener.com/solana/cwx1stwpgkkzluhfbyo6zvycq52lc2z7qpuudeydc5sh",
+      "pair_address": "CWx1sTWpgkKzLuHfBYo6zVYcq52LC2Z7QpuUdeYDc5SH",
+      "mkt_entry_price": 0.0001486,
+      "last_checked": 1797786322.4555492,
+      "last_liquidity": 25651.09
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
