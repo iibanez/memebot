@@ -3,7 +3,13 @@ name: paper-trade
 on:
   schedule:
     - cron: "*/5 * * * *"   # cada 5 min
-  workflow_dispatch: {}      # botón "Run workflow" para lanzarlo a mano
+  workflow_dispatch:
+    inputs:
+      test_webhook:
+        description: "Enviar ping de prueba al webhook de Grok Bot (sin operar)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -21,12 +27,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Ping de prueba al webhook
+        if: github.event_name == 'workflow_dispatch' && inputs.test_webhook == true
+        env:
+          GROKBOT_WEBHOOK_KEY: ${{ secrets.GROKBOT_WEBHOOK_KEY }}
+          GROKBOT_WEBHOOK_URL: ${{ secrets.GROKBOT_WEBHOOK_URL }}
+        run: python3 memebot.py test-webhook
       - name: Ciclo de paper trading
+        if: github.event_name != 'workflow_dispatch' || inputs.test_webhook != true
         env:
           GROKBOT_WEBHOOK_KEY: ${{ secrets.GROKBOT_WEBHOOK_KEY }}
           GROKBOT_WEBHOOK_URL: ${{ secrets.GROKBOT_WEBHOOK_URL }}
         run: python3 memebot.py run --once
       - name: Guardar cartera
+        if: github.event_name != 'workflow_dispatch' || inputs.test_webhook != true
         run: |
           git config user.name "memebot"
           git config user.email "memebot@users.noreply.github.com"
