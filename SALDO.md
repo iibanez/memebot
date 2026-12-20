@@ -18,7 +18,7 @@ Ninguna.
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
-| 2026-12-20 17:30:42 | SELL | SANTAMOUSE | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
+| 2026-12-20 17:40:40 | SELL | SANTAMOUSE | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-20 17:05:22 | BUY | SANTAMOUSE | $20.0 |  | entry |
 | 2026-12-20 15:30:48 | SELL | KIN3TIQ | $24.59 | +4.59 (+23.0%) | take profit +25.0% |
 | 2026-12-20 15:15:29 | BUY | KIN3TIQ | $20.0 |  | entry |
