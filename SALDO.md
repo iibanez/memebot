@@ -1,27 +1,29 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 01:15 UTC_
+_Actualizado: 2026-12-20 01:20 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$197.61** (-1.2%) |
-| Caja disponible | $134.49 |
+| **Valor total (equity)** | **$198.19** (-0.9%) |
+| Caja disponible | $135.70 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-5.51 |
-| Operaciones cerradas | 12 (ganadoras 6, perdedoras 6, win rate 50%) |
+| PnL realizado | $-4.30 |
+| Operaciones cerradas | 13 (ganadoras 7, perdedoras 6, win rate 54%) |
 
 ## Posiciones abiertas
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.57 | -2.1% | 125 min |
-| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $20.85 | +4.2% | 35 min |
-| [SANTANA](https://dexscreener.com/solana/dqxeds7yfclygblrmyygm3phlfb3r31ouc98rpalu27f) | $20.00 | $22.70 | +13.5% | 15 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $18.33 | -8.4% | 130 min |
+| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $24.39 | +21.9% | 40 min |
+| [OS](https://dexscreener.com/solana/eepewrctsb5c5vfywf7nnoacdegzvmddtwnzqotfe9k) | $20.00 | $19.77 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 01:20:47 | BUY | OS | $20.0 |  | entry |
+| 2026-12-20 01:20:47 | SELL | SANTANA | $21.22 | +1.22 (+6.1%) | trailing +8.6% |
 | 2026-12-20 01:10:26 | SELL | DECLAUDE | $27.55 | +7.55 (+37.8%) | take profit +40.0% |
 | 2026-12-20 01:00:41 | BUY | SANTANA | $20.0 |  | entry |
 | 2026-12-20 01:00:41 | BUY | DECLAUDE | $20.0 |  | entry |
@@ -30,7 +32,5 @@ _Actualizado: 2026-12-20 01:15 UTC_
 | 2026-12-20 00:40:32 | BUY | SANTABALLS | $20.0 |  | entry |
 | 2026-12-20 00:05:23 | SELL | INSTAR | $22.67 | +2.67 (+13.4%) | trailing +15.8% |
 | 2026-12-19 23:50:26 | BUY | INSTAR | $20.0 |  | entry |
-| 2026-12-19 23:45:29 | SELL | CA | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
-| 2026-12-19 23:25:22 | BUY | CA | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
