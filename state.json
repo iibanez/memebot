@@ -1,5 +1,5 @@
 {
-  "cash": 149.6316821583654,
+  "cash": 172.30405949993366,
   "positions": {
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": {
       "token": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2",
       "pair_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
       "mkt_entry_price": 0.0002949,
-      "last_checked": 1797724848.3660424,
-      "last_liquidity": 36093.88
-    },
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
-      "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
-      "symbol": "INSTAR",
-      "entry_price": 0.0005929689205209106,
-      "qty": 33559.93764819625,
-      "cost_usd": 20.0,
-      "opened_at": 1797724226.9030576,
-      "peak_price": 0.0008033999491613364,
-      "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
-      "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
-      "mkt_entry_price": 0.0005896,
-      "last_checked": 1797724848.3660424,
-      "last_liquidity": 62369.85
+      "last_checked": 1797725123.0331087,
+      "last_liquidity": 36998.95
     }
   },
   "cooldown": {
@@ -37,10 +23,10 @@
     "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": 1797707122.6563194,
     "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": 1797711937.3690631,
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": 1797714053.3197696,
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797715832.1117494,
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797725123.0331087,
     "As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump": 1797723929.6439965
   },
-  "realized_pnl": -10.368317841634644,
-  "wins": 4,
+  "realized_pnl": -7.695940500066394,
+  "wins": 5,
   "losses": 5
 }
