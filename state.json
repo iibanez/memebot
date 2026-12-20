@@ -23,5 +23,6 @@
   },
   "realized_pnl": 2.27818748422378,
   "wins": 15,
-  "losses": 11
+  "losses": 11,
+  "loss_cooldown": {}
 }
