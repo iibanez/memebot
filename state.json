@@ -1,21 +1,6 @@
 {
-  "cash": 186.8706530111124,
-  "positions": {
-    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": {
-      "token": "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr",
-      "symbol": "SANTAMOUSE",
-      "entry_price": 0.00014957472504560236,
-      "qty": 133043.86816644913,
-      "cost_usd": 20.0,
-      "opened_at": 1797786322.4555492,
-      "peak_price": 0.0001749079939246966,
-      "url": "https://dexscreener.com/solana/cwx1stwpgkkzluhfbyo6zvycq52lc2z7qpuudeydc5sh",
-      "pair_address": "CWx1sTWpgkKzLuHfBYo6zVYcq52LC2Z7QpuUdeYDc5SH",
-      "mkt_entry_price": 0.0001486,
-      "last_checked": 1797787523.720469,
-      "last_liquidity": 23647.88
-    }
-  },
+  "cash": 202.5112681454503,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -35,10 +20,13 @@
     "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": 1797737446.4509783,
     "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": 1797778523.318525,
     "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786,
-    "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495
+    "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
+    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797787842.9720223
   },
-  "realized_pnl": 6.870653011112408,
+  "realized_pnl": 2.5112681454503,
   "wins": 16,
-  "losses": 11,
-  "loss_cooldown": {}
+  "losses": 12,
+  "loss_cooldown": {
+    "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797787842.9720223
+  }
 }
