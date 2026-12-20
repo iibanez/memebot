@@ -1,6 +1,21 @@
 {
-  "cash": 199.05210151353862,
-  "positions": {},
+  "cash": 179.05210151353862,
+  "positions": {
+    "5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump": {
+      "token": "5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump",
+      "symbol": "WAVE",
+      "entry_price": 0.00033537264293649345,
+      "qty": 59336.98057706002,
+      "cost_usd": 20.0,
+      "opened_at": 1797773435.334211,
+      "peak_price": 0.0003335,
+      "url": "https://dexscreener.com/solana/hpmhfdxqht8ceji6rgumbbzb9w97ndzzusrbijcz6tn9",
+      "pair_address": "HPMhFDxQHt8CEJi6RGUmBBzb9W97nDZZusrbijCz6Tn9",
+      "mkt_entry_price": 0.0003335,
+      "last_checked": 1797773435.334211,
+      "last_liquidity": 65027.83
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
