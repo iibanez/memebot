@@ -49,3 +49,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-20 12:30:33,SELL,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.0003443473170644571,20.66,0.66,3.31,trailing +5.6%
 2026-12-20 13:30:35,BUY,WAVE,5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump,0.0003335,20.0,,,entry
 2026-12-20 13:50:29,SELL,WAVE,5V9ATsr78UaZzGxyhvifduHAUuxTmfG3mMLB7ghwpump,0.0002668,15.66,-4.34,-21.68,stop loss -20.0%
+2026-12-20 14:40:25,BUY,PEPEMAS,BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump,0.0006027,20.0,,,entry

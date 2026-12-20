@@ -1,6 +1,21 @@
 {
-  "cash": 194.71659701911312,
-  "positions": {},
+  "cash": 174.71659701911312,
+  "positions": {
+    "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": {
+      "token": "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump",
+      "symbol": "PEPEMAS",
+      "entry_price": 0.0006061793099766573,
+      "qty": 32828.57014827231,
+      "cost_usd": 20.0,
+      "opened_at": 1797777625.6175613,
+      "peak_price": 0.0006027,
+      "url": "https://dexscreener.com/solana/adccbcyxpcs8cqjcy4m91fvmixhjvk3fqitz37vsvae4",
+      "pair_address": "ADCCBcyxPCS8CqJcY4m91fVmiXHJvk3FQiTZ37VSvae4",
+      "mkt_entry_price": 0.0006027,
+      "last_checked": 1797777625.6175613,
+      "last_liquidity": 51755.01
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
