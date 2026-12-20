@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 01:10 UTC_
+_Actualizado: 2026-12-20 01:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$196.81** (-1.6%) |
+| **Valor total (equity)** | **$197.61** (-1.2%) |
 | Caja disponible | $134.49 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-5.51 |
@@ -14,9 +14,9 @@ _Actualizado: 2026-12-20 01:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.86 | -0.7% | 120 min |
-| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $19.54 | -2.3% | 30 min |
-| [SANTANA](https://dexscreener.com/solana/dqxeds7yfclygblrmyygm3phlfb3r31ouc98rpalu27f) | $20.00 | $22.92 | +14.6% | 10 min |
+| [BAWK](https://dexscreener.com/solana/6w2rcgghgs9xdfp6p3uwcjk2q5zvceysvjj8kq9keei2) | $20.00 | $19.57 | -2.1% | 125 min |
+| [SANTABALLS](https://dexscreener.com/solana/dr1mjlgqasc82nzniqttikfpgijeh4zlmquitie9qj6g) | $20.00 | $20.85 | +4.2% | 35 min |
+| [SANTANA](https://dexscreener.com/solana/dqxeds7yfclygblrmyygm3phlfb3r31ouc98rpalu27f) | $20.00 | $22.70 | +13.5% | 15 min |
 
 ## Últimas operaciones
 
