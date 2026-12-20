@@ -8,12 +8,12 @@
       "qty": 29801.119831599797,
       "cost_usd": 20.0,
       "opened_at": 1797735638.2785063,
-      "peak_price": 0.0007257993664316158,
+      "peak_price": 0.000802419806462407,
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.000664,
-      "last_checked": 1797736526.5152683,
-      "last_liquidity": 60374.34
+      "last_checked": 1797736838.4895432,
+      "last_liquidity": 64895.61
     }
   },
   "cooldown": {
