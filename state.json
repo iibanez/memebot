@@ -1,21 +1,6 @@
 {
-  "cash": 182.2781874842238,
-  "positions": {
-    "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": {
-      "token": "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY",
-      "symbol": "KIN3TIQ",
-      "entry_price": 0.00018558591634538837,
-      "qty": 107227.96423282845,
-      "cost_usd": 20.0,
-      "opened_at": 1797779729.7871203,
-      "peak_price": 0.00020772375867536487,
-      "url": "https://dexscreener.com/solana/h1vvuzv4z3hr1gv7yu8zbbezbxpgu4syorzhfghtxddm",
-      "pair_address": "H1vVuZV4z3Hr1gV7yu8zBBeZBXpgU4sYoRzHFghtxDdM",
-      "mkt_entry_price": 0.0001844,
-      "last_checked": 1797780458.8016982,
-      "last_liquidity": 28965.0
-    }
-  },
+  "cash": 206.8706530111124,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -34,10 +19,11 @@
     "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": 1797733227.6219833,
     "GF3XUJD3cCBjBW48mC9m6sNfYGjBHDaPFG9Ae6yWpump": 1797737446.4509783,
     "BWJoHnBQd4d9fiP7jbAa1EeJiyssU6CdmjaqcmmYpump": 1797778523.318525,
-    "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786
+    "6FtgofvgAMYyAJvNn6M5R5rVqnnffHBhcsfCX2Sopump": 1797752122.944786,
+    "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495
   },
-  "realized_pnl": 2.27818748422378,
-  "wins": 15,
+  "realized_pnl": 6.870653011112408,
+  "wins": 16,
   "losses": 11,
   "loss_cooldown": {}
 }

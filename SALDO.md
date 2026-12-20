@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-20 15:27 UTC_
+_Actualizado: 2026-12-20 15:30 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$203.38** (+1.7%) |
-| Caja disponible | $182.28 |
+| **Valor total (equity)** | **$206.87** (+3.4%) |
+| Caja disponible | $206.87 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+2.28 |
-| Operaciones cerradas | 26 (ganadoras 15, perdedoras 11, win rate 58%) |
+| PnL realizado | $+6.87 |
+| Operaciones cerradas | 27 (ganadoras 16, perdedoras 11, win rate 59%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [KIN3TIQ](https://dexscreener.com/solana/h1vvuzv4z3hr1gv7yu8zbbezbxpgu4syorzhfghtxddm) | $20.00 | $21.10 | +5.5% | 12 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-20 15:30:48 | SELL | KIN3TIQ | $24.59 | +4.59 (+23.0%) | take profit +25.0% |
 | 2026-12-20 15:15:29 | BUY | KIN3TIQ | $20.0 |  | entry |
 | 2026-12-20 14:55:23 | SELL | PEPEMAS | $27.56 | +7.56 (+37.8%) | take profit +40.0% |
 | 2026-12-20 14:40:25 | BUY | PEPEMAS | $20.0 |  | entry |
@@ -29,6 +28,5 @@ _Actualizado: 2026-12-20 15:27 UTC_
 | 2026-12-20 12:20:26 | SELL | INSTAR | $15.67 | -4.33 (-21.7%) | stop loss -20.0% |
 | 2026-12-20 12:15:28 | BUY | PEPEMAS | $20.0 |  | entry |
 | 2026-12-20 09:05:42 | BUY | INSTAR | $20.0 |  | entry |
-| 2026-12-20 07:35:22 | SELL | DOGEMAS | $15.65 | -4.35 (-21.7%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
