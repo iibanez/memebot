@@ -1,6 +1,21 @@
 {
-  "cash": 177.27850594655902,
-  "positions": {},
+  "cash": 157.27850594655902,
+  "positions": {
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": {
+      "token": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
+      "symbol": "MISANTHROPIC",
+      "entry_price": 0.000418057554905412,
+      "qty": 47601.10125148317,
+      "cost_usd": 20.0,
+      "opened_at": 1797861923.485758,
+      "peak_price": 0.0004157,
+      "url": "https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw",
+      "pair_address": "DckxsvzbRf9a1AEWBQ2yBUT24mivSpKeqxSeZPJJRaHw",
+      "mkt_entry_price": 0.0004157,
+      "last_checked": 1797861923.485758,
+      "last_liquidity": 59586.84
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
