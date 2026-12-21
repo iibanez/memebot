@@ -1,6 +1,21 @@
 {
-  "cash": 183.822718773425,
-  "positions": {},
+  "cash": 163.822718773425,
+  "positions": {
+    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
+      "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
+      "symbol": "BANTHROPIC",
+      "entry_price": 0.0017343949176009633,
+      "qty": 11473.742109165038,
+      "cost_usd": 20.0,
+      "opened_at": 1797896731.3697524,
+      "peak_price": 0.001725,
+      "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
+      "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
+      "mkt_entry_price": 0.001725,
+      "last_checked": 1797896731.3697524,
+      "last_liquidity": 89619.98
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
