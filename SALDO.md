@@ -4,8 +4,8 @@ _Actualizado: 2026-12-21 02:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$224,814,658.64** (+112407229.3%) |
-| Caja disponible | $224,814,618.73 |
+| **Valor total (equity)** | **$224,814,662.65** (+112407231.3%) |
+| Caja disponible | $224,814,643.07 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+224,814,458.73 |
 | Operaciones cerradas | 36 (ganadoras 20, perdedoras 16, win rate 56%) |
@@ -14,8 +14,7 @@ _Actualizado: 2026-12-21 02:15 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $19.36 | -3.2% | 105 min |
-| [RUNES](https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg) | $20.00 | $20.56 | +2.8% | 15 min |
+| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $19.58 | -2.1% | 105 min |
 
 ## Últimas operaciones
 
