@@ -1,20 +1,6 @@
 {
-  "cash": 157.2596090046026,
+  "cash": 172.92212883580754,
   "positions": {
-    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": {
-      "token": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
-      "symbol": "SOLC",
-      "entry_price": 0.0007121234682254516,
-      "qty": 27944.592318504863,
-      "cost_usd": 20.0,
-      "opened_at": 1797846924.804263,
-      "peak_price": 0.0007138218605718289,
-      "url": "https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc",
-      "pair_address": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
-      "mkt_entry_price": 0.0007081,
-      "last_checked": 1797847251.583124,
-      "last_liquidity": 54791.87
-    },
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
       "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
       "symbol": "FROGBOY",
@@ -22,12 +8,12 @@
       "qty": 76576.30616192348,
       "cost_usd": 20.0,
       "opened_at": 1797847251.583124,
-      "peak_price": 0.0002583,
+      "peak_price": 0.0002593525665106197,
       "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
       "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
       "mkt_entry_price": 0.0002583,
-      "last_checked": 1797847251.583124,
-      "last_liquidity": 36899.22
+      "last_checked": 1797847524.0038426,
+      "last_liquidity": 36481.04
     }
   },
   "cooldown": {
@@ -59,17 +45,19 @@
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797838233.6201434,
-    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263
+    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426
   },
-  "realized_pnl": -2.7403909953973926,
+  "realized_pnl": -7.077871164192453,
   "wins": 21,
-  "losses": 17,
+  "losses": 18,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
-    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263
+    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426
   }
 }
