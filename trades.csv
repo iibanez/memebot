@@ -97,3 +97,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 20:30:34,BUY,Cheesemas,FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump,0.0002496,20.0,,,entry
 2026-12-21 20:40:40,SELL,Cheesemas,FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump,0.000312,24.6,4.6,22.98,take profit +25.0%
 2026-12-21 20:55:23,SELL,BUBU,8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc,0.00015264,15.65,-4.35,-21.76,stop loss -20.0%
+2026-12-21 21:20:28,BUY,CC,9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump,0.000407,20.0,,,entry

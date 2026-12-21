@@ -1,6 +1,21 @@
 {
-  "cash": 179.21891007696718,
-  "positions": {},
+  "cash": 159.21891007696718,
+  "positions": {
+    "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": {
+      "token": "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump",
+      "symbol": "CC",
+      "entry_price": 0.00040942865794799755,
+      "qty": 48604.31631663542,
+      "cost_usd": 20.0,
+      "opened_at": 1797888028.0629106,
+      "peak_price": 0.000407,
+      "url": "https://dexscreener.com/solana/dqntzfy8dbcdkxyt9ql1bbomefx1dkbgg7d63hugzh1r",
+      "pair_address": "DQNTZfY8DbcDkXyT9qL1bBoMEFx1dKBGg7d63HUGzH1r",
+      "mkt_entry_price": 0.000407,
+      "last_checked": 1797888028.0629106,
+      "last_liquidity": 41355.7
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
