@@ -1,6 +1,21 @@
 {
-  "cash": 172.94138170528345,
-  "positions": {},
+  "cash": 152.94138170528345,
+  "positions": {
+    "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
+      "token": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
+      "symbol": "BUBU",
+      "entry_price": 0.00019198242181536082,
+      "qty": 103655.3232938109,
+      "cost_usd": 20.0,
+      "opened_at": 1797874236.6622367,
+      "peak_price": 0.0001908,
+      "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
+      "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
+      "mkt_entry_price": 0.0001908,
+      "last_checked": 1797874236.6622367,
+      "last_liquidity": 33411.87
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,

@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 17:25 UTC_
+_Actualizado: 2026-12-21 17:30 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$172.94** (-13.5%) |
-| Caja disponible | $172.94 |
+| **Valor total (equity)** | **$172.72** (-13.6%) |
+| Caja disponible | $152.94 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-27.06 |
 | Operaciones cerradas | 43 (ganadoras 21, perdedoras 22, win rate 49%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [BUBU](https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq) | $20.00 | $19.78 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-21 17:30:36 | BUY | BUBU | $20.0 |  | entry |
 | 2026-12-21 14:50:42 | SELL | MISANTHROPIC | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-21 14:05:23 | BUY | MISANTHROPIC | $20.0 |  | entry |
 | 2026-12-21 13:40:31 | SELL | SPEPE | $13.03 | -6.97 (-34.8%) | stop loss con hueco -33.4% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-21 10:10:28 | BUY | BANTHROPIC | $20.0 |  | entry |
 | 2026-12-21 10:05:24 | SELL | SOLC | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-21 10:00:51 | BUY | FROGBOY | $20.0 |  | entry |
-| 2026-12-21 09:55:24 | BUY | SOLC | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
