@@ -1,5 +1,5 @@
 {
-  "cash": 154.3858100834271,
+  "cash": 134.3858100834271,
   "positions": {
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
       "token": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
       "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
       "mkt_entry_price": 0.0001908,
-      "last_checked": 1797879923.8672252,
-      "last_liquidity": 30909.28
+      "last_checked": 1797880232.4232376,
+      "last_liquidity": 31133.94
+    },
+    "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump": {
+      "token": "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump",
+      "symbol": "SANTACHEESE",
+      "entry_price": 0.00016286487935399162,
+      "qty": 122187.17797805113,
+      "cost_usd": 20.0,
+      "opened_at": 1797880232.4232376,
+      "peak_price": 0.0001618,
+      "url": "https://dexscreener.com/solana/get1cherd6rk1dcomqrchlj2mz6rn7vadgjahpdxhzod",
+      "pair_address": "GET1cHERd6Rk1DCoMqRCHLj2mz6rN7vaDgjahPdXhZod",
+      "mkt_entry_price": 0.0001618,
+      "last_checked": 1797880232.4232376,
+      "last_liquidity": 25293.17
     }
   },
   "cooldown": {
