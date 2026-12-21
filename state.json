@@ -1,5 +1,5 @@
 {
-  "cash": 177.2596090046026,
+  "cash": 157.2596090046026,
   "positions": {
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": {
       "token": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
@@ -8,12 +8,26 @@
       "qty": 27944.592318504863,
       "cost_usd": 20.0,
       "opened_at": 1797846924.804263,
-      "peak_price": 0.0007081,
+      "peak_price": 0.0007138218605718289,
       "url": "https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc",
       "pair_address": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
       "mkt_entry_price": 0.0007081,
-      "last_checked": 1797846924.804263,
-      "last_liquidity": 58645.68
+      "last_checked": 1797847251.583124,
+      "last_liquidity": 54791.87
+    },
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
+      "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
+      "symbol": "FROGBOY",
+      "entry_price": 0.0002598715059188243,
+      "qty": 76576.30616192348,
+      "cost_usd": 20.0,
+      "opened_at": 1797847251.583124,
+      "peak_price": 0.0002583,
+      "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
+      "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
+      "mkt_entry_price": 0.0002583,
+      "last_checked": 1797847251.583124,
+      "last_liquidity": 36899.22
     }
   },
   "cooldown": {

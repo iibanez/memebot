@@ -80,3 +80,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 09:45:27,BUY,MIRIN,cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump,0.0001461,20.0,,,entry
 2026-12-21 09:55:24,SELL,MIRIN,cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump,0.00011688,15.64,-4.36,-21.82,stop loss -20.0%
 2026-12-21 09:55:24,BUY,SOLC,9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC,0.0007081,20.0,,,entry
+2026-12-21 10:00:51,BUY,FROGBOY,6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump,0.0002583,20.0,,,entry
