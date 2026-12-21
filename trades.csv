@@ -71,3 +71,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 01:37:52,SELL,MISANTHROPIC,BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump,0.0005162400000000001,15.67,-4.33,-21.67,stop loss -20.0%
 2026-12-21 01:37:52,SELL,Dariowa,Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump,0.00019792,15.65,-4.35,-21.76,stop loss -20.0%
 2026-12-21 01:37:52,BUY,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.000336,20.0,,,entry
+2026-12-21 01:40:31,SELL,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.0002688,15.65,-4.35,-21.74,stop loss -20.0%
