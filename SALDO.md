@@ -1,6 +1,6 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 00:00 UTC_
+_Actualizado: 2026-12-21 00:05 UTC_
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ Ninguna.
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
-| 2026-12-21 00:00:44 | SELL | PEPEMAS | $20.83 | +0.83 (+4.2%) | trailing +6.4% |
+| 2026-12-21 00:05:08 | SELL | PEPEMAS | $20.83 | +0.83 (+4.2%) | trailing +6.4% |
 | 2026-12-20 23:05:24 | BUY | PEPEMAS | $20.0 |  | entry |
 | 2026-12-20 22:05:42 | SELL | ETHCH | $224814486.32 | +224814466.32 (+1124072331.6%) | take profit +1142801056.5% |
 | 2026-12-20 22:00:37 | BUY | ETHCH | $20.0 |  | entry |
