@@ -1,5 +1,5 @@
 {
-  "cash": 138.9746050457576,
+  "cash": 163.57106172773894,
   "positions": {
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
       "token": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
       "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
       "mkt_entry_price": 0.0001908,
-      "last_checked": 1797885344.1620276,
-      "last_liquidity": 31255.38
-    },
-    "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": {
-      "token": "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump",
-      "symbol": "Cheesemas",
-      "entry_price": 0.000251164469739483,
-      "qty": 79230.95181671598,
-      "cost_usd": 20.0,
-      "opened_at": 1797885034.9992552,
-      "peak_price": 0.00028518509800854234,
-      "url": "https://dexscreener.com/solana/as8duz7azjg3jtkzradlxmudrwchcex2ynsawvz59xkp",
-      "pair_address": "AS8DUZ7aZjG3JTkzRadLXmUdrWchCeX2YnSawVZ59XKp",
-      "mkt_entry_price": 0.0002496,
-      "last_checked": 1797885344.1620276,
-      "last_liquidity": 31170.98
+      "last_checked": 1797885640.630729,
+      "last_liquidity": 30834.55
     }
   },
   "cooldown": {
@@ -62,10 +48,11 @@
     "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426,
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797852029.1107523,
-    "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump": 1797880530.7364967
+    "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump": 1797880530.7364967,
+    "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": 1797885640.630729
   },
-  "realized_pnl": -21.0253949542424,
-  "wins": 23,
+  "realized_pnl": -16.42893827226109,
+  "wins": 24,
   "losses": 22,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
