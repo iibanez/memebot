@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 20:45 UTC_
+_Actualizado: 2026-12-21 20:50 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$180.65** (-9.7%) |
+| **Valor total (equity)** | **$181.50** (-9.2%) |
 | Caja disponible | $163.57 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-16.43 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-21 20:45 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BUBU](https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq) | $20.00 | $17.08 | -14.6% | 195 min |
+| [BUBU](https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq) | $20.00 | $17.93 | -10.3% | 200 min |
 
 ## Últimas operaciones
 
