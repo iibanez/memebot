@@ -93,3 +93,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 18:45:48,BUY,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.001315,20.0,,,entry
 2026-12-21 18:55:24,SELL,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.0014399549920344921,21.44,1.44,7.22,trailing +9.5%
 2026-12-21 19:10:32,BUY,SANTACHEESE,B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump,0.0001618,20.0,,,entry
+2026-12-21 19:15:30,SELL,SANTACHEESE,B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump,0.00020225,24.59,4.59,22.94,take profit +25.0%
