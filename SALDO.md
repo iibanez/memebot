@@ -4,7 +4,7 @@ _Actualizado: 2026-12-21 03:10 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$224,814,639.88** (+112407219.9%) |
+| **Valor total (equity)** | **$224,814,639.93** (+112407220.0%) |
 | Caja disponible | $224,814,618.73 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+224,814,458.73 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-21 03:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $21.15 | +5.7% | 160 min |
+| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $21.20 | +6.0% | 160 min |
 
 ## Últimas operaciones
 
