@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 10:35 UTC_
+_Actualizado: 2026-12-21 10:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$191.02** (-4.5%) |
+| **Valor total (equity)** | **$191.38** (-4.3%) |
 | Caja disponible | $152.92 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-7.08 |
@@ -14,8 +14,8 @@ _Actualizado: 2026-12-21 10:35 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [FROGBOY](https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n) | $20.00 | $18.19 | -9.0% | 35 min |
-| [BANTHROPIC](https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt) | $20.00 | $19.91 | -0.5% | 25 min |
+| [FROGBOY](https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n) | $20.00 | $17.83 | -10.8% | 40 min |
+| [BANTHROPIC](https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt) | $20.00 | $20.62 | +3.1% | 30 min |
 
 ## Últimas operaciones
 
