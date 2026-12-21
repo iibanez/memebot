@@ -1,21 +1,6 @@
 {
-  "cash": 224814618.72791076,
-  "positions": {
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
-      "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
-      "symbol": "INSTAR",
-      "entry_price": 0.00073861227111545,
-      "qty": 26942.41725763245,
-      "cost_usd": 20.0,
-      "opened_at": 1797813035.5128543,
-      "peak_price": 0.0008117649134487797,
-      "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
-      "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
-      "mkt_entry_price": 0.0007345,
-      "last_checked": 1797823525.2246072,
-      "last_liquidity": 67496.89
-    }
-  },
+  "cash": 224814643.34073508,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -23,7 +8,7 @@
     "J7C6VLjZEqKacNqeB2G4YJey4MqYq5ygGmqCApf1pump": 1797707122.6563194,
     "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump": 1797711937.3690631,
     "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump": 1797734135.1446939,
-    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797769226.3813083,
+    "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": 1797823835.602869,
     "As3pZGRuqy9fKWksA821ika95m3zWG56aHvmydBepump": 1797723929.6439965,
     "9ey1Gmz9391ptEEiBDLJCg5JAVjQZ1faAeYxusBwpump": 1797727826.2798877,
     "EAyUeqxTvXLizwAvLt6k65aQv72KvGf8mLYDjVHppump": 1797729026.854912,
@@ -45,8 +30,8 @@
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407
   },
-  "realized_pnl": 224814458.72791076,
-  "wins": 20,
+  "realized_pnl": 224814463.34073508,
+  "wins": 21,
   "losses": 16,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
