@@ -1,6 +1,21 @@
 {
-  "cash": 184.24367974542898,
-  "positions": {},
+  "cash": 164.24367974542898,
+  "positions": {
+    "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": {
+      "token": "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump",
+      "symbol": "SPEPE",
+      "entry_price": 0.000793273569860439,
+      "qty": 25085.92338895271,
+      "cost_usd": 20.0,
+      "opened_at": 1797859835.561503,
+      "peak_price": 0.0007888,
+      "url": "https://dexscreener.com/solana/8nn5gztdtkvkqjpaupa6m1qso561ir1perkye9guxtbv",
+      "pair_address": "8NN5gZTdtkvkqJPaUpa6m1qSo561iR1pErkyE9GuxTbV",
+      "mkt_entry_price": 0.0007888,
+      "last_checked": 1797859835.561503,
+      "last_liquidity": 59580.43
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
