@@ -8,12 +8,12 @@
       "qty": 26942.41725763245,
       "cost_usd": 20.0,
       "opened_at": 1797813035.5128543,
-      "peak_price": 0.0007711508945030881,
+      "peak_price": 0.0007969242147046257,
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797813941.3380368,
-      "last_liquidity": 68156.11
+      "last_checked": 1797814230.696042,
+      "last_liquidity": 66921.89
     },
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": {
       "token": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
@@ -22,12 +22,12 @@
       "qty": 30667.741063983674,
       "cost_usd": 20.0,
       "opened_at": 1797813322.206452,
-      "peak_price": 0.0006816833514921003,
+      "peak_price": 0.0007119743397527958,
       "url": "https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw",
       "pair_address": "DckxsvzbRf9a1AEWBQ2yBUT24mivSpKeqxSeZPJJRaHw",
       "mkt_entry_price": 0.0006453,
-      "last_checked": 1797813941.3380368,
-      "last_liquidity": 66300.53
+      "last_checked": 1797814230.696042,
+      "last_liquidity": 68020.62
     },
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": {
       "token": "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump",
@@ -36,12 +36,12 @@
       "qty": 79938.10839906402,
       "cost_usd": 20.0,
       "opened_at": 1797813941.3380368,
-      "peak_price": 0.0002474,
+      "peak_price": 0.0002610562999228433,
       "url": "https://dexscreener.com/solana/9z7iu2bbjknrlflwdcwtnhl2thzfwi2yapbmtyywr1m6",
       "pair_address": "9Z7iu2bBjKNRLFLwdCWtNhL2tHzfwi2yaPbMTyYWR1m6",
       "mkt_entry_price": 0.0002474,
-      "last_checked": 1797813941.3380368,
-      "last_liquidity": 32382.92
+      "last_checked": 1797814230.696042,
+      "last_liquidity": 32527.13
     }
   },
   "cooldown": {
