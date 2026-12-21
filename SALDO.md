@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 00:35 UTC_
+_Actualizado: 2026-12-21 00:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$224,814,671.45** (+112407235.7%) |
+| **Valor total (equity)** | **$224,814,671.05** (+112407235.5%) |
 | Caja disponible | $224,814,631.76 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+224,814,471.76 |
@@ -14,8 +14,8 @@ _Actualizado: 2026-12-21 00:35 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $19.90 | -0.5% | 5 min |
-| [MISANTHROPIC](https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw) | $20.00 | $19.79 | -1.1% | 0 min |
+| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $19.96 | -0.2% | 10 min |
+| [MISANTHROPIC](https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw) | $20.00 | $19.33 | -3.4% | 5 min |
 
 ## Últimas operaciones
 
