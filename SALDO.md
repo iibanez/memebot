@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 10:50 UTC_
+_Actualizado: 2026-12-21 10:55 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$188.67** (-5.7%) |
+| **Valor total (equity)** | **$188.52** (-5.7%) |
 | Caja disponible | $168.57 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-11.43 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-21 10:50 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BANTHROPIC](https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt) | $20.00 | $20.10 | +0.5% | 40 min |
+| [BANTHROPIC](https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt) | $20.00 | $19.95 | -0.3% | 45 min |
 
 ## Últimas operaciones
 
