@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797818722.6429129,
-      "last_liquidity": 65423.9
-    },
-    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
-      "token": "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH",
-      "symbol": "RUNES",
-      "entry_price": 0.00012227051115821442,
-      "qty": 162753.8791773757,
-      "cost_usd": 20.0,
-      "opened_at": 1797818439.6992106,
-      "peak_price": 0.0001341098452469049,
-      "url": "https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg",
-      "pair_address": "7g6HQkEYv4y6K4zAyfyooNwCWGTquT7zNgcqDpDaNJzg",
-      "mkt_entry_price": 0.0001215,
-      "last_checked": 1797818722.6429129,
-      "last_liquidity": 30710.96
+      "last_checked": 1797819023.9685965,
+      "last_liquidity": 65190.48
     }
   },
   "cooldown": {
