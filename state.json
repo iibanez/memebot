@@ -8,12 +8,12 @@
       "qty": 103655.3232938109,
       "cost_usd": 20.0,
       "opened_at": 1797874236.6622367,
-      "peak_price": 0.0001908,
+      "peak_price": 0.00019155236046456366,
       "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
       "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
       "mkt_entry_price": 0.0001908,
-      "last_checked": 1797874828.297344,
-      "last_liquidity": 33044.86
+      "last_checked": 1797875128.3769853,
+      "last_liquidity": 32928.55
     }
   },
   "cooldown": {
