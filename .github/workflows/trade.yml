@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la versión más reciente al empezar, no la del momento en que se encoló
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,5 +49,10 @@ jobs:
           git add -f state.json trades.csv SALDO.md 2>/dev/null || true
           if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
           git commit -m "ciclo $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -X theirs || true
+          # Si otro ciclo guardó primero, se descarta este en vez de mezclar carteras.
+          if ! git pull --rebase; then
+            git rebase --abort || true
+            echo "::warning::Otro ciclo guardó primero; se descarta este ciclo"
+            exit 0
+          fi
           git push

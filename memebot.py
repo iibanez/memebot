@@ -228,16 +228,27 @@ class DexScreener:
                     out[p.token] = p
         return out
 
-    def candles(self, pair_address, since_ts, now):
-        """Velas de 1 minuto (ts, o, h, l, c) del token base, de la más vieja a la
-        más nueva, que empiezan después de since_ts. None si no hay datos."""
+    def candles(self, pair_address, since_ts, now, token=None):
+        """Velas de 1 minuto (ts, o, h, l, c) del token `token`, de la más vieja a la
+        más nueva, que empiezan después de since_ts. None si no hay datos.
+
+        Se pide el precio por la dirección del token, no por "base": GeckoTerminal
+        y DexScreener no siempre ordenan igual el par (ej. ETHCH/WETH, donde
+        GeckoTerminal toma WETH como base y devolvía el precio de WETH)."""
         if not pair_address:
             return None
         n = min(1000, int((now - since_ts) / 60) + 3)
         url = (f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pair_address}"
-               f"/ohlcv/minute?aggregate=1&limit={n}&currency=usd&token=base")
+               f"/ohlcv/minute?aggregate=1&limit={n}&currency=usd&token={token or 'base'}")
         try:
-            rows = http_json(url)["data"]["attributes"]["ohlcv_list"]
+            data = http_json(url)
+            if token:
+                base = (((data.get("meta") or {}).get("base") or {}).get("address"))
+                quote = (((data.get("meta") or {}).get("quote") or {}).get("address"))
+                if token not in (base, quote):
+                    log(f"aviso: velas de {pair_address[:8]} no corresponden al token; se ignoran")
+                    return None
+            rows = data["data"]["attributes"]["ohlcv_list"]
         except Exception as e:
             log(f"aviso: velas de {pair_address[:8]} fallaron: {e}")
             return None
@@ -679,6 +690,19 @@ def score(p: Pair):
     return ratio * (p.change_m5 + p.change_h1 / 4) * (p.liquidity_usd ** 0.25)
 
 
+def candles_look_sane(candles, pos, p, max_ratio=20.0):
+    """Defensa ante datos erróneos: descarta velas cuyo precio esté a más de
+    max_ratio veces del precio de entrada o del precio actual de DexScreener.
+    Un -95% (rug) sigue siendo válido; un x1000 en 5 minutos casi seguro es basura."""
+    refs = [x for x in (getattr(pos, "mkt_entry_price", 0) or pos.entry_price,
+                        p.price_usd if p else 0) if x and x > 0]
+    for _, o, h, l, c in candles:
+        for ref in refs:
+            if h > ref * max_ratio or (l > 0 and l < ref / (max_ratio * 50)):
+                return False
+    return True
+
+
 class Trader:
     def __init__(self, cfg, state: State, feed):
         self.cfg, self.s, self.feed = cfg, state, feed
@@ -788,7 +812,11 @@ class Trader:
             liq = p.liquidity_usd if p else pos.last_liquidity
 
             # 1) órdenes "programadas": se evalúan con las velas desde la última revisión
-            candles = self.feed.candles(pos.pair_address, pos.last_checked or pos.opened_at, now)
+            candles = self.feed.candles(pos.pair_address, pos.last_checked or pos.opened_at,
+                                        now, token=mint)
+            if candles and not candles_look_sane(candles, pos, p):
+                log(f"aviso: velas de {pos.symbol} incoherentes con el precio; se ignoran")
+                candles = None
             if candles is None and p:          # sin velas: usamos el precio actual
                 candles = [(now, p.price_usd, p.price_usd, p.price_usd, p.price_usd)]
             if candles is None:
@@ -876,7 +904,7 @@ class FakeFeed:
     def candidate_tokens(self):
         return list(self.tokens)
 
-    def candles(self, pair_address, since_ts, now):
+    def candles(self, pair_address, since_ts, now, token=None):
         return None
 
     def best_pairs(self, mints):

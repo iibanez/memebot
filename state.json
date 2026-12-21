@@ -1,5 +1,5 @@
 {
-  "cash": 224814647.94370455,
+  "cash": 201.62370455265045,
   "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
@@ -31,8 +31,8 @@
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797838233.6201434
   },
-  "realized_pnl": 224814467.94370455,
-  "wins": 22,
+  "realized_pnl": 1.6237045526504517,
+  "wins": 21,
   "losses": 16,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
