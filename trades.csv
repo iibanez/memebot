@@ -74,3 +74,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 01:40:31,SELL,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.0002688,15.65,-4.35,-21.74,stop loss -20.0%
 2026-12-21 02:00:39,BUY,RUNES,Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH,0.0001215,20.0,,,entry
 2026-12-21 03:30:35,SELL,INSTAR,9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump,0.000918125,24.61,4.61,23.06,take profit +25.0%
+2026-12-21 07:25:25,BUY,SPEPE,2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump,0.0003764,20.0,,,entry
