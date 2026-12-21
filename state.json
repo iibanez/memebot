@@ -1,5 +1,5 @@
 {
-  "cash": 224814623.0744279,
+  "cash": 224814623.07491526,
   "positions": {
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
@@ -12,22 +12,22 @@
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797817010.6510887,
-      "last_liquidity": 66076.34
+      "last_checked": 1797817072.5433435,
+      "last_liquidity": 66879.38
     },
-    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
-      "token": "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH",
-      "symbol": "RUNES",
-      "entry_price": 0.00012056123252538691,
-      "qty": 165061.3516729733,
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": {
+      "token": "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
+      "symbol": "Cheese",
+      "entry_price": 0.0003380341480512766,
+      "qty": 58869.79204533311,
       "cost_usd": 20.0,
-      "opened_at": 1797817010.6510887,
-      "peak_price": 0.0001198,
-      "url": "https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg",
-      "pair_address": "7g6HQkEYv4y6K4zAyfyooNwCWGTquT7zNgcqDpDaNJzg",
-      "mkt_entry_price": 0.0001198,
-      "last_checked": 1797817010.6510887,
-      "last_liquidity": 29537.85
+      "opened_at": 1797817072.5433435,
+      "peak_price": 0.000336,
+      "url": "https://dexscreener.com/solana/9zqxp6khtp1382ccowmrrup1fiuuen5qqp6sxw51zq5a",
+      "pair_address": "9ZQxp6KhtP1382cCowMrruP1FiuUEn5QqP6SxW51ZQ5a",
+      "mkt_entry_price": 0.000336,
+      "last_checked": 1797817072.5433435,
+      "last_liquidity": 37950.23
     }
   },
   "cooldown": {
@@ -55,16 +55,16 @@
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
     "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141,
     "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405,
-    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797815431.491168
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
+    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435
   },
-  "realized_pnl": 224814463.0744279,
+  "realized_pnl": 224814463.07491526,
   "wins": 20,
   "losses": 15,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405,
-    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797815431.491168
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
+    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435
   }
 }
