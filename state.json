@@ -1,5 +1,5 @@
 {
-  "cash": 172.92212883580754,
+  "cash": 152.92212883580754,
   "positions": {
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
       "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
@@ -8,12 +8,26 @@
       "qty": 76576.30616192348,
       "cost_usd": 20.0,
       "opened_at": 1797847251.583124,
-      "peak_price": 0.0002593525665106197,
+      "peak_price": 0.000260605150231474,
       "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
       "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
       "mkt_entry_price": 0.0002583,
-      "last_checked": 1797847524.0038426,
-      "last_liquidity": 36481.04
+      "last_checked": 1797847828.9063613,
+      "last_liquidity": 36468.06
+    },
+    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
+      "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
+      "symbol": "BANTHROPIC",
+      "entry_price": 0.002305372306906948,
+      "qty": 8632.011385050104,
+      "cost_usd": 20.0,
+      "opened_at": 1797847828.9063613,
+      "peak_price": 0.002293,
+      "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
+      "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
+      "mkt_entry_price": 0.002293,
+      "last_checked": 1797847828.9063613,
+      "last_liquidity": 101090.38
     }
   },
   "cooldown": {
