@@ -1,5 +1,5 @@
 {
-  "cash": 224814627.42719653,
+  "cash": 224814643.0744279,
   "positions": {
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797815124.003232,
-      "last_liquidity": 64766.11
-    },
-    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": {
-      "token": "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump",
-      "symbol": "Dariowa",
-      "entry_price": 0.0002489425931954252,
-      "qty": 79938.10839906402,
-      "cost_usd": 20.0,
-      "opened_at": 1797813941.3380368,
-      "peak_price": 0.0002610562999228433,
-      "url": "https://dexscreener.com/solana/9z7iu2bbjknrlflwdcwtnhl2thzfwi2yapbmtyywr1m6",
-      "pair_address": "9Z7iu2bBjKNRLFLwdCWtNhL2tHzfwi2yaPbMTyYWR1m6",
-      "mkt_entry_price": 0.0002474,
-      "last_checked": 1797815124.003232,
-      "last_liquidity": 30995.64
+      "last_checked": 1797815431.491168,
+      "last_liquidity": 65237.7
     }
   },
   "cooldown": {
@@ -55,14 +41,16 @@
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
     "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141,
     "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405,
+    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797815431.491168
   },
-  "realized_pnl": 224814467.42719653,
+  "realized_pnl": 224814463.0744279,
   "wins": 20,
-  "losses": 14,
+  "losses": 15,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797814839.5637405,
+    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797815431.491168
   }
 }
