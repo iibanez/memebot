@@ -1,5 +1,5 @@
 {
-  "cash": 132.94138170528345,
+  "cash": 154.3858100834271,
   "positions": {
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
       "token": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
       "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
       "mkt_entry_price": 0.0001908,
-      "last_checked": 1797879031.5277758,
-      "last_liquidity": 31597.97
-    },
-    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": {
-      "token": "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump",
-      "symbol": "Cheese",
-      "entry_price": 0.0013222318820382227,
-      "qty": 15050.310214365814,
-      "cost_usd": 20.0,
-      "opened_at": 1797878748.134838,
-      "peak_price": 0.001340992637650687,
-      "url": "https://dexscreener.com/solana/9zqxp6khtp1382ccowmrrup1fiuuen5qqp6sxw51zq5a",
-      "pair_address": "9ZQxp6KhtP1382cCowMrruP1FiuUEn5QqP6SxW51ZQ5a",
-      "mkt_entry_price": 0.001315,
-      "last_checked": 1797879031.5277758,
-      "last_liquidity": 80313.97
+      "last_checked": 1797879324.5569859,
+      "last_liquidity": 32035.67
     }
   },
   "cooldown": {
@@ -57,14 +43,14 @@
     "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452,
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797864642.7652974,
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
-    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797879324.5569859,
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797860431.1587992,
     "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426,
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797852029.1107523
   },
-  "realized_pnl": -27.058618294716563,
-  "wins": 21,
+  "realized_pnl": -25.614189916572936,
+  "wins": 22,
   "losses": 22,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
