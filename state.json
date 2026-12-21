@@ -1,5 +1,5 @@
 {
-  "cash": 158.9746050457576,
+  "cash": 138.9746050457576,
   "positions": {
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
       "token": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq",
       "pair_address": "BUTurPox9qzimhntXCDmhNRj3YsQHqsv8cwZDRyr2yAQ",
       "mkt_entry_price": 0.0001908,
-      "last_checked": 1797884723.881082,
-      "last_liquidity": 31152.55
+      "last_checked": 1797885034.9992552,
+      "last_liquidity": 31302.82
+    },
+    "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": {
+      "token": "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump",
+      "symbol": "Cheesemas",
+      "entry_price": 0.000251164469739483,
+      "qty": 79230.95181671598,
+      "cost_usd": 20.0,
+      "opened_at": 1797885034.9992552,
+      "peak_price": 0.0002496,
+      "url": "https://dexscreener.com/solana/as8duz7azjg3jtkzradlxmudrwchcex2ynsawvz59xkp",
+      "pair_address": "AS8DUZ7aZjG3JTkzRadLXmUdrWchCeX2YnSawVZ59XKp",
+      "mkt_entry_price": 0.0002496,
+      "last_checked": 1797885034.9992552,
+      "last_liquidity": 31548.04
     }
   },
   "cooldown": {
