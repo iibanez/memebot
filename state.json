@@ -1,5 +1,5 @@
 {
-  "cash": 224814643.0744279,
+  "cash": 224814623.0744279,
   "positions": {
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797816925.33923,
-      "last_liquidity": 64740.4
+      "last_checked": 1797817010.6510887,
+      "last_liquidity": 66076.34
+    },
+    "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
+      "token": "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH",
+      "symbol": "RUNES",
+      "entry_price": 0.00012056123252538691,
+      "qty": 165061.3516729733,
+      "cost_usd": 20.0,
+      "opened_at": 1797817010.6510887,
+      "peak_price": 0.0001198,
+      "url": "https://dexscreener.com/solana/7g6hqkeyv4y6k4zayfyoonwcwgtqut7zngcqdpdanjzg",
+      "pair_address": "7g6HQkEYv4y6K4zAyfyooNwCWGTquT7zNgcqDpDaNJzg",
+      "mkt_entry_price": 0.0001198,
+      "last_checked": 1797817010.6510887,
+      "last_liquidity": 29537.85
     }
   },
   "cooldown": {
