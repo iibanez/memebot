@@ -1,21 +1,6 @@
 {
-  "cash": 157.27850594655902,
-  "positions": {
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": {
-      "token": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
-      "symbol": "MISANTHROPIC",
-      "entry_price": 0.000418057554905412,
-      "qty": 47601.10125148317,
-      "cost_usd": 20.0,
-      "opened_at": 1797861923.485758,
-      "peak_price": 0.00046731667371460397,
-      "url": "https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw",
-      "pair_address": "DckxsvzbRf9a1AEWBQ2yBUT24mivSpKeqxSeZPJJRaHw",
-      "mkt_entry_price": 0.0004157,
-      "last_checked": 1797864326.516918,
-      "last_liquidity": 63041.95
-    }
-  },
+  "cash": 172.94138170528345,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -41,7 +26,7 @@
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
     "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141,
     "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797864642.7652974,
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797860431.1587992,
@@ -49,13 +34,13 @@
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426,
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797852029.1107523
   },
-  "realized_pnl": -22.72149405344099,
+  "realized_pnl": -27.058618294716563,
   "wins": 21,
-  "losses": 21,
+  "losses": 22,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
-    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797864642.7652974,
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
     "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
