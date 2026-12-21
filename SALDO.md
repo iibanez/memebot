@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 21:25 UTC_
+_Actualizado: 2026-12-21 21:30 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$181.88** (-9.1%) |
-| Caja disponible | $159.22 |
+| **Valor total (equity)** | **$183.82** (-8.1%) |
+| Caja disponible | $183.82 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-20.78 |
-| Operaciones cerradas | 47 (ganadoras 24, perdedoras 23, win rate 51%) |
+| PnL realizado | $-16.18 |
+| Operaciones cerradas | 48 (ganadoras 25, perdedoras 23, win rate 52%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [CC](https://dexscreener.com/solana/dqntzfy8dbcdkxyt9ql1bbomefx1dkbgg7d63hugzh1r) | $20.00 | $22.66 | +13.3% | 5 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-21 21:30:35 | SELL | CC | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
 | 2026-12-21 21:20:28 | BUY | CC | $20.0 |  | entry |
 | 2026-12-21 20:55:23 | SELL | BUBU | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2026-12-21 20:40:40 | SELL | Cheesemas | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
@@ -29,6 +28,5 @@ _Actualizado: 2026-12-21 21:25 UTC_
 | 2026-12-21 18:55:24 | SELL | Cheese | $21.44 | +1.44 (+7.2%) | trailing +9.5% |
 | 2026-12-21 18:45:48 | BUY | Cheese | $20.0 |  | entry |
 | 2026-12-21 17:30:36 | BUY | BUBU | $20.0 |  | entry |
-| 2026-12-21 14:50:42 | SELL | MISANTHROPIC | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
