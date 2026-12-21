@@ -1,11 +1,11 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 18:40 UTC_
+_Actualizado: 2026-12-21 18:45 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$171.77** (-14.1%) |
-| Caja disponible | $152.94 |
+| **Valor total (equity)** | **$171.63** (-14.2%) |
+| Caja disponible | $132.94 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-27.06 |
 | Operaciones cerradas | 43 (ganadoras 21, perdedoras 22, win rate 49%) |
@@ -14,12 +14,14 @@ _Actualizado: 2026-12-21 18:40 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [BUBU](https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq) | $20.00 | $18.82 | -5.9% | 70 min |
+| [BUBU](https://dexscreener.com/solana/buturpox9qzimhntxcdmhnrj3ysqhqsv8cwzdryr2yaq) | $20.00 | $18.90 | -5.5% | 75 min |
+| [Cheese](https://dexscreener.com/solana/9zqxp6khtp1382ccowmrrup1fiuuen5qqp6sxw51zq5a) | $20.00 | $19.79 | -1.0% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-21 18:45:48 | BUY | Cheese | $20.0 |  | entry |
 | 2026-12-21 17:30:36 | BUY | BUBU | $20.0 |  | entry |
 | 2026-12-21 14:50:42 | SELL | MISANTHROPIC | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-21 14:05:23 | BUY | MISANTHROPIC | $20.0 |  | entry |
@@ -29,6 +31,5 @@ _Actualizado: 2026-12-21 18:40 UTC_
 | 2026-12-21 10:50:29 | SELL | FROGBOY | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2026-12-21 10:10:28 | BUY | BANTHROPIC | $20.0 |  | entry |
 | 2026-12-21 10:05:24 | SELL | SOLC | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
-| 2026-12-21 10:00:51 | BUY | FROGBOY | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
