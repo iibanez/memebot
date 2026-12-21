@@ -77,3 +77,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-21 07:25:25,BUY,SPEPE,2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump,0.0003764,20.0,,,entry
 2026-12-21 07:30:33,SELL,SPEPE,2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump,0.0004705,24.6,4.6,23.01,take profit +25.0%
 2026-12-21 08:23:59,SELL,RUNES,Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH,,20.0,,,ANULADA: posición perdida por error de guardado
+2026-12-21 09:45:27,BUY,MIRIN,cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump,0.0001461,20.0,,,entry

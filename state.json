@@ -1,6 +1,21 @@
 {
-  "cash": 201.62370455265045,
-  "positions": {},
+  "cash": 181.62370455265045,
+  "positions": {
+    "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": {
+      "token": "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump",
+      "symbol": "MIRIN",
+      "entry_price": 0.00014706411291730726,
+      "qty": 135315.13300725908,
+      "cost_usd": 20.0,
+      "opened_at": 1797846327.8802524,
+      "peak_price": 0.0001461,
+      "url": "https://dexscreener.com/solana/5mshhnaiwna5kbqvstxnq3srhmjhrnxdqdvwftarlq8x",
+      "pair_address": "5mShhnaiwna5kbQvStXnq3SrHmjhRnXdQdvwFTarLQ8X",
+      "mkt_entry_price": 0.0001461,
+      "last_checked": 1797846327.8802524,
+      "last_liquidity": 25015.74
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
