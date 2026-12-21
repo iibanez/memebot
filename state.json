@@ -1,20 +1,6 @@
 {
-  "cash": 152.92212883580754,
+  "cash": 168.5719210816485,
   "positions": {
-    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": {
-      "token": "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump",
-      "symbol": "FROGBOY",
-      "entry_price": 0.0002598715059188243,
-      "qty": 76576.30616192348,
-      "cost_usd": 20.0,
-      "opened_at": 1797847251.583124,
-      "peak_price": 0.000260605150231474,
-      "url": "https://dexscreener.com/solana/f7pzfptwlzrih98suhos1bdlqdudjbonob5wfhpf2r6n",
-      "pair_address": "F7pZFpTwLZRiH98sUHoS1BDLQduDJboNob5WFhpF2r6n",
-      "mkt_entry_price": 0.0002583,
-      "last_checked": 1797849930.6459475,
-      "last_liquidity": 33247.46
-    },
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
       "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
       "symbol": "BANTHROPIC",
@@ -26,8 +12,8 @@
       "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
       "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
       "mkt_entry_price": 0.002293,
-      "last_checked": 1797849930.6459475,
-      "last_liquidity": 101624.49
+      "last_checked": 1797850229.9704905,
+      "last_liquidity": 101906.56
     }
   },
   "cooldown": {
@@ -52,7 +38,7 @@
     "9r9r5KD6ZzsN3adKoX29eaDv3hKypaTJxnPpQL6qPHpY": 1797780648.6850495,
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528,
-    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
     "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141,
     "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452,
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
@@ -62,12 +48,12 @@
     "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426
   },
-  "realized_pnl": -7.077871164192453,
+  "realized_pnl": -11.4280789183515,
   "wins": 21,
-  "losses": 18,
+  "losses": 19,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
-    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
+    "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": 1797817072.5433435,
     "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": 1797817072.5433435,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797817231.9108407,
