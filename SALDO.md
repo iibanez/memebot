@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 02:45 UTC_
+_Actualizado: 2026-12-21 02:50 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$224,814,639.57** (+112407219.8%) |
+| **Valor total (equity)** | **$224,814,639.34** (+112407219.7%) |
 | Caja disponible | $224,814,618.73 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+224,814,458.73 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-21 02:45 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $20.84 | +4.2% | 135 min |
+| [INSTAR](https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw) | $20.00 | $20.61 | +3.1% | 140 min |
 
 ## Últimas operaciones
 
