@@ -1,25 +1,27 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-21 09:50 UTC_
+_Actualizado: 2026-12-21 09:55 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$200.61** (+0.3%) |
-| Caja disponible | $181.62 |
+| **Valor total (equity)** | **$197.05** (-1.5%) |
+| Caja disponible | $177.26 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+1.62 |
-| Operaciones cerradas | 37 (ganadoras 21, perdedoras 16, win rate 57%) |
+| PnL realizado | $-2.74 |
+| Operaciones cerradas | 38 (ganadoras 21, perdedoras 17, win rate 55%) |
 
 ## Posiciones abiertas
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [MIRIN](https://dexscreener.com/solana/5mshhnaiwna5kbqvstxnq3srhmjhrnxdqdvwftarlq8x) | $20.00 | $18.98 | -5.1% | 5 min |
+| [SOLC](https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc) | $20.00 | $19.79 | -1.1% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-21 09:55:24 | BUY | SOLC | $20.0 |  | entry |
+| 2026-12-21 09:55:24 | SELL | MIRIN | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-21 09:45:27 | BUY | MIRIN | $20.0 |  | entry |
 | 2026-12-21 08:23:59 | SELL | RUNES | $20.0 |  | ANULADA: posición perdida por error de guardado |
 | 2026-12-21 07:30:33 | SELL | SPEPE | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
@@ -28,7 +30,5 @@ _Actualizado: 2026-12-21 09:50 UTC_
 | 2026-12-21 02:00:39 | BUY | RUNES | $20.0 |  | entry |
 | 2026-12-21 01:40:31 | SELL | Cheese | $15.65 | -4.35 (-21.7%) | stop loss -20.0% |
 | 2026-12-21 01:37:52 | BUY | Cheese | $20.0 |  | entry |
-| 2026-12-21 01:37:52 | SELL | Dariowa | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
-| 2026-12-21 01:37:52 | SELL | MISANTHROPIC | $15.67 | -4.33 (-21.7%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
