@@ -1,20 +1,6 @@
 {
-  "cash": 224814627.16122064,
+  "cash": 224814631.76147076,
   "positions": {
-    "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": {
-      "token": "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump",
-      "symbol": "SCLAUDE",
-      "entry_price": 0.00030223626645676724,
-      "qty": 65842.52853999092,
-      "cost_usd": 20.0,
-      "opened_at": 1797813035.5128543,
-      "peak_price": 0.0003004,
-      "url": "https://dexscreener.com/solana/yqdjxfqekem4mbpfzscxfpubenbxhu4ejnxycbuz8af",
-      "pair_address": "YQdjXfQEKem4mbpFZscxfPuBeNBxhu4ejnXYCbUZ8aF",
-      "mkt_entry_price": 0.0003004,
-      "last_checked": 1797813035.5128543,
-      "last_liquidity": 35947.37
-    },
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
       "symbol": "INSTAR",
@@ -22,12 +8,26 @@
       "qty": 26942.41725763245,
       "cost_usd": 20.0,
       "opened_at": 1797813035.5128543,
-      "peak_price": 0.0007345,
+      "peak_price": 0.0007502446771951165,
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797813035.5128543,
-      "last_liquidity": 66807.48
+      "last_checked": 1797813322.206452,
+      "last_liquidity": 66928.31
+    },
+    "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": {
+      "token": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
+      "symbol": "MISANTHROPIC",
+      "entry_price": 0.0006488903098040906,
+      "qty": 30667.741063983674,
+      "cost_usd": 20.0,
+      "opened_at": 1797813322.206452,
+      "peak_price": 0.0006453,
+      "url": "https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw",
+      "pair_address": "DckxsvzbRf9a1AEWBQ2yBUT24mivSpKeqxSeZPJJRaHw",
+      "mkt_entry_price": 0.0006453,
+      "last_checked": 1797813322.206452,
+      "last_liquidity": 70949.16
     }
   },
   "cooldown": {
@@ -53,10 +53,11 @@
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": 1797793282.7875528,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797801028.1090336,
-    "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141
+    "J3pn2shiyV5hAgHqTTdLGR93LwgAhg9o1VWT54PKUETH": 1797804342.8373141,
+    "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump": 1797813322.206452
   },
-  "realized_pnl": 224814467.16122064,
-  "wins": 19,
+  "realized_pnl": 224814471.76147076,
+  "wins": 20,
   "losses": 13,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
