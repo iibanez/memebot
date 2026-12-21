@@ -1,5 +1,5 @@
 {
-  "cash": 224814631.76147076,
+  "cash": 224814611.76147076,
   "positions": {
     "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump": {
       "token": "9pxxZhzPLxn8ANm5oYd5zeMMBnW6K6uLWqHTTwGCpump",
@@ -8,12 +8,12 @@
       "qty": 26942.41725763245,
       "cost_usd": 20.0,
       "opened_at": 1797813035.5128543,
-      "peak_price": 0.0007523379460372262,
+      "peak_price": 0.0007711508945030881,
       "url": "https://dexscreener.com/solana/epqfnqfwkbn2d3knhjahsci5do8t2pcyhxthtjrxwgfw",
       "pair_address": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
       "mkt_entry_price": 0.0007345,
-      "last_checked": 1797813629.6513274,
-      "last_liquidity": 66991.15
+      "last_checked": 1797813941.3380368,
+      "last_liquidity": 68156.11
     },
     "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump": {
       "token": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
@@ -26,8 +26,22 @@
       "url": "https://dexscreener.com/solana/dckxsvzbrf9a1aewbq2ybut24mivspkeqxsezpjjrahw",
       "pair_address": "DckxsvzbRf9a1AEWBQ2yBUT24mivSpKeqxSeZPJJRaHw",
       "mkt_entry_price": 0.0006453,
-      "last_checked": 1797813629.6513274,
-      "last_liquidity": 70123.05
+      "last_checked": 1797813941.3380368,
+      "last_liquidity": 66300.53
+    },
+    "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump": {
+      "token": "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump",
+      "symbol": "Dariowa",
+      "entry_price": 0.0002489425931954252,
+      "qty": 79938.10839906402,
+      "cost_usd": 20.0,
+      "opened_at": 1797813941.3380368,
+      "peak_price": 0.0002474,
+      "url": "https://dexscreener.com/solana/9z7iu2bbjknrlflwdcwtnhl2thzfwi2yapbmtyywr1m6",
+      "pair_address": "9Z7iu2bBjKNRLFLwdCWtNhL2tHzfwi2yaPbMTyYWR1m6",
+      "mkt_entry_price": 0.0002474,
+      "last_checked": 1797813941.3380368,
+      "last_liquidity": 32382.92
     }
   },
   "cooldown": {
