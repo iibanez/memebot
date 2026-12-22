@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas unitarias y de humo. No tocan state.json ni trades.csv reales."""
+import csv
 import io
 import json
 import os
@@ -378,6 +379,311 @@ class WebhookTests(unittest.TestCase):
             rc = memebot.cmd_test_webhook()
         self.assertEqual(rc, 0)
         self.assertEqual(captured["body"], {"event": "test", "source": "memebot"})
+
+
+class _CycleFeed:
+    """Feed mínimo para Trader.step: no es FakeFeed, así que el juez puede activarse."""
+
+    def __init__(self, pairs, fresh=None):
+        self.pairs = {p.token: p for p in pairs}
+        self.fresh = {p.token: p for p in (fresh or [])}
+        self.best_pairs_calls = []
+
+    def candidate_tokens(self):
+        return list(self.pairs)
+
+    def best_pairs(self, mints):
+        self.best_pairs_calls.append(list(mints))
+        src = self.fresh if len(self.best_pairs_calls) > 1 and self.fresh else self.pairs
+        out = {}
+        for m in mints:
+            if m in src:
+                out[m] = src[m]
+            elif m in self.pairs:
+                out[m] = self.pairs[m]
+        return out
+
+    def candles(self, pair_address, since_ts, now, token=None):
+        return None
+
+
+def _comment(login, body):
+    return {"user": {"login": login}, "body": body}
+
+
+def _verdict_json(request_id, mint, verdict, reason="ok", symbol="TEST"):
+    return json.dumps({
+        "request_id": request_id,
+        "mint": mint,
+        "symbol": symbol,
+        "verdict": verdict,
+        "reason": reason,
+        "x_posts_found": 3,
+        "ts_utc": "2026-12-22T09:50:00Z",
+    })
+
+
+class XJudgeParseTests(unittest.TestCase):
+    def test_plain_json(self):
+        body = _verdict_json("rid-1", "MintA", "approve")
+        data = memebot.parse_x_judge_verdict(body)
+        self.assertEqual(data["verdict"], "approve")
+        self.assertEqual(data["request_id"], "rid-1")
+
+    def test_fenced_markdown_json(self):
+        inner = _verdict_json("rid-2", "MintB", "veto", reason="raid")
+        body = "Veredicto del juez:\n```json\n" + inner + "\n```\n"
+        data = memebot.parse_x_judge_verdict(body)
+        self.assertEqual(data["verdict"], "veto")
+        self.assertEqual(data["reason"], "raid")
+
+    def test_untrusted_author_ignored(self):
+        comments = [
+            _comment("attacker", _verdict_json("rid-3", "MintC", "approve")),
+            _comment("IIbanez", _verdict_json("other", "MintC", "approve")),
+        ]
+        found = memebot.find_trusted_x_judge_verdict(comments, "rid-3", "iibanez")
+        self.assertIsNone(found)
+        comments.append(_comment("iibanez", _verdict_json("rid-3", "MintC", "approve")))
+        found = memebot.find_trusted_x_judge_verdict(comments, "rid-3", "iibanez")
+        self.assertEqual(found["verdict"], "approve")
+
+
+class XJudgeGateTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = dict(memebot.DEFAULT_CONFIG)
+        with open(os.path.join(HERE, "config.json")) as f:
+            self.cfg.update(json.load(f))
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.state_path = os.path.join(self._tmpdir.name, "state.json")
+        self.trades_path = os.path.join(self._tmpdir.name, "trades.csv")
+        self._patches = [
+            mock.patch.object(memebot, "STATE_FILE", self.state_path),
+            mock.patch.object(memebot, "TRADES_FILE", self.trades_path),
+            mock.patch.object(memebot, "onchain_reasons", return_value=[]),
+            mock.patch.object(memebot, "write_summary", lambda *a, **k: None),
+            mock.patch.object(memebot.time, "sleep", lambda *_a, **_k: None),
+        ]
+        for p in self._patches:
+            p.start()
+        self._env = mock.patch.dict(os.environ, {
+            "GROKBOT_WEBHOOK_URL": "https://example.test/webhook",
+            "GROKBOT_WEBHOOK_KEY": "test-key",
+            "GITHUB_TOKEN": "gh-token",
+            "X_JUDGE_BINDING": "true",
+            "X_JUDGE_TIMEOUT_SEC": "0",
+            "X_JUDGE_POLL_SEC": "0.1",
+            "X_JUDGE_MAX_PER_CYCLE": "2",
+            "X_JUDGE_FAIL_OPEN": "false",
+            "X_JUDGE_MAX_DRIFT_PCT": "15.0",
+            "X_JUDGE_TRUSTED_AUTHOR": "iibanez",
+            "X_JUDGE_ISSUE_NUMBER": "3",
+            "X_JUDGE_REPO": "iibanez/memebot",
+        }, clear=False)
+        self._env.start()
+        memebot._WEBHOOK_THREADS.clear()
+        memebot._ONCHAIN_CACHE.clear()
+
+    def tearDown(self):
+        self._env.stop()
+        for p in self._patches:
+            p.stop()
+        memebot.flush_webhooks(timeout=1)
+        self._tmpdir.cleanup()
+
+    def _trader(self, feed):
+        state = memebot.State(cash=200)
+        trader = memebot.Trader(self.cfg, state, feed)
+        trader.write_summary = False
+        trader.shadow_webhook = True
+        return trader, state
+
+    def _run_cycle(self, feed, comments_for_request=None, webhook_ok=True, webhook_payloads=None):
+        trader, state = self._trader(feed)
+        captured = webhook_payloads if webhook_payloads is not None else []
+
+        def fake_post(payload, timeout=10):
+            captured.append(payload)
+            return webhook_ok, "ok" if webhook_ok else "HTTP 500"
+
+        def fake_comments(repo, issue_number, since_iso, timeout=15):
+            self.assertEqual(repo, "iibanez/memebot")
+            self.assertEqual(int(issue_number), 3)
+            self.assertTrue(since_iso)
+            if comments_for_request is None:
+                return []
+            req_id = captured[-1]["request_id"] if captured else ""
+            return comments_for_request(req_id)
+
+        shadow_calls = []
+
+        def fake_shadow(payload, timeout=5):
+            shadow_calls.append(payload)
+
+        with mock.patch.object(memebot, "post_grokbot_webhook_accepted", fake_post), \
+             mock.patch.object(memebot, "github_issue_comments", fake_comments), \
+             mock.patch.object(memebot, "notify_buy_webhook", fake_shadow):
+            trader.step(now=time.time())
+        return trader, state, captured, shadow_calls
+
+    def test_approve_refetches_fresh_price_and_buys_without_shadow_webhook(self):
+        mint = "MintApprove11111111111111111111111111111"
+        original = _pair(token=mint, price_usd=1.0, volume_24h=123456)
+        fresh = _pair(token=mint, price_usd=1.05, volume_24h=123456)
+        feed = _CycleFeed([original], fresh=[fresh])
+
+        def comments(req_id):
+            return [_comment("iibanez", _verdict_json(req_id, mint, "approve", "clean x"))]
+
+        trader, state, payloads, shadow = self._run_cycle(feed, comments)
+        self.assertEqual(len(payloads), 1)
+        self.assertEqual(payloads[0]["event"], "pre_buy")
+        self.assertEqual(payloads[0]["mint"], mint)
+        self.assertEqual(payloads[0]["entry_price"], 1.0)
+        self.assertEqual(payloads[0]["volume_24h"], 123456)
+        self.assertEqual(payloads[0]["verdict_issue_number"], 3)
+        self.assertIn(mint, state.positions)
+        self.assertAlmostEqual(state.positions[mint]["mkt_entry_price"], 1.05)
+        self.assertEqual(shadow, [])
+        self.assertGreaterEqual(len(feed.best_pairs_calls), 2)
+        self.assertEqual(feed.best_pairs_calls[-1], [mint])
+        with open(self.trades_path) as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(list(rows[0].keys()),
+                         ["time", "side", "symbol", "token", "price", "usd", "pnl_usd", "pnl_pct", "reason"])
+        self.assertEqual(rows[0]["side"], "BUY")
+        self.assertEqual(float(rows[0]["price"]), 1.05)
+
+    def test_approve_skips_when_fresh_price_drifts_above_max(self):
+        mint = "MintDrift1111111111111111111111111111111"
+        original = _pair(token=mint, price_usd=1.0)
+        pumped = _pair(token=mint, price_usd=1.20)  # +20% > 15%
+        feed = _CycleFeed([original], fresh=[pumped])
+
+        def comments(req_id):
+            return [_comment("iibanez", "```json\n" + _verdict_json(req_id, mint, "approve") + "\n```")]
+
+        trader, state, payloads, shadow = self._run_cycle(feed, comments)
+        self.assertEqual(state.positions, {})
+        self.assertEqual(state.cash, 200)
+        self.assertIn(mint, state.judge_skip_until)
+        remaining = state.judge_skip_until[mint] - time.time()
+        self.assertGreater(remaining, 14 * 60)
+        self.assertLessEqual(remaining, 15 * 60 + 5)
+        self.assertFalse(os.path.exists(self.trades_path))
+        self.assertEqual(shadow, [])
+
+    def test_veto_skips_buy_and_applies_normal_cooldown(self):
+        mint = "MintVeto11111111111111111111111111111111"
+        feed = _CycleFeed([_pair(token=mint)])
+
+        def comments(req_id):
+            return [_comment("iibanez", _verdict_json(req_id, mint, "veto", "bundle on x"))]
+
+        trader, state, payloads, shadow = self._run_cycle(feed, comments)
+        self.assertEqual(state.positions, {})
+        self.assertIn(mint, state.cooldown)
+        self.assertNotIn(mint, state.judge_skip_until)
+        self.assertGreater(time.time() - state.cooldown[mint], -1)
+        self.assertLess(time.time() - state.cooldown[mint], 5)
+        # cooldown normal (360 min): el mint no vuelve a ser candidato de inmediato
+        elapsed = time.time() - state.cooldown[mint]
+        self.assertLess(elapsed, self.cfg["cooldown_minutes"] * 60)
+        self.assertEqual(len(payloads), 1)
+        self.assertEqual(shadow, [])
+
+    def test_untrusted_comment_is_ignored_and_times_out_fail_closed(self):
+        mint = "MintUntrusted1111111111111111111111111111"
+        feed = _CycleFeed([_pair(token=mint)])
+
+        def comments(req_id):
+            return [_comment("not-iibanez", _verdict_json(req_id, mint, "approve", "forged"))]
+
+        trader, state, payloads, shadow = self._run_cycle(feed, comments)
+        self.assertEqual(len(payloads), 1)
+        self.assertEqual(state.positions, {})
+        self.assertIn(mint, state.judge_skip_until)
+        self.assertEqual(shadow, [])
+
+    def test_timeout_fail_closed_by_default(self):
+        mint = "MintTimeout111111111111111111111111111111"
+        feed = _CycleFeed([_pair(token=mint)])
+        trader, state, payloads, shadow = self._run_cycle(feed, comments_for_request=lambda req: [])
+        self.assertEqual(state.positions, {})
+        self.assertIn(mint, state.judge_skip_until)
+        self.assertEqual(shadow, [])
+
+    def test_timeout_fail_open_still_buys(self):
+        os.environ["X_JUDGE_FAIL_OPEN"] = "true"
+        mint = "MintFailOpen11111111111111111111111111111"
+        original = _pair(token=mint, price_usd=1.0)
+        feed = _CycleFeed([original])
+        trader, state, payloads, shadow = self._run_cycle(feed, comments_for_request=lambda req: [])
+        self.assertIn(mint, state.positions)
+        self.assertEqual(len(shadow), 1)
+        self.assertEqual(shadow[0]["event"], "buy")
+
+    def test_webhook_failure_fail_closed(self):
+        mint = "MintHookFail11111111111111111111111111111"
+        feed = _CycleFeed([_pair(token=mint)])
+        trader, state, payloads, shadow = self._run_cycle(
+            feed, comments_for_request=lambda req: [], webhook_ok=False)
+        self.assertEqual(state.positions, {})
+        self.assertIn(mint, state.judge_skip_until)
+
+    def test_per_cycle_evaluation_cap(self):
+        pairs = [
+            _pair(token="MintCapA111111111111111111111111111111", symbol="AAA",
+                  change_m5=9.0, change_h1=30.0),
+            _pair(token="MintCapB111111111111111111111111111111", symbol="BBB",
+                  change_m5=8.0, change_h1=25.0),
+            _pair(token="MintCapC111111111111111111111111111111", symbol="CCC",
+                  change_m5=7.0, change_h1=20.0),
+        ]
+        feed = _CycleFeed(pairs, fresh=pairs)
+
+        def comments(req_id):
+            mint = req_id.split("-", 1)[1]
+            full = next(p.token for p in pairs if p.token.startswith(mint) or p.token[:8] == mint)
+            return [_comment("iibanez", _verdict_json(req_id, full, "approve"))]
+
+        trader, state, payloads, shadow = self._run_cycle(feed, comments)
+        self.assertEqual(len(payloads), 2)
+        self.assertEqual(len(state.positions), 2)
+        self.assertNotIn(pairs[2].token, state.positions)
+        self.assertEqual(shadow, [])
+
+    def test_github_poll_headers_and_since_query(self):
+        captured = {}
+
+        def capture(req, timeout=15):
+            captured["url"] = req.full_url
+            captured["headers"] = {k.lower(): v for k, v in req.headers.items()}
+            return _Resp(b"[]")
+
+        with mock.patch("urllib.request.urlopen", capture):
+            comments = memebot.github_issue_comments(
+                "iibanez/memebot", 3, "2026-12-22T09:00:00Z")
+        self.assertEqual(comments, [])
+        self.assertIn("/repos/iibanez/memebot/issues/3/comments?", captured["url"])
+        self.assertIn("since=2026-12-22T09%3A00%3A00Z", captured["url"])
+        self.assertIn("per_page=100", captured["url"])
+        self.assertEqual(captured["headers"].get("authorization"), "Bearer gh-token")
+        self.assertEqual(captured["headers"].get("accept"), "application/vnd.github+json")
+        self.assertEqual(captured["headers"].get("user-agent"), "memebot")
+
+    def test_binding_disabled_without_webhook_env_keeps_shadow_buy(self):
+        os.environ.pop("GROKBOT_WEBHOOK_URL", None)
+        os.environ.pop("GROKBOT_WEBHOOK_KEY", None)
+        mint = "MintNoBind1111111111111111111111111111111"
+        feed = _CycleFeed([_pair(token=mint)])
+        trader, state = self._trader(feed)
+        shadow = []
+        with mock.patch.object(memebot, "consult_x_judge", side_effect=AssertionError("no judge")), \
+             mock.patch.object(memebot, "notify_buy_webhook", lambda payload, timeout=5: shadow.append(payload)):
+            trader.step(now=time.time())
+        self.assertIn(mint, state.positions)
+        self.assertEqual(len(shadow), 1)
 
 
 class ScanOutputTests(unittest.TestCase):

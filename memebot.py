@@ -19,12 +19,14 @@ import csv
 import json
 import os
 import random
+import re
 import sys
 import threading
 import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, asdict, field
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.json")
@@ -156,6 +158,7 @@ class Pair:
     change_h1: float
     url: str = ""
     name: str = ""
+    volume_24h: float = 0.0
 
 
 def _parse_dexscreener_pair(p):
@@ -182,6 +185,7 @@ def _parse_dexscreener_pair(p):
             change_h1=float(pc.get("h1") or 0),
             url=p.get("url", ""),
             name=base.get("name") or "",
+            volume_24h=float((p.get("volume") or {}).get("h24") or 0),
         )
     except (KeyError, TypeError, ValueError):
         return None
@@ -562,6 +566,234 @@ def buy_webhook_payload(p: Pair, trade_id, now):
 
 
 # ----------------------------------------------------------------------------
+# Juez X vinculante (pre-buy): webhook asíncrono + veredicto en GitHub Issue
+# ----------------------------------------------------------------------------
+X_JUDGE_SHORT_COOLDOWN_MIN = 15
+_JSON_FENCE_RE = re.compile(
+    r"```(?:json)?\s*(\{.*?\})\s*```",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def _env_str(name, default=""):
+    raw = os.environ.get(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    return str(raw).strip()
+
+
+def _env_bool(name, default):
+    raw = os.environ.get(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    return str(raw).strip().lower() in ("1", "true", "yes", "on")
+
+
+def _env_int(name, default):
+    raw = os.environ.get(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    try:
+        return int(str(raw).strip())
+    except ValueError:
+        return default
+
+
+def _env_float(name, default):
+    raw = os.environ.get(name)
+    if raw is None or str(raw).strip() == "":
+        return default
+    try:
+        return float(str(raw).strip())
+    except ValueError:
+        return default
+
+
+def x_judge_binding_enabled():
+    """Vinculante por defecto si hay URL y clave del webhook de Grok Bot."""
+    if not _env_bool("X_JUDGE_BINDING", True):
+        return False
+    url = _env_str("GROKBOT_WEBHOOK_URL")
+    key = _env_str("GROKBOT_WEBHOOK_KEY")
+    return bool(url and key)
+
+
+def x_judge_issue_number():
+    return _env_int("X_JUDGE_ISSUE_NUMBER", 3)
+
+
+def x_judge_repo():
+    return _env_str("X_JUDGE_REPO", "iibanez/memebot")
+
+
+def x_judge_trusted_author():
+    return _env_str("X_JUDGE_TRUSTED_AUTHOR", "iibanez")
+
+
+def x_judge_timeout_sec():
+    return max(0, _env_int("X_JUDGE_TIMEOUT_SEC", 90))
+
+
+def x_judge_poll_sec():
+    return max(0.1, _env_float("X_JUDGE_POLL_SEC", 4))
+
+
+def x_judge_max_drift_pct():
+    return _env_float("X_JUDGE_MAX_DRIFT_PCT", 15.0)
+
+
+def x_judge_fail_open():
+    return _env_bool("X_JUDGE_FAIL_OPEN", False)
+
+
+def x_judge_max_per_cycle():
+    return max(0, _env_int("X_JUDGE_MAX_PER_CYCLE", 2))
+
+
+def utc_iso(ts=None):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() if ts is None else ts))
+
+
+def pre_buy_webhook_payload(p: Pair, request_id, issue_number):
+    return {
+        "event": "pre_buy",
+        "source": "memebot",
+        "request_id": request_id,
+        "verdict_issue_number": issue_number,
+        "mint": p.token,
+        "symbol": p.symbol,
+        "name": p.name or p.symbol,
+        "entry_price": p.price_usd,
+        "fdv": p.fdv_usd,
+        "liquidity": p.liquidity_usd,
+        "volume_24h": p.volume_24h,
+        "change_1h": p.change_h1,
+        "pair_address": p.pair_address,
+    }
+
+
+def post_grokbot_webhook_accepted(payload, timeout=10):
+    """POST que acepta cualquier 2xx (p. ej. 202 vacío). Nunca lanza."""
+    try:
+        hdrs = dict(UA)
+        hdrs.update(grokbot_webhook_headers())
+        body = json.dumps(payload).encode()
+        req = urllib.request.Request(grokbot_webhook_url(), data=body, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            status = int(getattr(r, "status", 200) or 200)
+            r.read()
+        if 200 <= status < 300:
+            return True, f"HTTP {status}"
+        return False, f"HTTP {status}"
+    except urllib.error.HTTPError as e:
+        if 200 <= int(e.code) < 300:
+            return True, f"HTTP {e.code}"
+        return False, f"HTTP {e.code}"
+    except Exception as e:
+        return False, str(e)
+
+
+def parse_x_judge_verdict(body):
+    """Extrae el JSON del veredicto (plano o en bloque ```json)."""
+    if not body or not isinstance(body, str):
+        return None
+    text = body.strip()
+    blobs = []
+    if text.startswith("{"):
+        blobs.append(text)
+    for match in _JSON_FENCE_RE.finditer(text):
+        blobs.append(match.group(1).strip())
+    if not blobs:
+        start, end = text.find("{"), text.rfind("}")
+        if start != -1 and end > start:
+            blobs.append(text[start:end + 1])
+    for raw in blobs:
+        try:
+            data = json.loads(raw)
+        except (TypeError, ValueError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict) and data.get("request_id") and data.get("verdict"):
+            return data
+    return None
+
+
+def github_issue_comments(repo, issue_number, since_iso, timeout=15):
+    """GET comentarios del issue. Devuelve lista o None si falla."""
+    url = (
+        f"https://api.github.com/repos/{repo}/issues/{int(issue_number)}/comments"
+        f"?since={quote(since_iso, safe='')}&per_page=100"
+    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "memebot",
+    }
+    token = _env_str("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        data = http_json(url, timeout=timeout, headers=headers)
+    except Exception as e:
+        log(f"aviso: GitHub comments falló: {e}")
+        return None
+    if isinstance(data, list):
+        return data
+    log("aviso: GitHub comments no devolvió una lista")
+    return None
+
+
+def find_trusted_x_judge_verdict(comments, request_id, trusted_author):
+    """Solo acepta comentarios del autor de confianza con request_id coincidente."""
+    trusted = (trusted_author or "").lower()
+    for comment in comments or []:
+        login = ((comment.get("user") or {}).get("login") or "")
+        if login.lower() != trusted:
+            continue
+        verdict = parse_x_judge_verdict(comment.get("body") or "")
+        if not verdict:
+            continue
+        if str(verdict.get("request_id")) != str(request_id):
+            continue
+        return verdict
+    return None
+
+
+def wait_for_x_judge_verdict(request_id, since_iso, timeout_sec=None, poll_sec=None,
+                             repo=None, issue_number=None, trusted_author=None):
+    """Sondea el issue hasta timeout. Devuelve el dict del veredicto o None."""
+    timeout_sec = x_judge_timeout_sec() if timeout_sec is None else timeout_sec
+    poll_sec = x_judge_poll_sec() if poll_sec is None else poll_sec
+    repo = repo or x_judge_repo()
+    issue_number = x_judge_issue_number() if issue_number is None else issue_number
+    trusted_author = trusted_author or x_judge_trusted_author()
+    deadline = time.time() + max(0.0, float(timeout_sec))
+    while True:
+        comments = github_issue_comments(repo, issue_number, since_iso)
+        verdict = find_trusted_x_judge_verdict(comments, request_id, trusted_author)
+        if verdict:
+            return verdict
+        remaining = deadline - time.time()
+        if remaining <= 0:
+            return None
+        time.sleep(min(float(poll_sec), remaining))
+
+
+def consult_x_judge(p: Pair):
+    """Envía pre_buy y espera el veredicto. Devuelve (verdict_dict|None, detalle)."""
+    request_id = f"{int(time.time())}-{p.token[:8]}"
+    since_iso = utc_iso(time.time() - 5)
+    issue_number = x_judge_issue_number()
+    payload = pre_buy_webhook_payload(p, request_id, issue_number)
+    log(f"XJUDGE  {p.symbol:<10} consultando request_id={request_id}")
+    ok, detail = post_grokbot_webhook_accepted(payload, timeout=10)
+    if not ok:
+        return None, f"webhook falló: {detail}"
+    verdict = wait_for_x_judge_verdict(request_id, since_iso)
+    if not verdict:
+        return None, "timeout"
+    return verdict, "ok"
+
+
+# ----------------------------------------------------------------------------
 # Estado de la cartera
 # ----------------------------------------------------------------------------
 @dataclass
@@ -589,6 +821,7 @@ class State:
     wins: int = 0
     losses: int = 0
     loss_cooldown: dict = field(default_factory=dict)  # mint -> timestamp de pérdida
+    judge_skip_until: dict = field(default_factory=dict)  # mint -> timestamp hasta el que no reconsultar
 
     @classmethod
     def load(cls, cfg):
@@ -596,6 +829,7 @@ class State:
             with open(STATE_FILE) as f:
                 data = json.load(f)
             data.setdefault("loss_cooldown", {})
+            data.setdefault("judge_skip_until", {})
             return cls(**data)
         return cls(cash=cfg["starting_cash_usd"])
 
@@ -710,7 +944,7 @@ class Trader:
         self.shadow_webhook = not isinstance(feed, FakeFeed)
 
     # -- compras --
-    def try_open(self, p: Pair, now):
+    def try_open(self, p: Pair, now, shadow=None):
         cfg = self.cfg
         size = min(cfg["position_size_usd"], self.s.cash)
         if size < 1:
@@ -732,12 +966,66 @@ class Trader:
                    "side": "BUY", "symbol": p.symbol, "token": p.token,
                    "price": p.price_usd, "usd": round(size, 2), "pnl_usd": "", "pnl_pct": "",
                    "reason": "entry"})
-        if self.shadow_webhook:
+        send_shadow = self.shadow_webhook if shadow is None else bool(shadow)
+        if send_shadow:
             try:
                 notify_buy_webhook(buy_webhook_payload(p, trade_id, now))
             except Exception as e:
                 log(f"aviso: webhook sombra no enviado: {e}")
         return True
+
+    def _short_judge_skip(self, mint, now):
+        self.s.judge_skip_until[mint] = now + X_JUDGE_SHORT_COOLDOWN_MIN * 60
+
+    def _fresh_pair(self, mint):
+        try:
+            market = self.feed.best_pairs([mint]) or {}
+        except Exception as e:
+            log(f"aviso: no se pudo refrescar precio de {mint[:8]}: {e}")
+            return None
+        return market.get(mint)
+
+    def apply_x_judge(self, p: Pair, now):
+        """Consulta al juez X. Devuelve (pair_para_comprar|None, judged, now)."""
+        verdict, detail = consult_x_judge(p)
+        now = time.time()
+        if verdict is None:
+            if x_judge_fail_open():
+                log(f"XJUDGE  {p.symbol:<10} {detail}; FAIL_OPEN=true, se compra igual")
+                return p, False, now
+            log(f"SKIP    {p.symbol:<10} X judge {detail}; fail-closed, cooldown {X_JUDGE_SHORT_COOLDOWN_MIN}m")
+            self._short_judge_skip(p.token, now)
+            return None, False, now
+
+        decision = str(verdict.get("verdict") or "").strip().lower()
+        reason = verdict.get("reason") or ""
+        if decision == "veto":
+            log(f"VETO    {p.symbol:<10} X judge: {reason or 'sin motivo'}")
+            self.s.cooldown[p.token] = now
+            return None, True, now
+        if decision != "approve":
+            if x_judge_fail_open():
+                log(f"XJUDGE  {p.symbol:<10} veredicto desconocido {decision!r}; FAIL_OPEN=true")
+                return p, False, now
+            log(f"SKIP    {p.symbol:<10} X judge veredicto desconocido {decision!r}; fail-closed")
+            self._short_judge_skip(p.token, now)
+            return None, False, now
+
+        log(f"XJUDGE  {p.symbol:<10} approve: {reason or 'ok'}")
+        fresh = self._fresh_pair(p.token)
+        if not fresh or fresh.price_usd <= 0:
+            log(f"SKIP    {p.symbol:<10} X judge approve pero no hay precio fresco; cooldown {X_JUDGE_SHORT_COOLDOWN_MIN}m")
+            self._short_judge_skip(p.token, now)
+            return None, True, now
+        max_drift = x_judge_max_drift_pct()
+        if p.price_usd > 0:
+            drift_pct = 100.0 * (fresh.price_usd / p.price_usd - 1.0)
+            if drift_pct > max_drift:
+                log(f"SKIP    {p.symbol:<10} precio subió {drift_pct:+.1f}% > {max_drift:.1f}% "
+                    f"mientras esperaba el juez; cooldown {X_JUDGE_SHORT_COOLDOWN_MIN}m")
+                self._short_judge_skip(p.token, now)
+                return None, True, now
+        return fresh, True, now
 
     # -- ventas --
     def close(self, mint, price, liquidity, reason, now, limit_order=False):
@@ -855,6 +1143,8 @@ class Trader:
             loss_cd = cfg.get("cooldown_loss_minutes", 0) * 60
             if loss_cd and now - self.s.loss_cooldown.get(mint, 0) < loss_cd:
                 continue
+            if now < self.s.judge_skip_until.get(mint, 0):
+                continue
             why = all_entry_reasons(cfg, p, check_onchain=check_onchain)
             if why:
                 if not entry_reasons(cfg, p):
@@ -862,10 +1152,23 @@ class Trader:
                 continue
             cands.append(p)
         cands.sort(key=score, reverse=True)
+        binding = x_judge_binding_enabled() and not isinstance(self.feed, FakeFeed)
+        judge_evals = 0
+        max_evals = x_judge_max_per_cycle()
         for p in cands:
             if len(self.s.positions) >= cfg["max_open_positions"]:
                 break
-            self.try_open(p, now)
+            buy_pair, shadow = p, None
+            if binding:
+                if judge_evals >= max_evals:
+                    log(f"SKIP    {p.symbol:<10} X judge: tope de {max_evals} evaluaciones por ciclo")
+                    continue
+                judge_evals += 1
+                buy_pair, judged, now = self.apply_x_judge(p, now)
+                if buy_pair is None:
+                    continue
+                shadow = not judged
+            self.try_open(buy_pair, now, shadow=shadow)
 
         self.s.save()
         eq = self.equity(market)
