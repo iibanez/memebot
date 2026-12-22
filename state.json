@@ -1,31 +1,16 @@
 {
-  "cash": 176.9049641295358,
-  "positions": {
-    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": {
-      "token": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
-      "symbol": "SOLC",
-      "entry_price": 0.0025745650081401886,
-      "qty": 7729.461068988636,
-      "cost_usd": 20.0,
-      "opened_at": 1797963989.5145915,
-      "peak_price": 0.0028689285585616867,
-      "url": "https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc",
-      "pair_address": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
-      "mkt_entry_price": 0.002561,
-      "last_checked": 1797969028.755518,
-      "last_liquidity": 123291.93
-    }
-  },
+  "cash": 192.5789904842891,
+  "positions": {},
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
     "83DJ7MgtxmKs9D7Vo4ZxVe7D8vzYKcPEF48jRFSGpump": 1797934925.9870656,
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797963027.154728,
     "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797937244.801175,
-    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797938490.0505416,
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797969324.885984,
     "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797968165.075327,
     "7MxvAbWGHEsqrP1uUCLydTkGaAjeRyVAZxNdyRS5pump": 1797943877.612142,
-    "FmfvfVzs34gWQgCQ2w4qdP8ZBX9JvS3fPFJawJJJ6Ler": 1797947175.574266,
+    "FmfvfVzs34gWQgCQ2w4qdP8ZBX9JvS3fPFJawJJJ6Ler": 1797969368.7509265,
     "E4Lf9JNFuDi4kXwsQHvjbBpwWETWw3PAHuEwmU1Jpump": 1797947473.1831603,
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797948100.885015,
     "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump": 1797949883.1200333,
@@ -34,11 +19,12 @@
     "GPQDTzYRoAWVCwEQKGc6MGVjUY2s1g1xASE1LvoEpump": 1797958274.0076113,
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797963678.1551492
   },
-  "realized_pnl": -3.095035870464189,
+  "realized_pnl": -7.421009515710882,
   "wins": 1,
-  "losses": 1,
+  "losses": 2,
   "loss_cooldown": {
-    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797963027.154728
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797963027.154728,
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797969324.885984
   },
   "judge_skip_until": {}
 }

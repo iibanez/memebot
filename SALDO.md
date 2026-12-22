@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 19:50 UTC_
+_Actualizado: 2026-12-22 19:56 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$193.27** (-3.4%) |
-| Caja disponible | $176.90 |
+| **Valor total (equity)** | **$192.58** (-3.7%) |
+| Caja disponible | $192.58 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-3.10 |
-| Operaciones cerradas | 2 (ganadoras 1, perdedoras 1, win rate 50%) |
+| PnL realizado | $-7.42 |
+| Operaciones cerradas | 3 (ganadoras 1, perdedoras 2, win rate 33%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [SOLC](https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc) | $20.00 | $16.36 | -18.2% | 84 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-22 19:55:24 | SELL | SOLC | $15.67 | -4.33 (-21.6%) | stop loss -20.0% |
 | 2026-12-22 18:26:29 | BUY | SOLC | $20.0 |  | entry |
 | 2026-12-22 18:10:27 | SELL | Cheese | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-22 17:06:07 | BUY | Cheese | $20.0 |  | entry |

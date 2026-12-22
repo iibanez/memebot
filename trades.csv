@@ -4,3 +4,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-22 17:06:07,BUY,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.0007354,20.0,,,entry
 2026-12-22 18:10:27,SELL,Cheese,5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump,0.00058832,15.66,-4.34,-21.68,stop loss -20.0%
 2026-12-22 18:26:29,BUY,SOLC,9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC,0.002561,20.0,,,entry
+2026-12-22 19:55:24,SELL,SOLC,9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC,0.0020488,15.67,-4.33,-21.63,stop loss -20.0%
