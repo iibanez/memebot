@@ -1,5 +1,5 @@
 {
-  "cash": 164.9913589160018,
+  "cash": 144.9913589160018,
   "positions": {
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
       "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
       "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
       "mkt_entry_price": 0.001725,
-      "last_checked": 1797899738.488766,
-      "last_liquidity": 90439.24
+      "last_checked": 1797900031.7477584,
+      "last_liquidity": 88485.53
+    },
+    "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": {
+      "token": "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump",
+      "symbol": "CLANKER",
+      "entry_price": 0.0006596695942529182,
+      "qty": 30166.617005497923,
+      "cost_usd": 20.0,
+      "opened_at": 1797900031.7477584,
+      "peak_price": 0.0006559,
+      "url": "https://dexscreener.com/solana/2xsdunatfkmxmp4jafhmlvcdu5qvh1cytmjjep1hu2g8",
+      "pair_address": "2xsdunaTFkMXMP4JAFHMLvcDU5qVh1cytmjjeP1hU2G8",
+      "mkt_entry_price": 0.0006559,
+      "last_checked": 1797900031.7477584,
+      "last_liquidity": 53532.56
     }
   },
   "cooldown": {
