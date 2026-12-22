@@ -1,10 +1,26 @@
 {
-  "cash": 200.0,
-  "positions": {},
+  "cash": 180.0,
+  "positions": {
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": {
+      "token": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
+      "symbol": "OBLIT",
+      "entry_price": 0.0001626330281894456,
+      "qty": 122361.36916063062,
+      "cost_usd": 20.0,
+      "opened_at": 1797935236.5959697,
+      "peak_price": 0.0001616,
+      "url": "https://dexscreener.com/solana/cmsaldspugljnvs8fce3b5dyav66xodsnhjfwr9n2uka",
+      "pair_address": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
+      "mkt_entry_price": 0.0001616,
+      "last_checked": 1797935236.5959697,
+      "last_liquidity": 28725.29
+    }
+  },
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
-    "83DJ7MgtxmKs9D7Vo4ZxVe7D8vzYKcPEF48jRFSGpump": 1797934925.9870656
+    "83DJ7MgtxmKs9D7Vo4ZxVe7D8vzYKcPEF48jRFSGpump": 1797934925.9870656,
+    "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797935176.5047987
   },
   "realized_pnl": 0.0,
   "wins": 0,
