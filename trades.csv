@@ -108,3 +108,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-22 01:55:23,SELL,Pilly,5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump,0.00069,24.61,4.61,23.07,take profit +25.0%
 2026-12-22 02:50:41,SELL,CLANKER,BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump,0.0007306763308933021,21.81,1.81,9.03,trailing +11.4%
 2026-12-22 03:05:25,BUY,SOLC,9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC,0.002282,20.0,,,entry
+2026-12-22 04:05:24,BUY,J*B,9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump,0.0002249,20.0,,,entry
