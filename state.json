@@ -1,6 +1,21 @@
 {
-  "cash": 184.47173437127898,
-  "positions": {},
+  "cash": 164.47173437127898,
+  "positions": {
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": {
+      "token": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
+      "symbol": "OBLIT",
+      "entry_price": 0.00025887115278417364,
+      "qty": 76872.21919466264,
+      "cost_usd": 20.0,
+      "opened_at": 1797921631.1445777,
+      "peak_price": 0.0002573,
+      "url": "https://dexscreener.com/solana/cmsaldspugljnvs8fce3b5dyav66xodsnhjfwr9n2uka",
+      "pair_address": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
+      "mkt_entry_price": 0.0002573,
+      "last_checked": 1797921631.1445777,
+      "last_liquidity": 36156.33
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
