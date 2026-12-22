@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 08:35 UTC_
+_Actualizado: 2026-12-22 08:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$167.61** (-16.2%) |
-| Caja disponible | $149.68 |
+| **Valor total (equity)** | **$165.35** (-17.3%) |
+| Caja disponible | $165.35 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-30.32 |
-| Operaciones cerradas | 57 (ganadoras 29, perdedoras 28, win rate 51%) |
+| PnL realizado | $-34.65 |
+| Operaciones cerradas | 58 (ganadoras 29, perdedoras 29, win rate 50%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [Pilly](https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d) | $20.00 | $17.93 | -10.4% | 40 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-22 08:40:27 | SELL | Pilly | $15.67 | -4.33 (-21.6%) | stop loss -20.0% |
 | 2026-12-22 08:30:35 | SELL | Light | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2026-12-22 08:25:26 | BUY | Light | $20.0 |  | entry |
 | 2026-12-22 08:05:24 | SELL | BANTHROPIC | $13.91 | -6.09 (-30.5%) | stop loss con hueco -29.0% |
@@ -29,6 +28,5 @@ _Actualizado: 2026-12-22 08:35 UTC_
 | 2026-12-22 06:40:31 | BUY | OBLIT | $20.0 |  | entry |
 | 2026-12-22 04:20:30 | SELL | SOLC | $15.67 | -4.33 (-21.6%) | stop loss -20.0% |
 | 2026-12-22 04:15:30 | SELL | J*B | $15.65 | -4.35 (-21.7%) | stop loss -20.0% |
-| 2026-12-22 04:05:24 | BUY | J*B | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)

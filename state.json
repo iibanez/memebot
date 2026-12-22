@@ -1,21 +1,6 @@
 {
-  "cash": 149.67541902660375,
-  "positions": {
-    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": {
-      "token": "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump",
-      "symbol": "Pilly",
-      "entry_price": 0.0010496199646391415,
-      "qty": 18959.243031206635,
-      "cost_usd": 20.0,
-      "opened_at": 1797926135.4615989,
-      "peak_price": 0.0011250188879705885,
-      "url": "https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d",
-      "pair_address": "vYVCAUs1VBxVNJvsrLgVz6uH2RS2iQJTtZTLQwkgZ9D",
-      "mkt_entry_price": 0.001044,
-      "last_checked": 1797928523.8294525,
-      "last_liquidity": 99478.85
-    }
-  },
+  "cash": 165.34711206742202,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -53,14 +38,14 @@
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
     "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797888635.0396163,
     "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797922227.074177,
-    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797904523.9810994,
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797928827.4564915,
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797907841.8036277,
     "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944,
     "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139
   },
-  "realized_pnl": -30.32458097339628,
+  "realized_pnl": -34.65288793257802,
   "wins": 29,
-  "losses": 28,
+  "losses": 29,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
@@ -74,6 +59,7 @@
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
     "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944,
     "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797922227.074177,
-    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139
+    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139,
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797928827.4564915
   }
 }
