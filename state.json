@@ -1,20 +1,6 @@
 {
-  "cash": 144.9913589160018,
+  "cash": 166.72623979410284,
   "positions": {
-    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
-      "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
-      "symbol": "BANTHROPIC",
-      "entry_price": 0.0017343949176009633,
-      "qty": 11473.742109165038,
-      "cost_usd": 20.0,
-      "opened_at": 1797896731.3697524,
-      "peak_price": 0.0017699651461756524,
-      "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
-      "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
-      "mkt_entry_price": 0.001725,
-      "last_checked": 1797900327.902841,
-      "last_liquidity": 89119.44
-    },
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": {
       "token": "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump",
       "symbol": "CLANKER",
@@ -22,12 +8,12 @@
       "qty": 30166.617005497923,
       "cost_usd": 20.0,
       "opened_at": 1797900031.7477584,
-      "peak_price": 0.0006559,
+      "peak_price": 0.0006869857487840532,
       "url": "https://dexscreener.com/solana/2xsdunatfkmxmp4jafhmlvcdu5qvh1cytmjjep1hu2g8",
       "pair_address": "2xsdunaTFkMXMP4JAFHMLvcDU5qVh1cytmjjeP1hU2G8",
       "mkt_entry_price": 0.0006559,
-      "last_checked": 1797900327.902841,
-      "last_liquidity": 52413.97
+      "last_checked": 1797900644.068605,
+      "last_liquidity": 53318.8
     }
   },
   "cooldown": {
@@ -61,15 +47,15 @@
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797860431.1587992,
     "cZ7ARPpd7snNJYURci5MjL1GTadjAKXHANpybFfpump": 1797846924.804263,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797847524.0038426,
-    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797852029.1107523,
+    "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797900644.068605,
     "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump": 1797880530.7364967,
     "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": 1797885640.630729,
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
     "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797888635.0396163,
     "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797897922.8256478
   },
-  "realized_pnl": -15.008641083998246,
-  "wins": 26,
+  "realized_pnl": -13.273760205897197,
+  "wins": 27,
   "losses": 23,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
