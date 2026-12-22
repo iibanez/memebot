@@ -1,5 +1,5 @@
 {
-  "cash": 143.822718773425,
+  "cash": 164.9913589160018,
   "positions": {
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
       "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
       "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
       "mkt_entry_price": 0.001725,
-      "last_checked": 1797897640.7220914,
-      "last_liquidity": 87656.28
-    },
-    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": {
-      "token": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
-      "symbol": "OBLIT",
-      "entry_price": 0.00017400870972940601,
-      "qty": 114362.09159268919,
-      "cost_usd": 20.0,
-      "opened_at": 1797897640.7220914,
-      "peak_price": 0.0001729,
-      "url": "https://dexscreener.com/solana/cmsaldspugljnvs8fce3b5dyav66xodsnhjfwr9n2uka",
-      "pair_address": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
-      "mkt_entry_price": 0.0001729,
-      "last_checked": 1797897640.7220914,
-      "last_liquidity": 28319.92
+      "last_checked": 1797897922.8256478,
+      "last_liquidity": 89142.23
     }
   },
   "cooldown": {
@@ -65,10 +51,11 @@
     "B8zPJ6C5J1zMhf3HYAw6zyE5j8FqdmdGLtkzApDGpump": 1797880530.7364967,
     "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": 1797885640.630729,
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
-    "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797888635.0396163
+    "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797888635.0396163,
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797897922.8256478
   },
-  "realized_pnl": -16.177281226575026,
-  "wins": 25,
+  "realized_pnl": -15.008641083998246,
+  "wins": 26,
   "losses": 23,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
