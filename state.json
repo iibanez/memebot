@@ -1,21 +1,6 @@
 {
-  "cash": 145.34711206742202,
-  "positions": {
-    "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": {
-      "token": "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump",
-      "symbol": "SPILLY",
-      "entry_price": 0.0013081970680279998,
-      "qty": 15211.775416984861,
-      "cost_usd": 20.0,
-      "opened_at": 1797930927.3538575,
-      "peak_price": 0.001371317322962096,
-      "url": "https://dexscreener.com/solana/cpwrwknno29u5gcurn56yroo9fbvuepytls9acfpejfo",
-      "pair_address": "CpwRwknno29U5gcuRN56yroo9FbVuEpYtLs9AcFPEjfo",
-      "mkt_entry_price": 0.001301,
-      "last_checked": 1797931230.1956964,
-      "last_liquidity": 73699.85
-    }
-  },
+  "cash": 161.01464038177534,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -56,11 +41,12 @@
     "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797928827.4564915,
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797907841.8036277,
     "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944,
-    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139
+    "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139,
+    "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797931527.059601
   },
-  "realized_pnl": -34.65288793257802,
+  "realized_pnl": -38.985359618224706,
   "wins": 29,
-  "losses": 29,
+  "losses": 30,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
@@ -75,6 +61,7 @@
     "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944,
     "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797922227.074177,
     "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": 1797928235.234139,
-    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797928827.4564915
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797928827.4564915,
+    "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797931527.059601
   }
 }

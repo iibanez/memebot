@@ -120,3 +120,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-22 08:30:35,SELL,Light,C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump,0.00020512000000000001,15.65,-4.35,-21.76,stop loss -20.0%
 2026-12-22 08:40:27,SELL,Pilly,5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump,0.0008352,15.67,-4.33,-21.64,stop loss -20.0%
 2026-12-22 09:15:27,BUY,SPILLY,47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump,0.001301,20.0,,,entry
+2026-12-22 09:25:27,SELL,SPILLY,47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump,0.0010408000000000001,15.67,-4.33,-21.66,stop loss -20.0%
