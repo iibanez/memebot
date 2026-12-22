@@ -1,6 +1,21 @@
 {
-  "cash": 193.1453699660292,
-  "positions": {},
+  "cash": 173.1453699660292,
+  "positions": {
+    "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": {
+      "token": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+      "symbol": "SOLC",
+      "entry_price": 0.002294158083159835,
+      "qty": 8674.206082865458,
+      "cost_usd": 20.0,
+      "opened_at": 1797908725.5941286,
+      "peak_price": 0.002282,
+      "url": "https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc",
+      "pair_address": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+      "mkt_entry_price": 0.002282,
+      "last_checked": 1797908725.5941286,
+      "last_liquidity": 122018.52
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
