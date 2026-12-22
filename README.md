@@ -28,8 +28,18 @@ Usa la API pública `https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary` y
 El take profit bajó de 40% a 25% y el trailing se estrechó porque, en las 25 operaciones cerradas, muchos ganadores llegaban a +20–30% y el trailing ancho devolvía casi todo el beneficio. El stop se mantiene en −20% porque varios trades ganadores primero perforaban −15/−19%.
 
 ## Webhook sombra (Grok Bot)
-En cada compra simulada el bot envía un POST JSON no bloqueante (timeout 5 s) a `GROKBOT_WEBHOOK_URL` (por defecto el automation de Grok Bot). Si existe `GROKBOT_WEBHOOK_KEY` en el entorno o en `.env`, añade `Authorization: Bearer …`. Si falta la clave o el HTTP falla, la compra **sigue igual**.
+Si el juez X vinculante **no** está activo, en cada compra simulada el bot envía un POST JSON no bloqueante (timeout 5 s) a `GROKBOT_WEBHOOK_URL` (por defecto el automation de Grok Bot). Si existe `GROKBOT_WEBHOOK_KEY` en el entorno o en `.env`, añade `Authorization: Bearer …`. Si falta la clave o el HTTP falla, la compra **sigue igual**.
 
 1. En GitHub: Settings → Secrets → `GROKBOT_WEBHOOK_KEY` (y opcionalmente `GROKBOT_WEBHOOK_URL`). El workflow ya las inyecta.
 2. En el EC2: exporta las mismas variables o ponlas en `.env`.
 3. Comprueba con `python3 memebot.py test-webhook`.
+
+## Juez X vinculante (pre-buy)
+Cuando `GROKBOT_WEBHOOK_KEY` está definida (la URL usa `GROKBOT_WEBHOOK_URL` o el webhook por defecto) y `X_JUDGE_BINDING` no es `false` (por defecto `true`), el bot consulta a Grok Bot **antes** de comprar, después de los filtros de mercado y on-chain:
+
+1. POST `event: "pre_buy"` con un `request_id` único.
+2. Grok Bot busca en X y publica un JSON de veredicto en [Issue #3](https://github.com/iibanez/memebot/issues/3).
+3. El bot sondea los comentarios (solo acepta los de `@iibanez`) hasta `X_JUDGE_TIMEOUT_SEC` (90 s).
+4. `approve` → relee el precio en DexScreener y compra si no subió más de `X_JUDGE_MAX_DRIFT_PCT` (15%). No reenvía el webhook sombra post-compra.
+5. `veto` → no compra y aplica el cooldown normal (360 min).
+6. Timeout o fallo del webhook → no compra (fail-closed) salvo `X_JUDGE_FAIL_OPEN=true`. Como máximo `X_JUDGE_MAX_PER_CYCLE` (2) consultas por ciclo, para no agotar el timeout de 5 min de GitHub Actions.
