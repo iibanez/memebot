@@ -116,3 +116,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-22 07:05:25,BUY,BANTHROPIC,A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump,0.001112,20.0,,,entry
 2026-12-22 07:55:35,BUY,Pilly,5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump,0.001044,20.0,,,entry
 2026-12-22 08:05:24,SELL,BANTHROPIC,A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump,0.000789609668894365,13.91,-6.09,-30.47,stop loss con hueco -29.0%
+2026-12-22 08:25:26,BUY,Light,C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump,0.0002564,20.0,,,entry
