@@ -1,6 +1,21 @@
 {
-  "cash": 165.34711206742202,
-  "positions": {},
+  "cash": 145.34711206742202,
+  "positions": {
+    "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": {
+      "token": "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump",
+      "symbol": "SPILLY",
+      "entry_price": 0.0013081970680279998,
+      "qty": 15211.775416984861,
+      "cost_usd": 20.0,
+      "opened_at": 1797930927.3538575,
+      "peak_price": 0.001301,
+      "url": "https://dexscreener.com/solana/cpwrwknno29u5gcurn56yroo9fbvuepytls9acfpejfo",
+      "pair_address": "CpwRwknno29U5gcuRN56yroo9FbVuEpYtLs9AcFPEjfo",
+      "mkt_entry_price": 0.001301,
+      "last_checked": 1797930927.3538575,
+      "last_liquidity": 75194.92
+    }
+  },
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
