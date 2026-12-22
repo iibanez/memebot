@@ -1,5 +1,5 @@
 {
-  "cash": 166.72623979410284,
+  "cash": 146.72623979410284,
   "positions": {
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": {
       "token": "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/2xsdunatfkmxmp4jafhmlvcdu5qvh1cytmjjep1hu2g8",
       "pair_address": "2xsdunaTFkMXMP4JAFHMLvcDU5qVh1cytmjjeP1hU2G8",
       "mkt_entry_price": 0.0006559,
-      "last_checked": 1797903038.0404012,
-      "last_liquidity": 54628.7
+      "last_checked": 1797903322.6586792,
+      "last_liquidity": 52506.89
+    },
+    "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": {
+      "token": "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump",
+      "symbol": "Pilly",
+      "entry_price": 0.000555066236914197,
+      "qty": 35851.577121013346,
+      "cost_usd": 20.0,
+      "opened_at": 1797903322.6586792,
+      "peak_price": 0.000552,
+      "url": "https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d",
+      "pair_address": "vYVCAUs1VBxVNJvsrLgVz6uH2RS2iQJTtZTLQwkgZ9D",
+      "mkt_entry_price": 0.000552,
+      "last_checked": 1797903322.6586792,
+      "last_liquidity": 72101.04
     }
   },
   "cooldown": {

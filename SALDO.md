@@ -1,11 +1,11 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 01:30 UTC_
+_Actualizado: 2026-12-22 01:35 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$187.44** (-6.3%) |
-| Caja disponible | $166.73 |
+| **Valor total (equity)** | **$185.72** (-7.1%) |
+| Caja disponible | $146.73 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-13.27 |
 | Operaciones cerradas | 50 (ganadoras 27, perdedoras 23, win rate 54%) |
@@ -14,12 +14,14 @@ _Actualizado: 2026-12-22 01:30 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [CLANKER](https://dexscreener.com/solana/2xsdunatfkmxmp4jafhmlvcdu5qvh1cytmjjep1hu2g8) | $20.00 | $20.72 | +3.6% | 50 min |
+| [CLANKER](https://dexscreener.com/solana/2xsdunatfkmxmp4jafhmlvcdu5qvh1cytmjjep1hu2g8) | $20.00 | $19.20 | -4.0% | 55 min |
+| [Pilly](https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d) | $20.00 | $19.79 | -1.0% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-22 01:35:22 | BUY | Pilly | $20.0 |  | entry |
 | 2026-12-22 00:50:44 | SELL | BANTHROPIC | $21.73 | +1.73 (+8.7%) | trailing +11.0% |
 | 2026-12-22 00:40:31 | BUY | CLANKER | $20.0 |  | entry |
 | 2026-12-22 00:05:22 | SELL | OBLIT | $21.17 | +1.17 (+5.8%) | trailing +8.3% |
@@ -29,6 +31,5 @@ _Actualizado: 2026-12-22 01:30 UTC_
 | 2026-12-21 21:20:28 | BUY | CC | $20.0 |  | entry |
 | 2026-12-21 20:55:23 | SELL | BUBU | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2026-12-21 20:40:40 | SELL | Cheesemas | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
-| 2026-12-21 20:30:34 | BUY | Cheesemas | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
