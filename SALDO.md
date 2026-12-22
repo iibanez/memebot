@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 09:15 UTC_
+_Actualizado: 2026-12-22 09:20 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$165.14** (-17.4%) |
+| **Valor total (equity)** | **$164.36** (-17.8%) |
 | Caja disponible | $145.35 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-34.65 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-22 09:15 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [SPILLY](https://dexscreener.com/solana/cpwrwknno29u5gcurn56yroo9fbvuepytls9acfpejfo) | $20.00 | $19.79 | -1.0% | 0 min |
+| [SPILLY](https://dexscreener.com/solana/cpwrwknno29u5gcurn56yroo9fbvuepytls9acfpejfo) | $20.00 | $19.01 | -4.9% | 5 min |
 
 ## Últimas operaciones
 
