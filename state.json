@@ -1,5 +1,5 @@
 {
-  "cash": 163.822718773425,
+  "cash": 143.822718773425,
   "positions": {
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": {
       "token": "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
@@ -12,8 +12,22 @@
       "url": "https://dexscreener.com/solana/h6r7sciasx8j79avcy3slk7pnwvjnsn889qzhvoqupqt",
       "pair_address": "H6R7SCiasX8j79AVCy3sLK7PnWvjnSN889qZhVoQUPqt",
       "mkt_entry_price": 0.001725,
-      "last_checked": 1797897324.3734355,
-      "last_liquidity": 89835.51
+      "last_checked": 1797897640.7220914,
+      "last_liquidity": 87656.28
+    },
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": {
+      "token": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
+      "symbol": "OBLIT",
+      "entry_price": 0.00017400870972940601,
+      "qty": 114362.09159268919,
+      "cost_usd": 20.0,
+      "opened_at": 1797897640.7220914,
+      "peak_price": 0.0001729,
+      "url": "https://dexscreener.com/solana/cmsaldspugljnvs8fce3b5dyav66xodsnhjfwr9n2uka",
+      "pair_address": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
+      "mkt_entry_price": 0.0001729,
+      "last_checked": 1797897640.7220914,
+      "last_liquidity": 28319.92
     }
   },
   "cooldown": {
