@@ -1,21 +1,6 @@
 {
-  "cash": 164.47173437127898,
-  "positions": {
-    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": {
-      "token": "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR",
-      "symbol": "OBLIT",
-      "entry_price": 0.00025887115278417364,
-      "qty": 76872.21919466264,
-      "cost_usd": 20.0,
-      "opened_at": 1797921631.1445777,
-      "peak_price": 0.0002573,
-      "url": "https://dexscreener.com/solana/cmsaldspugljnvs8fce3b5dyav66xodsnhjfwr9n2uka",
-      "pair_address": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
-      "mkt_entry_price": 0.0002573,
-      "last_checked": 1797921930.8902192,
-      "last_liquidity": 34298.47
-    }
-  },
+  "cash": 180.12202285752866,
+  "positions": {},
   "cooldown": {
     "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump": 1797667246.04351,
     "595qbnYgrnwHDSrCN9FbX2u8LQD8BKEaAgeEQfnTUUx8": 1797689725.85429,
@@ -52,14 +37,14 @@
     "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump": 1797885640.630729,
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
     "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump": 1797888635.0396163,
-    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797897922.8256478,
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797922227.074177,
     "5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump": 1797904523.9810994,
     "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797907841.8036277,
     "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944
   },
-  "realized_pnl": -15.528265628721044,
+  "realized_pnl": -19.877977142471373,
   "wins": 29,
-  "losses": 25,
+  "losses": 26,
   "loss_cooldown": {
     "F64mz8r4YeykNwdVzMU8uLQJkHrDPjLNJnxi13W9JQxr": 1797788440.3324935,
     "6mfa9HkjJAKo3nBWhyffauGRXw5G1ayAVfyerL96pump": 1797850229.9704905,
@@ -71,6 +56,7 @@
     "A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump": 1797852029.1107523,
     "2Qy95bnh9fSfLLpdA7bF9yjL2LWoMYzJWz8LSbiLpump": 1797860431.1587992,
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": 1797886523.4885767,
-    "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944
+    "9692Tcj1wgpH7uz1V4djBLHRQXb31BfbkWjdt8X4pump": 1797912930.6998944,
+    "6tnF34oy1V414TLG5ESR7k1JpfVVgtUe2BgCVFh2rKgR": 1797922227.074177
   }
 }
