@@ -449,6 +449,35 @@ class XJudgeParseTests(unittest.TestCase):
         self.assertEqual(found["verdict"], "approve")
 
 
+class XJudgeBindingEnabledTests(unittest.TestCase):
+    def setUp(self):
+        self._env = mock.patch.dict(os.environ, {}, clear=False)
+        self._env.start()
+        os.environ.pop("GROKBOT_WEBHOOK_URL", None)
+        os.environ.pop("GROKBOT_WEBHOOK_KEY", None)
+        os.environ.pop("X_JUDGE_BINDING", None)
+
+    def tearDown(self):
+        self._env.stop()
+
+    def test_enabled_when_only_webhook_key_is_set(self):
+        os.environ["GROKBOT_WEBHOOK_KEY"] = "test-key"
+        os.environ.pop("GROKBOT_WEBHOOK_URL", None)
+        self.assertTrue(memebot.grokbot_webhook_url())
+        self.assertTrue(memebot.x_judge_binding_enabled())
+
+    def test_enabled_when_webhook_url_is_empty(self):
+        os.environ["GROKBOT_WEBHOOK_KEY"] = "test-key"
+        os.environ["GROKBOT_WEBHOOK_URL"] = ""
+        self.assertEqual(memebot.grokbot_webhook_url(), memebot.DEFAULT_GROKBOT_WEBHOOK_URL)
+        self.assertTrue(memebot.x_judge_binding_enabled())
+
+    def test_disabled_when_webhook_key_is_missing(self):
+        os.environ.pop("GROKBOT_WEBHOOK_KEY", None)
+        os.environ["GROKBOT_WEBHOOK_URL"] = "https://example.test/webhook"
+        self.assertFalse(memebot.x_judge_binding_enabled())
+
+
 class XJudgeGateTests(unittest.TestCase):
     def setUp(self):
         self.cfg = dict(memebot.DEFAULT_CONFIG)

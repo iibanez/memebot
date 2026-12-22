@@ -35,7 +35,7 @@ Si el juez X vinculante **no** está activo, en cada compra simulada el bot env�
 3. Comprueba con `python3 memebot.py test-webhook`.
 
 ## Juez X vinculante (pre-buy)
-Cuando `GROKBOT_WEBHOOK_URL` y `GROKBOT_WEBHOOK_KEY` están definidas, y `X_JUDGE_BINDING` no es `false` (por defecto `true`), el bot consulta a Grok Bot **antes** de comprar, después de los filtros de mercado y on-chain:
+Cuando `GROKBOT_WEBHOOK_KEY` está definida (la URL usa `GROKBOT_WEBHOOK_URL` o el webhook por defecto) y `X_JUDGE_BINDING` no es `false` (por defecto `true`), el bot consulta a Grok Bot **antes** de comprar, después de los filtros de mercado y on-chain:
 
 1. POST `event: "pre_buy"` con un `request_id` único.
 2. Grok Bot busca en X y publica un JSON de veredicto en [Issue #3](https://github.com/iibanez/memebot/issues/3).

@@ -610,11 +610,11 @@ def _env_float(name, default):
 
 
 def x_judge_binding_enabled():
-    """Vinculante por defecto si hay URL y clave del webhook de Grok Bot."""
+    """Vinculante por defecto si hay clave del webhook. La URL cae al default."""
     if not _env_bool("X_JUDGE_BINDING", True):
         return False
-    url = _env_str("GROKBOT_WEBHOOK_URL")
-    key = _env_str("GROKBOT_WEBHOOK_KEY")
+    url = grokbot_webhook_url()
+    key = os.environ.get("GROKBOT_WEBHOOK_KEY") or ""
     return bool(url and key)
 
 
