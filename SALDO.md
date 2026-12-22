@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 17:10 UTC_
+_Actualizado: 2026-12-22 17:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$199.90** (-0.1%) |
+| **Valor total (equity)** | **$199.43** (-0.3%) |
 | Caja disponible | $181.24 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+1.24 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-22 17:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [Cheese](https://dexscreener.com/solana/9zqxp6khtp1382ccowmrrup1fiuuen5qqp6sxw51zq5a) | $20.00 | $18.66 | -6.7% | 4 min |
+| [Cheese](https://dexscreener.com/solana/9zqxp6khtp1382ccowmrrup1fiuuen5qqp6sxw51zq5a) | $20.00 | $18.19 | -9.0% | 10 min |
 
 ## Últimas operaciones
 
