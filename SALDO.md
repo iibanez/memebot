@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-22 08:10 UTC_
+_Actualizado: 2026-12-22 08:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$173.82** (-13.1%) |
+| **Valor total (equity)** | **$173.52** (-13.2%) |
 | Caja disponible | $154.03 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-25.97 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-22 08:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [Pilly](https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d) | $20.00 | $19.79 | -1.0% | 15 min |
+| [Pilly](https://dexscreener.com/solana/vyvcaus1vbxvnjvsrlgvz6uh2rs2iqjttztlqwkgz9d) | $20.00 | $19.49 | -2.5% | 20 min |
 
 ## Últimas operaciones
 
