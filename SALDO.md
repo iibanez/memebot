@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-23 14:46 UTC_
+_Actualizado: 2026-12-23 14:50 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$189.94** (-5.0%) |
-| Caja disponible | $172.58 |
+| **Valor total (equity)** | **$197.18** (-1.4%) |
+| Caja disponible | $197.18 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-7.42 |
-| Operaciones cerradas | 3 (ganadoras 1, perdedoras 2, win rate 33%) |
+| PnL realizado | $-2.82 |
+| Operaciones cerradas | 4 (ganadoras 2, perdedoras 2, win rate 50%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [GRINCH](https://dexscreener.com/solana/ar7ukw36mnkoqktn4rghpuqwnwzpzsymo2drb6waespd) | $20.00 | $17.36 | -13.2% | 0 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-23 14:50:29 | SELL | GRINCH | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
 | 2026-12-23 14:46:22 | BUY | GRINCH | $20.0 |  | entry |
 | 2026-12-22 19:55:24 | SELL | SOLC | $15.67 | -4.33 (-21.6%) | stop loss -20.0% |
 | 2026-12-22 18:26:29 | BUY | SOLC | $20.0 |  | entry |
