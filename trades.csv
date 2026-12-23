@@ -8,3 +8,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-23 14:46:22,BUY,GRINCH,6n6cTtJYF2o3PfhQhZ1gwLJvvq3NgLVWkZNphupypump,0.0003441,20.0,,,entry
 2026-12-23 14:50:29,SELL,GRINCH,6n6cTtJYF2o3PfhQhZ1gwLJvvq3NgLVWkZNphupypump,0.000430125,24.6,4.6,23.02,take profit +25.0%
 2026-12-23 16:32:06,BUY,CHIPS,CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE,9.41e-05,20.0,,,entry
+2026-12-23 16:55:40,SELL,CHIPS,CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE,7.528e-05,15.65,-4.35,-21.76,stop loss -20.0%

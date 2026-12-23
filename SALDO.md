@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-23 16:50 UTC_
+_Actualizado: 2026-12-23 16:55 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$197.71** (-1.1%) |
-| Caja disponible | $177.18 |
+| **Valor total (equity)** | **$192.83** (-3.6%) |
+| Caja disponible | $192.83 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-2.82 |
-| Operaciones cerradas | 4 (ganadoras 2, perdedoras 2, win rate 50%) |
+| PnL realizado | $-7.17 |
+| Operaciones cerradas | 5 (ganadoras 2, perdedoras 3, win rate 40%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [CHIPS](https://dexscreener.com/solana/23jeaqh57mi9lt2ptqw6cp6zcdjajm8dhzjdwjwlcqzu) | $20.00 | $20.52 | +2.6% | 18 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-23 16:55:40 | SELL | CHIPS | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2026-12-23 16:32:06 | BUY | CHIPS | $20.0 |  | entry |
 | 2026-12-23 14:50:29 | SELL | GRINCH | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
 | 2026-12-23 14:46:22 | BUY | GRINCH | $20.0 |  | entry |
