@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-23 16:40 UTC_
+_Actualizado: 2026-12-23 16:45 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$198.41** (-0.8%) |
+| **Valor total (equity)** | **$195.96** (-2.0%) |
 | Caja disponible | $177.18 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-2.82 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-23 16:40 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [CHIPS](https://dexscreener.com/solana/23jeaqh57mi9lt2ptqw6cp6zcdjajm8dhzjdwjwlcqzu) | $20.00 | $21.23 | +6.1% | 8 min |
+| [CHIPS](https://dexscreener.com/solana/23jeaqh57mi9lt2ptqw6cp6zcdjajm8dhzjdwjwlcqzu) | $20.00 | $18.78 | -6.1% | 13 min |
 
 ## Últimas operaciones
 
