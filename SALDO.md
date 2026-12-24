@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-24 16:35 UTC_
+_Actualizado: 2026-12-24 16:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$187.71** (-6.1%) |
+| **Valor total (equity)** | **$187.21** (-6.4%) |
 | Caja disponible | $168.47 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-11.53 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-24 16:35 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [ZECT](https://dexscreener.com/solana/bd78xdvytnxagbcyttgisnmy6pmz5kdmtuzvdlqib5mf) | $20.00 | $19.24 | -3.8% | 4 min |
+| [ZECT](https://dexscreener.com/solana/bd78xdvytnxagbcyttgisnmy6pmz5kdmtuzvdlqib5mf) | $20.00 | $18.74 | -6.3% | 9 min |
 
 ## Últimas operaciones
 
