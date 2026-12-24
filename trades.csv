@@ -10,3 +10,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-23 16:32:06,BUY,CHIPS,CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE,9.41e-05,20.0,,,entry
 2026-12-23 16:55:40,SELL,CHIPS,CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE,7.528e-05,15.65,-4.35,-21.76,stop loss -20.0%
 2026-12-24 05:21:28,BUY,Ladder,4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump,0.0001623,20.0,,,entry
+2026-12-24 05:50:29,SELL,Ladder,4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump,0.00012984,15.64,-4.36,-21.8,stop loss -20.0%
