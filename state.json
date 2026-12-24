@@ -1,21 +1,6 @@
 {
-  "cash": 168.47294345946315,
-  "positions": {
-    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": {
-      "token": "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump",
-      "symbol": "ZECT",
-      "entry_price": 0.0001762605831943955,
-      "qty": 112901.0221080033,
-      "cost_usd": 20.0,
-      "opened_at": 1798129901.57908,
-      "peak_price": 0.0001806396499906931,
-      "url": "https://dexscreener.com/solana/bd78xdvytnxagbcyttgisnmy6pmz5kdmtuzvdlqib5mf",
-      "pair_address": "BD78xDvYTnxaGBCyttGisNMY6pmz5kdMTuZvDLQiB5mF",
-      "mkt_entry_price": 0.0001752,
-      "last_checked": 1798131028.349167,
-      "last_liquidity": 35264.99
-    }
-  },
+  "cash": 183.93243275043963,
+  "positions": {},
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
@@ -69,7 +54,7 @@
     "3hZDcUFZLUUj6wyUmharAmySu5X7NhhXdddbCXvdpump": 1798089428.971228,
     "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump": 1798091429.5933995,
     "ToMBSVhfkq7xnkJRN4TfvHPBziq45AXizTwjxBcpump": 1798125377.5537512,
-    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": 1798106170.5315304,
+    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": 1798131338.3752706,
     "6mfUBPukxABGkmxDazXKKpZR9226fw4etVLvyd91ETCH": 1798108936.3471782,
     "6bctRewKLjwwx8GqeRB1iywLgQz2HZGVjKKMNouZpump": 1798109170.9072273,
     "efqTwkdmewkW26CbrvMXuxBZSKcum2bjeiHHtvrpump": 1798111577.1004043,
@@ -77,14 +62,15 @@
     "CkySovZjNFSWNK12mx7o57vKotV21S7kmPr71HEgpump": 1798130771.64205,
     "2FimStHzEEKVLBs9Z5iH8sthENYadHQMNJhzzkASpump": 1798131063.5764375
   },
-  "realized_pnl": -11.527056540536837,
+  "realized_pnl": -16.067567249560362,
   "wins": 2,
-  "losses": 4,
+  "losses": 5,
   "loss_cooldown": {
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797963027.154728,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797969324.885984,
     "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": 1798044940.1565275,
-    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump": 1798091429.5933995
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump": 1798091429.5933995,
+    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": 1798131338.3752706
   },
   "judge_skip_until": {}
 }
