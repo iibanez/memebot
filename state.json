@@ -1,6 +1,21 @@
 {
-  "cash": 192.8328781140201,
-  "positions": {},
+  "cash": 172.8328781140201,
+  "positions": {
+    "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump": {
+      "token": "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump",
+      "symbol": "Ladder",
+      "entry_price": 0.00016334830406433397,
+      "qty": 121825.5684623605,
+      "cost_usd": 20.0,
+      "opened_at": 1798089688.6878223,
+      "peak_price": 0.0001623,
+      "url": "https://dexscreener.com/solana/6ye6wwwspgoxm9v5cf99qy9651wfv2jw8jfuqy8rqzjf",
+      "pair_address": "6Ye6WWwsPgoxm9v5cF99qY9651wFv2jW8JFUqY8RqZjF",
+      "mkt_entry_price": 0.0001623,
+      "last_checked": 1798089688.6878223,
+      "last_liquidity": 27415.07
+    }
+  },
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
