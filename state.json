@@ -1,6 +1,21 @@
 {
-  "cash": 188.47294345946315,
-  "positions": {},
+  "cash": 168.47294345946315,
+  "positions": {
+    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": {
+      "token": "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump",
+      "symbol": "ZECT",
+      "entry_price": 0.0001762605831943955,
+      "qty": 112901.0221080033,
+      "cost_usd": 20.0,
+      "opened_at": 1798129901.57908,
+      "peak_price": 0.0001752,
+      "url": "https://dexscreener.com/solana/bd78xdvytnxagbcyttgisnmy6pmz5kdmtuzvdlqib5mf",
+      "pair_address": "BD78xDvYTnxaGBCyttGisNMY6pmz5kdMTuZvDLQiB5mF",
+      "mkt_entry_price": 0.0001752,
+      "last_checked": 1798129901.57908,
+      "last_liquidity": 37966.62
+    }
+  },
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
