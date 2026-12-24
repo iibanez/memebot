@@ -1,6 +1,6 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-24 01:41 UTC_
+_Actualizado: 2026-12-24 01:45 UTC_
 
 | | |
 |---|---|
