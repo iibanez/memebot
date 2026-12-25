@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-25 16:00 UTC_
+_Actualizado: 2026-12-25 16:06 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$183.93** (-8.0%) |
-| Caja disponible | $183.93 |
+| **Valor total (equity)** | **$183.20** (-8.4%) |
+| Caja disponible | $163.93 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-16.07 |
 | Operaciones cerradas | 7 (ganadoras 2, perdedoras 5, win rate 29%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [REPL](https://dexscreener.com/solana/dc22q39oaowkewcblmm3nzaqumjfzl1s24nihzy98iat) | $20.00 | $19.26 | -3.7% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-25 16:06:08 | BUY | REPL | $20.0 |  | entry |
 | 2026-12-24 16:55:38 | SELL | ZECT | $15.46 | -4.54 (-22.7%) | stop loss con hueco -21.0% |
 | 2026-12-24 16:31:41 | BUY | ZECT | $20.0 |  | entry |
 | 2026-12-24 05:50:29 | SELL | Ladder | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-23 14:50:29 | SELL | GRINCH | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
 | 2026-12-23 14:46:22 | BUY | GRINCH | $20.0 |  | entry |
 | 2026-12-22 19:55:24 | SELL | SOLC | $15.67 | -4.33 (-21.6%) | stop loss -20.0% |
-| 2026-12-22 18:26:29 | BUY | SOLC | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
