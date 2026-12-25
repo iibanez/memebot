@@ -1,21 +1,6 @@
 {
-  "cash": 163.93243275043963,
-  "positions": {
-    "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": {
-      "token": "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL",
-      "symbol": "REPL",
-      "entry_price": 0.0001681847881079055,
-      "qty": 118322.23486961484,
-      "cost_usd": 20.0,
-      "opened_at": 1798214768.5721273,
-      "peak_price": 0.0001712618389257029,
-      "url": "https://dexscreener.com/solana/dc22q39oaowkewcblmm3nzaqumjfzl1s24nihzy98iat",
-      "pair_address": "Dc22Q39oAoWKeWcBLmm3NzaQUmJFzL1S24Nihzy98iaT",
-      "mkt_entry_price": 0.0001671,
-      "last_checked": 1798215031.2830238,
-      "last_liquidity": 25312.49
-    }
-  },
+  "cash": 179.57259489387155,
+  "positions": {},
   "cooldown": {
     "EZw3SQjyjeSTbeSQUoPf5cYSrMyBhffbU5ih9sfppump": 1797934574.894088,
     "47qrS2LT6Xf5EhXxxCTphJzudjp3fYzMkCAut4UApump": 1797934878.934627,
@@ -93,17 +78,19 @@
     "8zD4ckMYmxGU9oMBtV2YeJAdyJMS5kduN2C63bTepump": 1798212958.7772112,
     "3Uc8RDJb3nyeVAqXTJyGpW6DpDUomce6TdkMvXuvpump": 1798186577.7828598,
     "8RXajqePTQccu34s3pmD4BMnHh152xuEzZgoqrhKPDGt": 1798194384.7412415,
-    "CFDzXqtLz8dPQFUjhcsC2sXuFVHkv3hSjBuMaKBpump": 1798203376.2861986
+    "CFDzXqtLz8dPQFUjhcsC2sXuFVHkv3hSjBuMaKBpump": 1798203376.2861986,
+    "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": 1798215334.6188486
   },
-  "realized_pnl": -16.067567249560362,
+  "realized_pnl": -20.427405106128454,
   "wins": 2,
-  "losses": 5,
+  "losses": 6,
   "loss_cooldown": {
     "5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump": 1797963027.154728,
     "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": 1797969324.885984,
     "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": 1798044940.1565275,
     "4MXBHE2wsq96Yb8AWfTALkBnj61SrU69dKJQFNm5pump": 1798091429.5933995,
-    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": 1798131338.3752706
+    "699K4kfFvvbn3yFgEt8UgXLBRrvqT2udut1JLCcKpump": 1798131338.3752706,
+    "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": 1798215334.6188486
   },
   "judge_skip_until": {}
 }
