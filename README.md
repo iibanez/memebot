@@ -5,10 +5,22 @@ Dinero **ficticio**, precios **reales** (DexScreener + GeckoTerminal). No usa wa
 GitHub Actions ejecuta un ciclo cada ~5 minutos (`.github/workflows/trade.yml`) y guarda la cartera en `state.json` y el historial en `trades.csv`.
 
 - **Ver tu saldo: abre [SALDO.md](SALDO.md)** (se actualiza en cada ciclo). Historial completo en `trades.csv`.
+- Historial anterior archivado: [trades_archive_pre_binding_2026-12-22.csv](trades_archive_pre_binding_2026-12-22.csv) y [trades_archive_2026-12-28.csv](trades_archive_2026-12-28.csv).
 - Ajustar la estrategia: edita `config.json` y haz commit.
 - Pausar: pestaña **Actions** → `paper-trade` → **Disable workflow**.
 - Probar sin red: `python3 memebot.py demo`.
 - Probar el webhook sombra: `python3 memebot.py test-webhook`.
+
+## Filtros de entrada (edad y gráfico)
+Antes de mirar on-chain, el bot exige:
+- **Edad mínima** `min_age_minutes` (20 por defecto; también `MIN_AGE_MINUTES`). No entra en el lanzamiento: el par tiene que llevar al menos 20 minutos vivo. Si DexScreener no trae `pairCreatedAt`, el candidato se **rechaza** (fail-closed), para que un token recién creado no se cuele.
+- **Anti-crash / estabilidad del gráfico** (fuentes públicas ya usadas, sin APIs de pago):
+  - DexScreener `priceChange.h6` ≤ `max_dump_h6_pct` (−25%): el gráfico se desplomó en 6 h, aunque m5/h1 reboten.
+  - DexScreener `priceChange.h24` ≤ `max_dump_h24_pct` (−40%).
+  - Velas de 1 minuto de GeckoTerminal: si el precio actual está ≥ `max_drawdown_from_high_pct` (20%) por debajo del máximo de los últimos `chart_lookback_minutes` (60), se rechaza. Así no se compra un rebote después de una caída violenta.
+- El resto de filtros de liquidez, volumen, ratio compra/venta y momentum m5/h1 se mantienen.
+
+Los umbrales viven en `config.json`. En el log del ciclo, un rechazo de mercado o de gráfico sale como `SKIP  SÍMBOLO  motivo`.
 
 ## Filtros on-chain
 Además de liquidez, edad y momentum, el bot rechaza un candidato si detecta:

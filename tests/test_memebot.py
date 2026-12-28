@@ -82,6 +82,10 @@ class EntryAndOnchainTests(unittest.TestCase):
         why = memebot.entry_reasons(self.cfg, _pair(liquidity_usd=1000))
         self.assertTrue(any(x.startswith("liq ") for x in why))
 
+    def test_default_min_age_is_20_minutes(self):
+        self.assertEqual(memebot.DEFAULT_CONFIG["min_age_minutes"], 20)
+        self.assertEqual(self.cfg["min_age_minutes"], 20)
+
     def test_mint_and_freeze_authority_rejected(self):
         mint = "MintAuth111111111111111111111111111111111"
 
@@ -208,6 +212,170 @@ class EntryAndOnchainTests(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
             why = memebot.onchain_reasons(self.cfg, mint, "PairL")
         self.assertEqual(why, [])
+
+
+def _raw_pair(**kw):
+    now_ms = int(time.time() * 1000)
+    raw = {
+        "chainId": "solana",
+        "pairAddress": "Pair1111111111111111111111111111111111111",
+        "pairCreatedAt": now_ms - 45 * 60 * 1000,
+        "priceUsd": "1.0",
+        "fdv": 200000,
+        "liquidity": {"usd": 50000},
+        "volume": {"h1": 50000, "h24": 200000},
+        "txns": {"h1": {"buys": 200, "sells": 100}},
+        "priceChange": {"m5": 5.0, "h1": 20.0, "h6": 8.0, "h24": 12.0},
+        "baseToken": {
+            "address": "Mint1111111111111111111111111111111111111",
+            "symbol": "TEST",
+            "name": "Test Token",
+        },
+        "url": "https://dexscreener.com/solana/test",
+    }
+    raw.update(kw)
+    return raw
+
+
+def _stable_candles(price=1.0, peak=1.05, n=20, start=1_700_000_000):
+    rows = []
+    for i in range(n):
+        high = peak if i == n // 2 else price * 1.01
+        rows.append((start + i * 60, price, high, price * 0.99, price))
+    return rows
+
+
+def _crash_candles(price=1.0, peak=1.30, n=20, start=1_700_000_000):
+    rows = []
+    for i in range(n):
+        high = peak if i == 2 else price * 1.02
+        close = peak if i < 3 else price
+        rows.append((start + i * 60, close, high, min(close, price) * 0.98, close))
+    return rows
+
+
+class AgeAndChartFilterTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = dict(memebot.DEFAULT_CONFIG)
+        with open(os.path.join(HERE, "config.json")) as f:
+            self.cfg.update(json.load(f))
+        self._env = mock.patch.dict(os.environ, {}, clear=False)
+        self._env.start()
+        os.environ.pop("MIN_AGE_MINUTES", None)
+
+    def tearDown(self):
+        self._env.stop()
+
+    def test_missing_pair_created_at_fails_closed(self):
+        raw = _raw_pair()
+        raw.pop("pairCreatedAt")
+        p = memebot._parse_dexscreener_pair(raw)
+        self.assertIsNotNone(p)
+        self.assertFalse(p.age_known)
+        self.assertIsNone(p.age_minutes)
+        why = memebot.entry_reasons(self.cfg, p)
+        self.assertIn("sin fecha de creación", why)
+
+    def test_zero_pair_created_at_fails_closed(self):
+        p = memebot._parse_dexscreener_pair(_raw_pair(pairCreatedAt=0))
+        self.assertFalse(p.age_known)
+        why = memebot.entry_reasons(self.cfg, _pair(age_minutes=None, age_known=False))
+        self.assertIn("sin fecha de creación", why)
+
+    def test_age_under_20_minutes_rejected(self):
+        why = memebot.entry_reasons(self.cfg, _pair(age_minutes=19.0))
+        self.assertTrue(any(x.startswith("muy nuevo") for x in why), why)
+
+    def test_age_at_least_20_minutes_passes_age_check(self):
+        why = memebot.entry_reasons(self.cfg, _pair(age_minutes=20.0))
+        self.assertFalse(any(x.startswith("muy nuevo") for x in why), why)
+        self.assertNotIn("sin fecha de creación", why)
+        why_ok = memebot.entry_reasons(self.cfg, _pair(age_minutes=21.0))
+        self.assertFalse(any(x.startswith("muy nuevo") for x in why_ok), why_ok)
+
+    def test_parsed_age_respects_20_minute_floor(self):
+        now_ms = int(time.time() * 1000)
+        young = memebot._parse_dexscreener_pair(
+            _raw_pair(pairCreatedAt=now_ms - 10 * 60 * 1000))
+        old = memebot._parse_dexscreener_pair(
+            _raw_pair(pairCreatedAt=now_ms - 25 * 60 * 1000))
+        self.assertTrue(any(x.startswith("muy nuevo")
+                            for x in memebot.entry_reasons(self.cfg, young)))
+        self.assertFalse(any(x.startswith("muy nuevo")
+                             for x in memebot.entry_reasons(self.cfg, old)))
+
+    def test_min_age_env_override(self):
+        os.environ["MIN_AGE_MINUTES"] = "30"
+        why = memebot.entry_reasons(self.cfg, _pair(age_minutes=25.0))
+        self.assertTrue(any(x.startswith("muy nuevo") for x in why), why)
+
+    def test_stable_chart_passes(self):
+        p = _pair(price_usd=1.0, change_h6=8.0, change_h24=12.0)
+        why = memebot.chart_stability_reasons(self.cfg, p, _stable_candles())
+        self.assertEqual(why, [])
+        dump = memebot.dump_change_reasons(self.cfg, p)
+        self.assertEqual(dump, [])
+        all_why = memebot.all_entry_reasons(
+            self.cfg, p, check_onchain=False, candles=_stable_candles())
+        self.assertEqual(all_why, [])
+
+    def test_crashing_chart_rejected_by_drawdown(self):
+        p = _pair(price_usd=1.0, change_h6=-5.0, change_h24=-8.0)
+        why = memebot.chart_stability_reasons(self.cfg, p, _crash_candles())
+        self.assertTrue(any(x.startswith("caída ") for x in why), why)
+        all_why = memebot.all_entry_reasons(
+            self.cfg, p, check_onchain=False, candles=_crash_candles())
+        self.assertTrue(any("desde máximo" in x for x in all_why), all_why)
+
+    def test_h6_dump_rejected_even_if_m5_h1_bounce(self):
+        p = _pair(change_m5=4.0, change_h1=8.0, change_h6=-32.0, change_h24=-10.0)
+        why = memebot.entry_reasons(self.cfg, p)
+        self.assertTrue(any(x.startswith("h6 ") for x in why), why)
+
+    def test_h24_dump_rejected(self):
+        p = _pair(change_h6=-10.0, change_h24=-55.0)
+        why = memebot.entry_reasons(self.cfg, p)
+        self.assertTrue(any(x.startswith("h24 ") for x in why), why)
+
+    def test_step_skips_crash_and_buys_stable(self):
+        cfg = dict(self.cfg)
+        mint_ok = "MintStable111111111111111111111111111111"
+        mint_bad = "MintCrash1111111111111111111111111111111"
+        stable = _pair(token=mint_ok, symbol="OK", price_usd=1.0,
+                       change_h6=5.0, change_h24=9.0)
+        crash = _pair(token=mint_bad, symbol="DUMP", price_usd=1.0,
+                      change_m5=9.0, change_h1=30.0, change_h6=4.0, change_h24=6.0)
+
+        class Feed:
+            def __init__(self):
+                self.pairs = {stable.token: stable, crash.token: crash}
+
+            def candidate_tokens(self):
+                return list(self.pairs)
+
+            def best_pairs(self, mints):
+                return {m: self.pairs[m] for m in mints if m in self.pairs}
+
+            def candles(self, pair_address, since_ts, now, token=None):
+                if token == mint_bad:
+                    return _crash_candles()
+                return _stable_candles()
+
+        state = memebot.State(cash=200)
+        trader = memebot.Trader(cfg, state, Feed())
+        trader.write_summary = False
+        trader.shadow_webhook = False
+        with tempfile.TemporaryDirectory() as td:
+            trades = os.path.join(td, "trades.csv")
+            state_path = os.path.join(td, "state.json")
+            with mock.patch.object(memebot, "TRADES_FILE", trades), \
+                 mock.patch.object(memebot, "STATE_FILE", state_path), \
+                 mock.patch.object(memebot, "onchain_reasons", return_value=[]), \
+                 mock.patch.dict(os.environ, {"GROKBOT_WEBHOOK_KEY": "",
+                                              "X_JUDGE_BINDING": "false"}):
+                trader.step(now=time.time())
+        self.assertIn(mint_ok, state.positions)
+        self.assertNotIn(mint_bad, state.positions)
 
 
 class ExitLogicTests(unittest.TestCase):
@@ -726,6 +894,9 @@ class ScanOutputTests(unittest.TestCase):
 
             def best_pairs(self, mints):
                 return {p.token: p}
+
+            def candles(self, pair_address, since_ts, now, token=None):
+                return None
 
         buf = io.StringIO()
         with mock.patch.object(memebot, "DexScreener", Feed), \
