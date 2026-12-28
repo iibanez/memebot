@@ -53,7 +53,7 @@ DEFAULT_CONFIG = {
     # --- filtros de entrada (anti-basura / anti-rug básicos) ---
     "min_liquidity_usd": 25000,
     "max_fdv_usd": 20_000_000,
-    "min_age_minutes": 30,          # evita los primeros minutos (snipers / rugs)
+    "min_age_minutes": 20,          # no entrar al lanzamiento; esperar ≥20 min de vida
     "max_age_hours": 72,
     "min_volume_h1_usd": 20000,
     "min_txns_h1": 150,
@@ -61,6 +61,13 @@ DEFAULT_CONFIG = {
     "min_change_m5_pct": 2.0,       # momentum de corto plazo
     "min_change_h1_pct": 5.0,
     "max_change_h1_pct": 150.0,     # no comprar velas ya verticales
+    # Anti-crash: DexScreener h6/h24 + drawdown de velas 1m (GeckoTerminal).
+    # Un rebote de 5m/1h no basta si el gráfico ya se desplomó.
+    "chart_stability_enabled": True,
+    "chart_lookback_minutes": 60,   # ventana de velas para el máximo reciente
+    "max_drawdown_from_high_pct": 20.0,  # rechaza si el precio está ≥20% bajo el máximo
+    "max_dump_h6_pct": -25.0,       # rechaza si h6 ≤ −25%
+    "max_dump_h24_pct": -40.0,      # rechaza si h24 ≤ −40%
     "cooldown_minutes": 360,        # no recomprar un token recién cerrado
     "cooldown_loss_minutes": 720,   # tras un stop / pérdida, esperar más
 
@@ -142,6 +149,16 @@ def http_json_or_none(url, timeout=4, data=None, headers=None):
         return None
 
 
+def _optional_pct(value):
+    """Convierte un % de DexScreener; None si el campo no viene."""
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 @dataclass
 class Pair:
     token: str          # mint del token base
@@ -159,14 +176,23 @@ class Pair:
     url: str = ""
     name: str = ""
     volume_24h: float = 0.0
+    change_h6: float = None
+    change_h24: float = None
+    age_known: bool = True
 
 
 def _parse_dexscreener_pair(p):
     try:
         if p.get("chainId") != "solana":
             return None
-        created = p.get("pairCreatedAt") or 0
-        age = (time.time() * 1000 - created) / 60000 if created else 1e9
+        created = p.get("pairCreatedAt")
+        # Fail-closed: sin pairCreatedAt no inventamos una edad "vieja".
+        if created:
+            age = (time.time() * 1000 - float(created)) / 60000
+            age_known = True
+        else:
+            age = None
+            age_known = False
         tx = (p.get("txns") or {}).get("h1") or {}
         pc = p.get("priceChange") or {}
         base = p["baseToken"]
@@ -186,6 +212,9 @@ def _parse_dexscreener_pair(p):
             url=p.get("url", ""),
             name=base.get("name") or "",
             volume_24h=float((p.get("volume") or {}).get("h24") or 0),
+            change_h6=_optional_pct(pc.get("h6")),
+            change_h24=_optional_pct(pc.get("h24")),
+            age_known=age_known,
         )
     except (KeyError, TypeError, ValueError):
         return None
@@ -474,8 +503,9 @@ def onchain_reasons(cfg, mint, pair_address=""):
     return reasons
 
 
-def all_entry_reasons(cfg, p: Pair, check_onchain=True):
+def all_entry_reasons(cfg, p: Pair, check_onchain=True, candles=None):
     reasons = entry_reasons(cfg, p)
+    reasons.extend(chart_stability_reasons(cfg, p, candles))
     if reasons or not check_onchain:
         return reasons
     reasons.extend(onchain_reasons(cfg, p.token, p.pair_address))
@@ -900,14 +930,28 @@ def slippage_pct(cfg, size_usd, liquidity_usd):
     return cfg["base_slippage_pct"] + impact
 
 
+def min_age_minutes(cfg):
+    """Edad mínima configurable: env MIN_AGE_MINUTES pisa config.json."""
+    env_age = _env_float("MIN_AGE_MINUTES", None)
+    if env_age is not None:
+        return float(env_age)
+    return float(cfg.get("min_age_minutes", 20))
+
+
 def entry_reasons(cfg, p: Pair):
     """Lista de motivos por los que NO se compra (vacía = pasa el filtro)."""
     r = []
     if p.price_usd <= 0: r.append("sin precio")
     if p.liquidity_usd < cfg["min_liquidity_usd"]: r.append(f"liq ${p.liquidity_usd:,.0f}")
     if p.fdv_usd > cfg["max_fdv_usd"]: r.append(f"fdv ${p.fdv_usd:,.0f}")
-    if p.age_minutes < cfg["min_age_minutes"]: r.append(f"muy nuevo {p.age_minutes:.0f}m")
-    if p.age_minutes > cfg["max_age_hours"] * 60: r.append("muy viejo")
+    min_age = min_age_minutes(cfg)
+    if (not getattr(p, "age_known", True)) or p.age_minutes is None:
+        r.append("sin fecha de creación")
+    else:
+        if p.age_minutes < min_age:
+            r.append(f"muy nuevo {p.age_minutes:.0f}m")
+        if p.age_minutes > cfg["max_age_hours"] * 60:
+            r.append("muy viejo")
     if p.volume_h1 < cfg["min_volume_h1_usd"]: r.append(f"vol1h ${p.volume_h1:,.0f}")
     if p.buys_h1 + p.sells_h1 < cfg["min_txns_h1"]: r.append(f"txns {p.buys_h1 + p.sells_h1}")
     ratio = p.buys_h1 / max(p.sells_h1, 1)
@@ -915,6 +959,60 @@ def entry_reasons(cfg, p: Pair):
     if p.change_m5 < cfg["min_change_m5_pct"]: r.append(f"m5 {p.change_m5:+.1f}%")
     if not (cfg["min_change_h1_pct"] <= p.change_h1 <= cfg["max_change_h1_pct"]):
         r.append(f"h1 {p.change_h1:+.1f}%")
+    r.extend(dump_change_reasons(cfg, p))
+    return r
+
+
+def dump_change_reasons(cfg, p: Pair):
+    """Rechaza dumps violentos según priceChange h6/h24 de DexScreener."""
+    if not cfg.get("chart_stability_enabled", True):
+        return []
+    r = []
+    h6 = getattr(p, "change_h6", None)
+    h24 = getattr(p, "change_h24", None)
+    max_h6 = cfg.get("max_dump_h6_pct", -25.0)
+    max_h24 = cfg.get("max_dump_h24_pct", -40.0)
+    if h6 is not None and max_h6 is not None and h6 <= float(max_h6):
+        r.append(f"h6 {h6:+.1f}%")
+    if h24 is not None and max_h24 is not None and h24 <= float(max_h24):
+        r.append(f"h24 {h24:+.1f}%")
+    return r
+
+
+def chart_stability_reasons(cfg, p: Pair, candles):
+    """Drawdown desde el máximo de las velas recientes. Vacía = gráfico estable.
+
+    Si no hay velas, no se rechaza por este chequeo: el dump h6/h24 de
+    DexScreener ya cubre el caso y GeckoTerminal a veces limita o cae.
+    """
+    if not cfg.get("chart_stability_enabled", True):
+        return []
+    if not candles:
+        return []
+    r = []
+    lookback = int(cfg.get("chart_lookback_minutes", 60))
+    max_dd = float(cfg.get("max_drawdown_from_high_pct", 20.0))
+    highs = []
+    for row in candles:
+        try:
+            high = float(row[2])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if high > 0:
+            highs.append(high)
+    if not highs:
+        return r
+    peak = max(highs)
+    last = p.price_usd if p.price_usd and p.price_usd > 0 else None
+    if last is None:
+        try:
+            last = float(candles[-1][4])
+        except (TypeError, ValueError, IndexError):
+            last = 0.0
+    if peak > 0 and last > 0:
+        dd = 100.0 * (1.0 - last / peak)
+        if dd >= max_dd:
+            r.append(f"caída {dd:.0f}% desde máximo {lookback}m")
     return r
 
 
@@ -985,6 +1083,20 @@ class Trader:
             return None
         return market.get(mint)
 
+    def _entry_candles(self, p: Pair, now):
+        """Velas 1m de la ventana anti-crash. None si no hay datos o es demo."""
+        if not self.cfg.get("chart_stability_enabled", True):
+            return None
+        if isinstance(self.feed, FakeFeed):
+            return None
+        lookback = float(self.cfg.get("chart_lookback_minutes", 60))
+        try:
+            return self.feed.candles(
+                p.pair_address, now - lookback * 60, now, token=p.token)
+        except Exception as e:
+            log(f"aviso: velas de entrada de {p.symbol} fallaron: {e}")
+            return None
+
     def apply_x_judge(self, p: Pair, now):
         """Consulta al juez X. Devuelve (pair_para_comprar|None, judged, now)."""
         verdict, detail = consult_x_judge(p)
@@ -1025,6 +1137,14 @@ class Trader:
                     f"mientras esperaba el juez; cooldown {X_JUDGE_SHORT_COOLDOWN_MIN}m")
                 self._short_judge_skip(p.token, now)
                 return None, True, now
+        fresh_why = entry_reasons(self.cfg, fresh)
+        if not fresh_why:
+            fresh_why = chart_stability_reasons(
+                self.cfg, fresh, self._entry_candles(fresh, now))
+        if fresh_why:
+            log(f"SKIP    {fresh.symbol:<10} tras juez: {', '.join(fresh_why)}")
+            self._short_judge_skip(p.token, now)
+            return None, True, now
         return fresh, True, now
 
     # -- ventas --
@@ -1145,10 +1265,20 @@ class Trader:
                 continue
             if now < self.s.judge_skip_until.get(mint, 0):
                 continue
-            why = all_entry_reasons(cfg, p, check_onchain=check_onchain)
-            if why:
-                if not entry_reasons(cfg, p):
+            why = entry_reasons(cfg, p)
+            if not why:
+                candles = self._entry_candles(p, now)
+                if candles is None and cfg.get("chart_stability_enabled", True) \
+                        and not isinstance(self.feed, FakeFeed):
+                    log(f"aviso: sin velas anti-crash para {p.symbol}; se usa solo h6/h24")
+                why = chart_stability_reasons(cfg, p, candles)
+            if not why and check_onchain:
+                why = onchain_reasons(cfg, p.token, p.pair_address)
+                if why:
                     log(f"SKIP    {p.symbol:<10} on-chain: {', '.join(why)}")
+                    continue
+            if why:
+                log(f"SKIP    {p.symbol:<10} {', '.join(why)}")
                 continue
             cands.append(p)
         cands.sort(key=score, reverse=True)
@@ -1243,6 +1373,21 @@ def load_config():
     else:
         with open(CONFIG_FILE, "w") as f:
             json.dump(DEFAULT_CONFIG, f, indent=2)
+    env_age = _env_float("MIN_AGE_MINUTES", None)
+    if env_age is not None:
+        cfg["min_age_minutes"] = env_age
+    env_dd = _env_float("MAX_DRAWDOWN_FROM_HIGH_PCT", None)
+    if env_dd is not None:
+        cfg["max_drawdown_from_high_pct"] = env_dd
+    env_h6 = _env_float("MAX_DUMP_H6_PCT", None)
+    if env_h6 is not None:
+        cfg["max_dump_h6_pct"] = env_h6
+    env_h24 = _env_float("MAX_DUMP_H24_PCT", None)
+    if env_h24 is not None:
+        cfg["max_dump_h24_pct"] = env_h24
+    env_lb = _env_float("CHART_LOOKBACK_MINUTES", None)
+    if env_lb is not None:
+        cfg["chart_lookback_minutes"] = env_lb
     return cfg
 
 
@@ -1266,10 +1411,22 @@ def cmd_scan(cfg):
     rows = sorted(market.values(), key=score, reverse=True)
     print(f"{len(rows)} tokens de Solana con datos\n")
     print(f"{'SYM':<10}{'precio':>13}{'liq':>11}{'edad':>7}{'m5%':>7}{'h1%':>8}{'b/s':>6}  resultado")
+    now = time.time()
+    lookback = float(cfg.get("chart_lookback_minutes", 60))
     for p in rows[:40]:
-        why = all_entry_reasons(cfg, p, check_onchain=True)
+        candles = None
+        candles_fn = getattr(feed, "candles", None)
+        if (not entry_reasons(cfg, p) and cfg.get("chart_stability_enabled", True)
+                and candles_fn):
+            try:
+                candles = candles_fn(
+                    p.pair_address, now - lookback * 60, now, token=p.token)
+            except Exception as e:
+                log(f"aviso: velas de scan de {p.symbol} fallaron: {e}")
+        why = all_entry_reasons(cfg, p, check_onchain=True, candles=candles)
+        age_h = (p.age_minutes / 60) if p.age_minutes is not None else float("nan")
         print(f"{p.symbol[:9]:<10}{p.price_usd:>13.6g}{p.liquidity_usd/1e3:>10.0f}k"
-              f"{p.age_minutes/60:>6.0f}h{p.change_m5:>7.1f}{p.change_h1:>8.1f}"
+              f"{age_h:>6.0f}h{p.change_m5:>7.1f}{p.change_h1:>8.1f}"
               f"{p.buys_h1/max(p.sells_h1,1):>6.2f}  {'✅ COMPRA' if not why else ', '.join(why)}")
 
 
