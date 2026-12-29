@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-29 21:31 UTC_
+_Actualizado: 2026-12-29 21:35 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$197.11** (-1.4%) |
+| **Valor total (equity)** | **$197.40** (-1.3%) |
 | Caja disponible | $176.97 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $-3.03 |
@@ -14,7 +14,7 @@ _Actualizado: 2026-12-29 21:31 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [Wifyear](https://dexscreener.com/solana/22fyw2rf9wjbzwmjr3xtxqvf1degfd5aupwiuwxf7jrq) | $20.00 | $20.14 | +0.7% | 0 min |
+| [Wifyear](https://dexscreener.com/solana/22fyw2rf9wjbzwmjr3xtxqvf1degfd5aupwiuwxf7jrq) | $20.00 | $20.43 | +2.1% | 4 min |
 
 ## Últimas operaciones
 
