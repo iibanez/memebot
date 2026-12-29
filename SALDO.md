@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-29 21:35 UTC_
+_Actualizado: 2026-12-29 21:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$197.40** (-1.3%) |
-| Caja disponible | $176.97 |
+| **Valor total (equity)** | **$201.57** (+0.8%) |
+| Caja disponible | $201.57 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $-3.03 |
-| Operaciones cerradas | 2 (ganadoras 1, perdedoras 1, win rate 50%) |
+| PnL realizado | $+1.57 |
+| Operaciones cerradas | 3 (ganadoras 2, perdedoras 1, win rate 67%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [Wifyear](https://dexscreener.com/solana/22fyw2rf9wjbzwmjr3xtxqvf1degfd5aupwiuwxf7jrq) | $20.00 | $20.43 | +2.1% | 4 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-29 21:40:32 | SELL | Wifyear | $24.59 | +4.59 (+23.0%) | take profit +25.0% |
 | 2026-12-29 21:31:21 | BUY | Wifyear | $20.0 |  | entry |
 | 2026-12-29 17:25:25 | SELL | ZEC | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-29 17:21:16 | BUY | ZEC | $20.0 |  | entry |
