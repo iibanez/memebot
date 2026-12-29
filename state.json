@@ -1,26 +1,11 @@
 {
-  "cash": 180.0,
-  "positions": {
-    "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
-      "token": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "symbol": "2027",
-      "entry_price": 0.0015412780399965608,
-      "qty": 12911.36283239616,
-      "cost_usd": 20.0,
-      "opened_at": 1798538477.227113,
-      "peak_price": 0.001855106528873647,
-      "url": "https://dexscreener.com/solana/rd3cuubavp1v43qhggsqunfbpsdnbu8a7iykyvm5cdn",
-      "pair_address": "Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN",
-      "mkt_entry_price": 0.001533,
-      "last_checked": 1798543229.9869957,
-      "last_liquidity": 108156.33
-    }
-  },
+  "cash": 201.3326602376676,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
     "CBXQ4kVPitBUFARjv2MnaN3G8XwDsP3Jhpo3tbrfpump": 1798471248.6430447,
-    "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": 1798516250.0966003,
+    "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": 1798543524.8335872,
     "C44MhqpiZercrFN5j9KBHHgBwn3W4phgHTM1pvZmpump": 1798473345.3634636,
     "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump": 1798475752.1463063,
     "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": 1798526748.1918693,
@@ -37,8 +22,8 @@
     "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump": 1798531544.581124,
     "6jQc5gPrhEQwQFztyvhNMTdJABNmdzYVWu95cKaVpump": 1798533358.0355587
   },
-  "realized_pnl": 0.0,
-  "wins": 0,
+  "realized_pnl": 1.332660237667593,
+  "wins": 1,
   "losses": 0,
   "loss_cooldown": {},
   "judge_skip_until": {
