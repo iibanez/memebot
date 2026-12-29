@@ -1,6 +1,21 @@
 {
-  "cash": 196.9711540503511,
-  "positions": {},
+  "cash": 176.9711540503511,
+  "positions": {
+    "6RkMyTetkeGkb4XQEYgVbKViq9x9C4MyW46gRngPpump": {
+      "token": "6RkMyTetkeGkb4XQEYgVbKViq9x9C4MyW46gRngPpump",
+      "symbol": "Wifyear",
+      "entry_price": 0.00021948210570656723,
+      "qty": 90667.9837790738,
+      "cost_usd": 20.0,
+      "opened_at": 1798579881.3078349,
+      "peak_price": 0.0002181,
+      "url": "https://dexscreener.com/solana/22fyw2rf9wjbzwmjr3xtxqvf1degfd5aupwiuwxf7jrq",
+      "pair_address": "22FYW2RF9wJBzWmJr3XTXQVF1dEGfD5AUpWiUwXF7jRq",
+      "mkt_entry_price": 0.0002181,
+      "last_checked": 1798579881.3078349,
+      "last_liquidity": 29917.11
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
