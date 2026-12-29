@@ -1,6 +1,21 @@
 {
-  "cash": 200.0,
-  "positions": {},
+  "cash": 180.0,
+  "positions": {
+    "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
+      "token": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
+      "symbol": "2027",
+      "entry_price": 0.0015412780399965608,
+      "qty": 12911.36283239616,
+      "cost_usd": 20.0,
+      "opened_at": 1798538477.227113,
+      "peak_price": 0.001533,
+      "url": "https://dexscreener.com/solana/rd3cuubavp1v43qhggsqunfbpsdnbu8a7iykyvm5cdn",
+      "pair_address": "Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN",
+      "mkt_entry_price": 0.001533,
+      "last_checked": 1798538477.227113,
+      "last_liquidity": 100026.1
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
