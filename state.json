@@ -1,21 +1,6 @@
 {
-  "cash": 181.3326602376676,
-  "positions": {
-    "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": {
-      "token": "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq",
-      "symbol": "ZEC",
-      "entry_price": 0.00015993082399439604,
-      "qty": 124428.79679465224,
-      "cost_usd": 20.0,
-      "opened_at": 1798564876.6830802,
-      "peak_price": 0.0001589,
-      "url": "https://dexscreener.com/solana/2waagw3wrk1rpqhu2rc3rqnmaempjzu7gsgzlivtemk6",
-      "pair_address": "2WaAGw3wRk1RPQhu2rc3rqnmaeMPJzU7GsgzLivTeMk6",
-      "mkt_entry_price": 0.0001589,
-      "last_checked": 1798564876.6830802,
-      "last_liquidity": 26895.28
-    }
-  },
+  "cash": 196.9711540503511,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -36,12 +21,15 @@
     "BVLW7v4iiorazpemtb16q2HyH5QcV7pLFpGACMy5pump": 1798531265.3519309,
     "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump": 1798531544.581124,
     "6jQc5gPrhEQwQFztyvhNMTdJABNmdzYVWu95cKaVpump": 1798533358.0355587,
-    "EhxwYnkgFB5aJcU7xeR9toJk9tk8PGKSSzpA96UgiFhX": 1798561565.329348
+    "EhxwYnkgFB5aJcU7xeR9toJk9tk8PGKSSzpA96UgiFhX": 1798561565.329348,
+    "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215
   },
-  "realized_pnl": 1.332660237667593,
+  "realized_pnl": -3.028845949648902,
   "wins": 1,
-  "losses": 0,
-  "loss_cooldown": {},
+  "losses": 1,
+  "loss_cooldown": {
+    "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215
+  },
   "judge_skip_until": {
     "CFdRm7hZ3acJfnn7goZ5mLx6hmafWgyzRur4hGJcpump": 1798543052.3038285,
     "5pbdDuWqwkYP162YLAL8zfyx1vRh72teC7jXeccEpump": 1798564878.3804152
