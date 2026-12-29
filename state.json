@@ -1,6 +1,21 @@
 {
-  "cash": 201.3326602376676,
-  "positions": {},
+  "cash": 181.3326602376676,
+  "positions": {
+    "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": {
+      "token": "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq",
+      "symbol": "ZEC",
+      "entry_price": 0.00015993082399439604,
+      "qty": 124428.79679465224,
+      "cost_usd": 20.0,
+      "opened_at": 1798564876.6830802,
+      "peak_price": 0.0001589,
+      "url": "https://dexscreener.com/solana/2waagw3wrk1rpqhu2rc3rqnmaempjzu7gsgzlivtemk6",
+      "pair_address": "2WaAGw3wRk1RPQhu2rc3rqnmaeMPJzU7GsgzLivTeMk6",
+      "mkt_entry_price": 0.0001589,
+      "last_checked": 1798564876.6830802,
+      "last_liquidity": 26895.28
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
