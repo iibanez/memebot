@@ -1,26 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-30 10:35 UTC_
+_Actualizado: 2026-12-30 10:40 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$202.21** (+1.1%) |
-| Caja disponible | $161.57 |
+| **Valor total (equity)** | **$208.03** (+4.0%) |
+| Caja disponible | $186.18 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+1.57 |
-| Operaciones cerradas | 3 (ganadoras 2, perdedoras 1, win rate 67%) |
+| PnL realizado | $+6.18 |
+| Operaciones cerradas | 4 (ganadoras 3, perdedoras 1, win rate 75%) |
 
 ## Posiciones abiertas
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [AINN](https://dexscreener.com/solana/8hqmhw8ragq9dfkqgjvr7qtr9wgaug5mazyw3963phl8) | $20.00 | $20.46 | +2.3% | 39 min |
-| [Max](https://dexscreener.com/solana/3muadn4xzimwhbuj3ehebrzpukupampf14sk1zwzdjoj) | $20.00 | $20.18 | +0.9% | 29 min |
+| [Max](https://dexscreener.com/solana/3muadn4xzimwhbuj3ehebrzpukupampf14sk1zwzdjoj) | $20.00 | $21.86 | +9.3% | 34 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-30 10:40:28 | SELL | AINN | $24.61 | +4.61 (+23.1%) | take profit +25.0% |
 | 2026-12-30 10:06:20 | BUY | Max | $20.0 |  | entry |
 | 2026-12-30 09:56:24 | BUY | AINN | $20.0 |  | entry |
 | 2026-12-29 21:40:32 | SELL | Wifyear | $24.59 | +4.59 (+23.0%) | take profit +25.0% |

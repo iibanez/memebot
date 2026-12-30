@@ -7,3 +7,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2026-12-29 21:40:32,SELL,Wifyear,6RkMyTetkeGkb4XQEYgVbKViq9x9C4MyW46gRngPpump,0.00027262499999999997,24.59,4.59,22.97,take profit +25.0%
 2026-12-30 09:56:24,BUY,AINN,kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump,0.0005664,20.0,,,entry
 2026-12-30 10:06:20,BUY,Max,6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh,0.002446,20.0,,,entry
+2026-12-30 10:40:28,SELL,AINN,kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump,0.000708,24.61,4.61,23.05,take profit +25.0%
