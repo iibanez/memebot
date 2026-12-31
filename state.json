@@ -12,8 +12,8 @@
       "url": "https://dexscreener.com/solana/bfbcefmwkbjewqm5aycepzfwx9kdtj4zagfsz3jr9dnh",
       "pair_address": "BFbCEFmwkbJEwqM5aYCEpZFwX9kdtJ4zaGfsZ3jr9DnH",
       "mkt_entry_price": 0.0002371,
-      "last_checked": 1798677644.2154806,
-      "last_liquidity": 36518.15
+      "last_checked": 1798677929.698442,
+      "last_liquidity": 35633.55
     }
   },
   "cooldown": {
@@ -61,6 +61,7 @@
     "5pbdDuWqwkYP162YLAL8zfyx1vRh72teC7jXeccEpump": 1798564878.3804152,
     "BVLW7v4iiorazpemtb16q2HyH5QcV7pLFpGACMy5pump": 1798587724.8413272,
     "6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": 1798614408.3303435,
-    "8WhVKGgc27gy1eeET5gmS2N5GxHSvFH6XjwE7tCLpump": 1798674994.055322
+    "8WhVKGgc27gy1eeET5gmS2N5GxHSvFH6XjwE7tCLpump": 1798674994.055322,
+    "6bvaYFpx512RBzHE8E4Fhwd2T3haBNRdwNETcN1Kpump": 1798678922.2312655
   }
 }
