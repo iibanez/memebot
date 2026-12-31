@@ -1,21 +1,6 @@
 {
-  "cash": 187.87386968907617,
-  "positions": {
-    "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": {
-      "token": "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg",
-      "symbol": "Optimi",
-      "entry_price": 0.00013231750000000002,
-      "qty": 150395.82821622232,
-      "cost_usd": 20.0,
-      "opened_at": 1798755098.4625742,
-      "peak_price": 0.0001315,
-      "url": "https://dexscreener.com/solana/hn3jeumzv9vtxvy697khhjtpndhibef7yxxugmmaekec",
-      "pair_address": "Hn3JeUMzv9VTxvy697khhjTPnDhibEf7yXXuGMmaEkEC",
-      "mkt_entry_price": 0.0001315,
-      "last_checked": 1798755098.4625742,
-      "last_liquidity": 32875.0
-    }
-  },
+  "cash": 209.77321815440737,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -52,10 +37,11 @@
     "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump": 1798678522.7654743,
     "HTXXNGjyhNLnvzeqWE3G32aKKja6La37dYYWnewspump": 1798680092.464903,
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
-    "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798753888.068678
+    "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798753888.068678,
+    "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267
   },
-  "realized_pnl": 7.873869689076212,
-  "wins": 5,
+  "realized_pnl": 9.77321815440741,
+  "wins": 6,
   "losses": 2,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
