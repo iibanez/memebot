@@ -60,6 +60,7 @@ class FakeHTTP:
 class _Resp:
     def __init__(self, raw):
         self._raw = raw
+        self.status = 200
 
     def read(self):
         return self._raw
@@ -74,9 +75,17 @@ class _Resp:
 class EntryAndOnchainTests(unittest.TestCase):
     def setUp(self):
         memebot._ONCHAIN_CACHE.clear()
+        memebot._HONEYPOT_CACHE.clear()
+        memebot._SOL_USD_CACHE.update(ts=0.0, price=None)
         self.cfg = dict(memebot.DEFAULT_CONFIG)
         with open(os.path.join(HERE, "config.json")) as f:
             self.cfg.update(json.load(f))
+        self.cfg["jupiter_min_interval_seconds"] = 0
+        self._sleep = mock.patch.object(memebot.time, "sleep", lambda *_a, **_k: None)
+        self._sleep.start()
+
+    def tearDown(self):
+        self._sleep.stop()
 
     def test_market_filters_still_reject_low_liquidity(self):
         why = memebot.entry_reasons(self.cfg, _pair(liquidity_usd=1000))
@@ -172,7 +181,7 @@ class EntryAndOnchainTests(unittest.TestCase):
         self.assertIn("rugcheck rugged", why)
         self.assertTrue(any("Creator history" in x for x in why), why)
 
-    def test_api_timeout_does_not_reject(self):
+    def test_api_timeout_fail_closed_rejects(self):
         mint = "MintOk11111111111111111111111111111111111"
 
         def boom(url, body):
@@ -185,6 +194,88 @@ class EntryAndOnchainTests(unittest.TestCase):
         }
         with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
             why = memebot.onchain_reasons(self.cfg, mint, "PairZ")
+        self.assertTrue(any(x.startswith("on-chain incompleto") for x in why), why)
+
+    def test_api_timeout_fail_open_when_disabled(self):
+        mint = "MintOk11111111111111111111111111111111111"
+        self.cfg["onchain_fail_closed"] = False
+
+        def boom(url, body):
+            raise TimeoutError("slow")
+
+        routes = {
+            "api.mainnet-beta.solana.com": boom,
+            "solana-rpc.publicnode.com": boom,
+            "rugcheck.xyz": boom,
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.onchain_reasons(self.cfg, mint, "PairZ")
+        self.assertEqual(why, [])
+
+    def test_token2022_transfer_fee_rejected(self):
+        mint = "MintT221111111111111111111111111111111111"
+
+        def rpc(url, body):
+            req = json.loads(body)
+            if req["method"] == "getAccountInfo":
+                return {"result": {"value": {
+                    "owner": memebot.TOKEN_2022_PROGRAM,
+                    "data": {"program": "spl-token-2022", "parsed": {"info": {
+                        "mintAuthority": None, "freezeAuthority": None,
+                        "supply": "1000", "decimals": 6,
+                        "extensions": [
+                            {"extension": "metadataPointer", "state": {}},
+                            {"extension": "transferFeeConfig", "state": {"transferFeeBasisPoints": 500}},
+                        ],
+                    }}},
+                }}}
+            return {"result": {"value": []}}
+
+        routes = {
+            "api.mainnet-beta.solana.com": rpc,
+            "solana-rpc.publicnode.com": rpc,
+            "/report/summary": {"score_normalised": 1, "risks": [], "rugged": False},
+            "/report": {
+                "rugged": False,
+                "topHolders": [{"address": "H1", "owner": "O1", "pct": 4.0}],
+                "knownAccounts": {}, "markets": [], "lockers": {},
+            },
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.onchain_reasons(self.cfg, mint, "PairT22")
+        self.assertIn("token-2022 transfer fee", why)
+
+    def test_token2022_metadata_only_passes(self):
+        mint = "MintMeta111111111111111111111111111111111"
+
+        def rpc(url, body):
+            req = json.loads(body)
+            if req["method"] == "getAccountInfo":
+                return {"result": {"value": {
+                    "owner": memebot.TOKEN_2022_PROGRAM,
+                    "data": {"program": "spl-token-2022", "parsed": {"info": {
+                        "mintAuthority": None, "freezeAuthority": None,
+                        "supply": "1000", "decimals": 6,
+                        "extensions": [
+                            {"extension": "metadataPointer", "state": {}},
+                            {"extension": "tokenMetadata", "state": {}},
+                        ],
+                    }}},
+                }}}
+            return {"result": {"value": []}}
+
+        routes = {
+            "api.mainnet-beta.solana.com": rpc,
+            "solana-rpc.publicnode.com": rpc,
+            "/report/summary": {"score_normalised": 1, "risks": [], "rugged": False},
+            "/report": {
+                "rugged": False,
+                "topHolders": [{"address": "H1", "owner": "O1", "pct": 4.0}],
+                "knownAccounts": {}, "markets": [], "lockers": {},
+            },
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.onchain_reasons(self.cfg, mint, "PairMeta")
         self.assertEqual(why, [])
 
     def test_low_liquidity_danger_is_ignored(self):
@@ -371,6 +462,7 @@ class AgeAndChartFilterTests(unittest.TestCase):
             with mock.patch.object(memebot, "TRADES_FILE", trades), \
                  mock.patch.object(memebot, "STATE_FILE", state_path), \
                  mock.patch.object(memebot, "onchain_reasons", return_value=[]), \
+                 mock.patch.object(memebot, "honeypot_reasons", return_value=[]), \
                  mock.patch.dict(os.environ, {"GROKBOT_WEBHOOK_KEY": "",
                                               "X_JUDGE_BINDING": "false"}):
                 trader.step(now=time.time())
@@ -658,6 +750,7 @@ class XJudgeGateTests(unittest.TestCase):
             mock.patch.object(memebot, "STATE_FILE", self.state_path),
             mock.patch.object(memebot, "TRADES_FILE", self.trades_path),
             mock.patch.object(memebot, "onchain_reasons", return_value=[]),
+            mock.patch.object(memebot, "honeypot_reasons", return_value=[]),
             mock.patch.object(memebot, "write_summary", lambda *a, **k: None),
             mock.patch.object(memebot.time, "sleep", lambda *_a, **_k: None),
         ]
@@ -881,6 +974,243 @@ class XJudgeGateTests(unittest.TestCase):
             trader.step(now=time.time())
         self.assertIn(mint, state.positions)
         self.assertEqual(len(shadow), 1)
+
+
+def _mint_rpc(decimals=6, extensions=None, owner=None):
+    owner = owner or memebot.TOKEN_PROGRAM
+
+    def rpc(url, body):
+        req = json.loads(body)
+        if req["method"] == "getAccountInfo":
+            info = {
+                "mintAuthority": None, "freezeAuthority": None,
+                "supply": "1000000000", "decimals": decimals,
+            }
+            if extensions is not None:
+                info["extensions"] = extensions
+            program = "spl-token-2022" if owner == memebot.TOKEN_2022_PROGRAM else "spl-token"
+            return {"result": {"value": {
+                "owner": owner,
+                "data": {"program": program, "parsed": {"info": info}},
+            }}}
+        return {"result": {"value": []}}
+
+    return rpc
+
+
+class LiquidityMcapTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = dict(memebot.DEFAULT_CONFIG)
+        with open(os.path.join(HERE, "config.json")) as f:
+            self.cfg.update(json.load(f))
+
+    def test_default_min_liquidity_to_mcap_is_5_pct(self):
+        self.assertEqual(memebot.DEFAULT_CONFIG["min_liquidity_to_mcap_pct"], 5.0)
+        self.assertEqual(self.cfg["min_liquidity_to_mcap_pct"], 5.0)
+
+    def test_liquidity_below_5_pct_of_mcap_rejected(self):
+        # 50k liq / 2M fdv = 2.5%
+        why = memebot.entry_reasons(self.cfg, _pair(liquidity_usd=50000, fdv_usd=2_000_000))
+        self.assertTrue(any(x.startswith("liq/mcap ") for x in why), why)
+
+    def test_liquidity_at_least_5_pct_of_mcap_passes(self):
+        # 50k / 200k = 25%
+        why = memebot.entry_reasons(self.cfg, _pair(liquidity_usd=50000, fdv_usd=200000))
+        self.assertFalse(any(x.startswith("liq/mcap ") for x in why), why)
+        self.assertNotIn("sin market cap", why)
+        # exactamente 5%
+        why_eq = memebot.entry_reasons(self.cfg, _pair(liquidity_usd=50000, fdv_usd=1_000_000))
+        self.assertFalse(any(x.startswith("liq/mcap ") for x in why_eq), why_eq)
+
+    def test_missing_or_zero_mcap_fails_closed(self):
+        why_zero = memebot.entry_reasons(self.cfg, _pair(fdv_usd=0))
+        self.assertIn("sin market cap", why_zero)
+        raw = _raw_pair()
+        raw.pop("fdv", None)
+        raw.pop("marketCap", None)
+        p = memebot._parse_dexscreener_pair(raw)
+        self.assertEqual(p.fdv_usd, 0)
+        why_missing = memebot.entry_reasons(self.cfg, p)
+        self.assertIn("sin market cap", why_missing)
+
+    def test_parser_falls_back_to_market_cap(self):
+        raw = _raw_pair()
+        raw.pop("fdv", None)
+        raw["marketCap"] = 250000
+        p = memebot._parse_dexscreener_pair(raw)
+        self.assertEqual(p.fdv_usd, 250000)
+        why = memebot.liquidity_mcap_reasons(self.cfg, p)
+        self.assertEqual(why, [])
+
+
+class HoneypotSellabilityTests(unittest.TestCase):
+    def setUp(self):
+        memebot._ONCHAIN_CACHE.clear()
+        memebot._HONEYPOT_CACHE.clear()
+        memebot._SOL_USD_CACHE.update(ts=0.0, price=None)
+        memebot._JUPITER_LAST_TS = 0.0
+        self.cfg = dict(memebot.DEFAULT_CONFIG)
+        with open(os.path.join(HERE, "config.json")) as f:
+            self.cfg.update(json.load(f))
+        self.cfg["jupiter_min_interval_seconds"] = 0
+        self.cfg["onchain_retries"] = 0
+        self._sleep = mock.patch.object(memebot.time, "sleep", lambda *_a, **_k: None)
+        self._sleep.start()
+
+    def tearDown(self):
+        self._sleep.stop()
+
+    def test_defaults(self):
+        self.assertTrue(memebot.DEFAULT_CONFIG["honeypot_check_enabled"])
+        self.assertTrue(memebot.DEFAULT_CONFIG["onchain_fail_closed"])
+        self.assertEqual(memebot.DEFAULT_CONFIG["max_sell_price_impact_pct"], 10.0)
+        self.assertEqual(memebot.DEFAULT_CONFIG["min_sell_quote_pct"], 85.0)
+        self.assertEqual(self.cfg["jupiter_quote_url"], "https://api.jup.ag/swap/v2/order")
+
+    def test_healthy_sell_quote_passes(self):
+        p = _pair(price_usd=1.0)
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": {
+                "outAmount": "329000000",
+                "outUsdValue": 19.6,
+                "inUsdValue": 20.0,
+                "priceImpactPct": "-0.012",
+            },
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertEqual(why, [])
+
+    def test_no_route_rejected(self):
+        p = _pair()
+
+        def no_route(url, body):
+            raise memebot.urllib.error.HTTPError(
+                url, 400, "bad", hdrs=None,
+                fp=io.BytesIO(b'{"error":"Could not find any route"}'))
+
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": no_route,
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertIn("honeypot sin ruta de venta", why)
+
+    def test_high_sell_price_impact_rejected(self):
+        p = _pair()
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": {
+                "outAmount": "1000",
+                "outUsdValue": 19.0,
+                "priceImpactPct": "0.18",
+            },
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertTrue(any(x.startswith("impacto venta ") for x in why), why)
+
+    def test_quoted_out_below_85_pct_rejected(self):
+        p = _pair()
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": {
+                "outAmount": "1000",
+                "outUsdValue": 12.0,  # 60% de $20
+                "priceImpactPct": "0.01",
+            },
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertTrue(any(x.startswith("venta cotiza ") for x in why), why)
+
+    def test_quote_timeout_fail_closed(self):
+        p = _pair()
+
+        def boom(url, body):
+            raise TimeoutError("jupiter down")
+
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": boom,
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertTrue(any("honeypot quote falló" in x for x in why), why)
+
+    def test_quote_timeout_fail_open_when_disabled(self):
+        p = _pair()
+        self.cfg["onchain_fail_closed"] = False
+
+        def boom(url, body):
+            raise TimeoutError("jupiter down")
+
+        routes = {
+            "api.mainnet-beta.solana.com": _mint_rpc(),
+            "solana-rpc.publicnode.com": _mint_rpc(),
+            "api.jup.ag/swap/v2/order": boom,
+        }
+        with mock.patch("urllib.request.urlopen", FakeHTTP(routes)):
+            why = memebot.honeypot_reasons(self.cfg, p)
+        self.assertEqual(why, [])
+
+    def test_disabled_skips_jupiter(self):
+        self.cfg["honeypot_check_enabled"] = False
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("no network")):
+            why = memebot.honeypot_reasons(self.cfg, _pair())
+        self.assertEqual(why, [])
+
+    def test_step_skips_honeypot_and_low_liq_mcap(self):
+        cfg = dict(self.cfg)
+        mint_ok = "MintSell11111111111111111111111111111111"
+        mint_hp = "MintHoney1111111111111111111111111111111"
+        mint_thin = "MintThin11111111111111111111111111111111"
+        ok = _pair(token=mint_ok, symbol="OK", liquidity_usd=50000, fdv_usd=200000)
+        honey = _pair(token=mint_hp, symbol="POT", liquidity_usd=50000, fdv_usd=200000)
+        thin = _pair(token=mint_thin, symbol="THIN", liquidity_usd=50000, fdv_usd=2_000_000)
+
+        class Feed:
+            def __init__(self):
+                self.pairs = {ok.token: ok, honey.token: honey, thin.token: thin}
+
+            def candidate_tokens(self):
+                return list(self.pairs)
+
+            def best_pairs(self, mints):
+                return {m: self.pairs[m] for m in mints if m in self.pairs}
+
+            def candles(self, pair_address, since_ts, now, token=None):
+                return _stable_candles()
+
+        def fake_honey(cfg, p, mint_info=None):
+            if p.token == mint_hp:
+                return ["honeypot sin ruta de venta"]
+            return []
+
+        state = memebot.State(cash=200)
+        trader = memebot.Trader(cfg, state, Feed())
+        trader.write_summary = False
+        trader.shadow_webhook = False
+        with tempfile.TemporaryDirectory() as td:
+            trades = os.path.join(td, "trades.csv")
+            state_path = os.path.join(td, "state.json")
+            with mock.patch.object(memebot, "TRADES_FILE", trades), \
+                 mock.patch.object(memebot, "STATE_FILE", state_path), \
+                 mock.patch.object(memebot, "onchain_reasons", return_value=[]), \
+                 mock.patch.object(memebot, "honeypot_reasons", fake_honey), \
+                 mock.patch.dict(os.environ, {"GROKBOT_WEBHOOK_KEY": "",
+                                              "X_JUDGE_BINDING": "false"}):
+                trader.step(now=time.time())
+        self.assertIn(mint_ok, state.positions)
+        self.assertNotIn(mint_hp, state.positions)
+        self.assertNotIn(mint_thin, state.positions)
 
 
 class ScanOutputTests(unittest.TestCase):

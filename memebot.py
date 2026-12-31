@@ -39,6 +39,19 @@ DEFAULT_GROKBOT_WEBHOOK_URL = (
 )
 RUGCHECK_SUMMARY = "https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary"
 RUGCHECK_REPORT = "https://api.rugcheck.xyz/v1/tokens/{mint}/report"
+# Quote gratis sin API key (lite-api.jup.ag quedó deprecado). Keyless ≈ 0.5 RPS.
+JUPITER_QUOTE_URL = "https://api.jup.ag/swap/v2/order"
+SOL_MINT = "So11111111111111111111111111111111111111112"
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+SOL_DECIMALS = 9
+USDC_DECIMALS = 6
+TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+TOKEN_2022_REJECT_EXTENSIONS = {
+    "transferFeeConfig": "token-2022 transfer fee",
+    "transferHook": "token-2022 transfer hook",
+    "permanentDelegate": "token-2022 permanent delegate",
+}
 BURN_ADDRESSES = {
     "11111111111111111111111111111111",
     "1nc1nerator11111111111111111111111111111111",
@@ -53,6 +66,7 @@ DEFAULT_CONFIG = {
     # --- filtros de entrada (anti-basura / anti-rug básicos) ---
     "min_liquidity_usd": 25000,
     "max_fdv_usd": 20_000_000,
+    "min_liquidity_to_mcap_pct": 5.0,  # liquidez DexScreener / fdv (o marketCap)
     "min_age_minutes": 20,          # no entrar al lanzamiento; esperar ≥20 min de vida
     "max_age_hours": 72,
     "min_volume_h1_usd": 20000,
@@ -71,11 +85,14 @@ DEFAULT_CONFIG = {
     "cooldown_minutes": 360,        # no recomprar un token recién cerrado
     "cooldown_loss_minutes": 720,   # tras un stop / pérdida, esperar más
 
-    # --- filtros on-chain / RugCheck (si la API falla, no se rechaza) ---
+    # --- filtros on-chain / RugCheck (fail-closed si la API no responde) ---
     "onchain_checks_enabled": True,
+    "onchain_fail_closed": True,    # si no se puede comprobar, no comprar
     "onchain_timeout_seconds": 4,
+    "onchain_retries": 1,           # un reintento ante timeout / 429 / 5xx
     "reject_mint_authority": True,
     "reject_freeze_authority": True,
+    "reject_token2022_hooks": True,  # transfer fee, transfer hook, permanent delegate
     "max_single_holder_pct": 25.0,  # excluye LP, AMM, lockers y burn
     "max_top10_holder_pct": 60.0,
     "max_rugcheck_score": 40,       # score_normalised 0-100; >40 ≈ Danger
@@ -86,6 +103,14 @@ DEFAULT_CONFIG = {
         "https://api.mainnet-beta.solana.com",
         "https://solana-rpc.publicnode.com",
     ],
+
+    # --- honeypot / vendibilidad (quote de venta Jupiter, sin firmar nada) ---
+    "honeypot_check_enabled": True,
+    "honeypot_timeout_seconds": 4,
+    "max_sell_price_impact_pct": 10.0,  # impacto de precio de la venta
+    "min_sell_quote_pct": 85.0,        # USD cotizados al vender / tamaño de posición
+    "jupiter_quote_url": JUPITER_QUOTE_URL,
+    "jupiter_min_interval_seconds": 2.1,  # keyless ≈ 0.5 RPS
 
     # --- salidas ---
     "take_profit_pct": 25.0,
@@ -108,6 +133,9 @@ DEFAULT_CONFIG = {
 UA = {"User-Agent": "memebot-paper/1.0", "Accept": "application/json"}
 _WEBHOOK_THREADS = []
 _ONCHAIN_CACHE = {}
+_HONEYPOT_CACHE = {}
+_JUPITER_LAST_TS = 0.0
+_SOL_USD_CACHE = {"ts": 0.0, "price": None}
 
 
 def load_dotenv(path=None):
@@ -147,6 +175,71 @@ def http_json_or_none(url, timeout=4, data=None, headers=None):
         return http_json(url, timeout=timeout, data=data, headers=headers)
     except Exception:
         return None
+
+
+def _retryable_http_error(exc):
+    if isinstance(exc, TimeoutError):
+        return True
+    if isinstance(exc, urllib.error.HTTPError):
+        return int(getattr(exc, "code", 0) or 0) in (408, 425, 429, 500, 502, 503, 504)
+    if isinstance(exc, urllib.error.URLError):
+        return True
+    return False
+
+
+def http_json_retry(url, timeout=4, data=None, headers=None, retries=1):
+    """GET/POST JSON. Reintenta una vez ante timeout, 429 o 5xx. None si falla."""
+    attempts = max(0, int(retries)) + 1
+    last_err = None
+    for i in range(attempts):
+        try:
+            return http_json(url, timeout=timeout, data=data, headers=headers)
+        except Exception as e:
+            last_err = e
+            if i + 1 >= attempts or not _retryable_http_error(e):
+                break
+            time.sleep(0.35)
+    return None
+
+
+def http_json_capture(url, timeout=4, data=None, headers=None):
+    """Como http_json, pero devuelve (payload|None, error_str|None, http_status|None)."""
+    hdrs = dict(UA)
+    if headers:
+        hdrs.update(headers)
+    body = None
+    if data is not None:
+        body = json.dumps(data).encode()
+        hdrs["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=hdrs)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            status = int(getattr(r, "status", 200) or 200)
+            raw = r.read().decode()
+            if not raw:
+                return None, "respuesta vacía", status
+            try:
+                return json.loads(raw), None, status
+            except (TypeError, ValueError, json.JSONDecodeError):
+                return None, "JSON inválido", status
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try:
+            detail = e.read().decode()[:300]
+        except Exception:
+            detail = ""
+        msg = f"HTTP {e.code}"
+        if detail:
+            try:
+                parsed = json.loads(detail)
+                err = parsed.get("error") or parsed.get("errorMessage") or parsed.get("message")
+                if err:
+                    msg = f"HTTP {e.code}: {err}"
+            except Exception:
+                msg = f"HTTP {e.code}: {detail[:120]}"
+        return None, msg, int(e.code)
+    except Exception as e:
+        return None, str(e), None
 
 
 def _optional_pct(value):
@@ -290,31 +383,69 @@ class DexScreener:
 
 
 # ----------------------------------------------------------------------------
-# Filtros on-chain / RugCheck (stdlib, timeout corto, fallback si falla la API)
+# Filtros on-chain / RugCheck (stdlib, timeout corto, fail-closed si no hay dato)
 # ----------------------------------------------------------------------------
 def _rpc_call(cfg, method, params):
     timeout = cfg.get("onchain_timeout_seconds", 4)
+    retries = int(cfg.get("onchain_retries", 1))
     payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
-    for url in cfg.get("solana_rpc_urls") or DEFAULT_CONFIG["solana_rpc_urls"]:
-        data = http_json_or_none(url, timeout=timeout, data=payload)
-        if data and "result" in data:
-            return data["result"]
+    urls = cfg.get("solana_rpc_urls") or DEFAULT_CONFIG["solana_rpc_urls"]
+    for attempt in range(max(0, retries) + 1):
+        for url in urls:
+            data = http_json_or_none(url, timeout=timeout, data=payload)
+            if data and "result" in data:
+                return data["result"]
+        if attempt < retries:
+            time.sleep(0.35)
     return None
 
 
 def fetch_mint_authorities(cfg, mint):
-    """Devuelve {'mintAuthority', 'freezeAuthority', 'supply'} o None si no hay dato."""
+    """Devuelve autoridades, supply, decimals, owner y extensiones Token-2022.
+
+    None si no hay dato. `extensions` es la lista parsed de getAccountInfo.
+    """
     result = _rpc_call(cfg, "getAccountInfo", [mint, {"encoding": "jsonParsed"}])
     try:
-        info = result["value"]["data"]["parsed"]["info"]
+        value = result["value"]
+        parsed = value["data"]["parsed"]
+        info = parsed["info"]
+        extensions = info.get("extensions") or []
+        if not isinstance(extensions, list):
+            extensions = []
         return {
             "mintAuthority": info.get("mintAuthority"),
             "freezeAuthority": info.get("freezeAuthority"),
             "supply": float(info.get("supply") or 0),
             "decimals": int(info.get("decimals") or 0),
+            "owner": value.get("owner") or "",
+            "program": parsed.get("program") or "",
+            "extensions": extensions,
         }
     except (TypeError, KeyError, ValueError):
         return None
+
+
+def token2022_reasons(cfg, mint_info):
+    """Rechaza Token-2022 con transfer fee, transfer hook o permanent delegate."""
+    if not cfg.get("reject_token2022_hooks", True):
+        return []
+    if not mint_info:
+        return []
+    owner = mint_info.get("owner") or ""
+    program = (mint_info.get("program") or "").lower()
+    is_2022 = owner == TOKEN_2022_PROGRAM or program in ("spl-token-2022", "token-2022")
+    if not is_2022:
+        return []
+    reasons = []
+    for ext in mint_info.get("extensions") or []:
+        if not isinstance(ext, dict):
+            continue
+        name = ext.get("extension") or ext.get("type") or ""
+        label = TOKEN_2022_REJECT_EXTENSIONS.get(name)
+        if label:
+            reasons.append(label)
+    return reasons
 
 
 def _collect_addresses(obj, out):
@@ -412,16 +543,22 @@ def fetch_rpc_holders(cfg, mint, supply):
 
 def fetch_rugcheck_summary(cfg, mint):
     timeout = cfg.get("onchain_timeout_seconds", 4)
-    return http_json_or_none(RUGCHECK_SUMMARY.format(mint=mint), timeout=timeout)
+    retries = int(cfg.get("onchain_retries", 1))
+    return http_json_retry(RUGCHECK_SUMMARY.format(mint=mint), timeout=timeout, retries=retries)
 
 
 def fetch_rugcheck_report(cfg, mint):
     timeout = cfg.get("onchain_timeout_seconds", 4)
-    return http_json_or_none(RUGCHECK_REPORT.format(mint=mint), timeout=timeout)
+    retries = int(cfg.get("onchain_retries", 1))
+    return http_json_retry(RUGCHECK_REPORT.format(mint=mint), timeout=timeout, retries=retries)
 
 
 def onchain_reasons(cfg, mint, pair_address=""):
-    """Motivos on-chain para NO comprar. Vacía = pasa o no se pudo comprobar."""
+    """Motivos on-chain para NO comprar. Vacía = pasa.
+
+    Con onchain_fail_closed (por defecto), si mint/freeze, RugCheck o holders
+    no se pueden comprobar, el candidato se rechaza.
+    """
     if not cfg.get("onchain_checks_enabled", True):
         return []
     if not mint or str(mint).startswith("FAKE"):
@@ -432,6 +569,7 @@ def onchain_reasons(cfg, mint, pair_address=""):
 
     reasons = []
     timeout_note = []
+    fail_closed = cfg.get("onchain_fail_closed", True)
 
     mint_info = fetch_mint_authorities(cfg, mint)
     report = None
@@ -442,6 +580,7 @@ def onchain_reasons(cfg, mint, pair_address=""):
             reasons.append("mint authority activa")
         if cfg.get("reject_freeze_authority", True) and mint_info.get("freezeAuthority"):
             reasons.append("freeze authority activa")
+        reasons.extend(token2022_reasons(cfg, mint_info))
 
     summary = fetch_rugcheck_summary(cfg, mint)
     if summary is None:
@@ -495,11 +634,207 @@ def onchain_reasons(cfg, mint, pair_address=""):
         reasons.extend(_concentration_reasons(cfg, holders, exclude))
 
     if timeout_note:
-        log(f"aviso: on-chain incompleto para {mint[:8]} ({', '.join(timeout_note)}); no se rechaza por API caída")
+        detail = ", ".join(timeout_note)
+        if fail_closed:
+            reasons.append(f"on-chain incompleto: {detail}")
+            log(f"aviso: on-chain incompleto para {mint[:8]} ({detail}); fail-closed, no se compra")
+        else:
+            log(f"aviso: on-chain incompleto para {mint[:8]} ({detail}); no se rechaza por API caída")
 
     # únicos, en orden
     reasons = list(dict.fromkeys(reasons))
     _ONCHAIN_CACHE[cache_key] = list(reasons)
+    return reasons
+
+
+def _jupiter_throttle(cfg):
+    """Respeta el límite keyless de Jupiter (~0.5 RPS)."""
+    global _JUPITER_LAST_TS
+    interval = float(cfg.get("jupiter_min_interval_seconds", 2.1) or 0)
+    if interval <= 0:
+        _JUPITER_LAST_TS = time.time()
+        return
+    wait = interval - (time.time() - _JUPITER_LAST_TS)
+    if wait > 0:
+        time.sleep(wait)
+    _JUPITER_LAST_TS = time.time()
+
+
+def _price_impact_pct(quote):
+    """Jupiter manda priceImpactPct como fracción (0.10 = 10%)."""
+    raw = None
+    if isinstance(quote, dict):
+        raw = quote.get("priceImpactPct")
+        if raw is None:
+            raw = quote.get("priceImpact")
+    if raw is None or raw == "":
+        return None
+    try:
+        val = abs(float(raw))
+    except (TypeError, ValueError):
+        return None
+    # v2 a veces trae priceImpact ya en puntos porcentuales (~0.26 = 0.26%).
+    if quote.get("priceImpactPct") is None and val > 1.5:
+        return val
+    if val > 1.5:
+        return val
+    return val * 100.0
+
+
+def _sol_usd_price(cfg):
+    """Precio SOL/USD vía quote Jupiter SOL→USDC. Cache ~60 s."""
+    now = time.time()
+    if _SOL_USD_CACHE["price"] and now - _SOL_USD_CACHE["ts"] < 60:
+        return _SOL_USD_CACHE["price"]
+    quote, err, _status = _jupiter_quote(cfg, SOL_MINT, USDC_MINT, 10 ** SOL_DECIMALS)
+    if not quote:
+        return None
+    out_usd = quote.get("outUsdValue")
+    try:
+        if out_usd is not None and float(out_usd) > 0:
+            price = float(out_usd)
+            _SOL_USD_CACHE.update(ts=now, price=price)
+            return price
+    except (TypeError, ValueError):
+        pass
+    try:
+        out_amt = float(quote.get("outAmount") or 0)
+    except (TypeError, ValueError):
+        return None
+    if out_amt <= 0:
+        return None
+    price = out_amt / (10 ** USDC_DECIMALS)
+    _SOL_USD_CACHE.update(ts=now, price=price)
+    return price
+
+
+def _jupiter_quote(cfg, input_mint, output_mint, amount):
+    """Quote de venta/compra. Devuelve (quote|None, error|None, status|None)."""
+    timeout = cfg.get("honeypot_timeout_seconds", cfg.get("onchain_timeout_seconds", 4))
+    retries = int(cfg.get("onchain_retries", 1))
+    base = cfg.get("jupiter_quote_url") or JUPITER_QUOTE_URL
+    url = (f"{base}?inputMint={quote(str(input_mint), safe='')}"
+           f"&outputMint={quote(str(output_mint), safe='')}"
+           f"&amount={int(amount)}")
+    last_err, last_status = None, None
+    attempts = max(0, retries) + 1
+    for i in range(attempts):
+        _jupiter_throttle(cfg)
+        payload, err, status = http_json_capture(url, timeout=timeout)
+        last_err, last_status = err, status
+        if payload and isinstance(payload, dict) and payload.get("outAmount"):
+            return payload, None, status
+        if payload and isinstance(payload, dict) and not payload.get("outAmount"):
+            err = (payload.get("error") or payload.get("errorMessage")
+                   or payload.get("errorCode") or "sin ruta")
+            return None, str(err), status
+        retryable = status in (408, 425, 429, 500, 502, 503, 504) or status is None
+        if i + 1 >= attempts or not retryable:
+            break
+        time.sleep(0.4)
+    return None, last_err or "sin quote", last_status
+
+
+def _quoted_out_usd(cfg, quote, output_mint):
+    if not isinstance(quote, dict):
+        return None
+    for key in ("outUsdValue", "swapUsdValue"):
+        try:
+            val = quote.get(key)
+            if val is not None and float(val) > 0:
+                return float(val)
+        except (TypeError, ValueError):
+            continue
+    try:
+        out_amt = float(quote.get("outAmount") or 0)
+    except (TypeError, ValueError):
+        return None
+    if out_amt <= 0:
+        return None
+    if output_mint == USDC_MINT:
+        return out_amt / (10 ** USDC_DECIMALS)
+    if output_mint == SOL_MINT:
+        sol_usd = _sol_usd_price(cfg)
+        if not sol_usd:
+            return None
+        return (out_amt / (10 ** SOL_DECIMALS)) * sol_usd
+    return None
+
+
+def honeypot_reasons(cfg, p: Pair, mint_info=None):
+    """Quote de venta Jupiter del tamaño de la posición. Vacía = se puede vender."""
+    if not cfg.get("honeypot_check_enabled", True):
+        return []
+    if not p or not p.token or str(p.token).startswith("FAKE"):
+        return []
+    cache_key = (p.token, round(float(p.price_usd or 0), 12),
+                 float(cfg.get("position_size_usd", 20.0)))
+    if cache_key in _HONEYPOT_CACHE:
+        return list(_HONEYPOT_CACHE[cache_key])
+
+    reasons = []
+    fail_closed = cfg.get("onchain_fail_closed", True)
+    size = float(cfg.get("position_size_usd", 20.0))
+    if p.price_usd <= 0 or size <= 0:
+        reasons.append("honeypot sin precio")
+        _HONEYPOT_CACHE[cache_key] = list(reasons)
+        return reasons
+
+    info = mint_info if mint_info is not None else fetch_mint_authorities(cfg, p.token)
+    if info is None:
+        if fail_closed:
+            reasons.append("honeypot sin decimals")
+            log(f"aviso: honeypot incompleto para {p.token[:8]} (rpc mint); fail-closed, no se compra")
+        _HONEYPOT_CACHE[cache_key] = list(reasons)
+        return reasons
+
+    decimals = int(info.get("decimals") or 0)
+    qty = size / p.price_usd
+    raw_amount = int(qty * (10 ** decimals))
+    if raw_amount < 1:
+        reasons.append("honeypot cantidad 0")
+        _HONEYPOT_CACHE[cache_key] = list(reasons)
+        return reasons
+
+    quote_data, err, status = _jupiter_quote(cfg, p.token, SOL_MINT, raw_amount)
+    output_mint = SOL_MINT
+    if quote_data is None:
+        quote_usdc, err2, status2 = _jupiter_quote(cfg, p.token, USDC_MINT, raw_amount)
+        if quote_usdc is not None:
+            quote_data, err, status = quote_usdc, None, status2
+            output_mint = USDC_MINT
+        else:
+            no_route = False
+            for candidate_err, candidate_status in ((err, status), (err2, status2)):
+                text = (candidate_err or "").lower()
+                if candidate_status == 400 or "no route" in text or "could not find" in text \
+                        or "sin ruta" in text or "not tradable" in text:
+                    no_route = True
+            if no_route:
+                reasons.append("honeypot sin ruta de venta")
+            elif fail_closed:
+                reasons.append(f"honeypot quote falló: {err2 or err or 'sin quote'}")
+                log(f"aviso: quote Jupiter falló para {p.token[:8]} ({err2 or err}); fail-closed, no se compra")
+            _HONEYPOT_CACHE[cache_key] = list(reasons)
+            return reasons
+
+    impact = _price_impact_pct(quote_data)
+    max_impact = float(cfg.get("max_sell_price_impact_pct", 10.0))
+    if impact is not None and impact > max_impact:
+        reasons.append(f"impacto venta {impact:.1f}%")
+
+    out_usd = _quoted_out_usd(cfg, quote_data, output_mint)
+    min_pct = float(cfg.get("min_sell_quote_pct", 85.0))
+    if out_usd is None:
+        if fail_closed:
+            reasons.append("honeypot sin valor de venta")
+    else:
+        quoted_pct = 100.0 * out_usd / size
+        if quoted_pct < min_pct:
+            reasons.append(f"venta cotiza {quoted_pct:.0f}%")
+
+    reasons = list(dict.fromkeys(reasons))
+    _HONEYPOT_CACHE[cache_key] = list(reasons)
     return reasons
 
 
@@ -509,6 +844,9 @@ def all_entry_reasons(cfg, p: Pair, check_onchain=True, candles=None):
     if reasons or not check_onchain:
         return reasons
     reasons.extend(onchain_reasons(cfg, p.token, p.pair_address))
+    if reasons:
+        return reasons
+    reasons.extend(honeypot_reasons(cfg, p))
     return reasons
 
 
@@ -944,6 +1282,7 @@ def entry_reasons(cfg, p: Pair):
     if p.price_usd <= 0: r.append("sin precio")
     if p.liquidity_usd < cfg["min_liquidity_usd"]: r.append(f"liq ${p.liquidity_usd:,.0f}")
     if p.fdv_usd > cfg["max_fdv_usd"]: r.append(f"fdv ${p.fdv_usd:,.0f}")
+    r.extend(liquidity_mcap_reasons(cfg, p))
     min_age = min_age_minutes(cfg)
     if (not getattr(p, "age_known", True)) or p.age_minutes is None:
         r.append("sin fecha de creación")
@@ -961,6 +1300,30 @@ def entry_reasons(cfg, p: Pair):
         r.append(f"h1 {p.change_h1:+.1f}%")
     r.extend(dump_change_reasons(cfg, p))
     return r
+
+
+def liquidity_mcap_reasons(cfg, p: Pair):
+    """Rechaza si liquidez < min_liquidity_to_mcap_pct del market cap/FDV.
+
+    Fail-closed: sin FDV/market cap (o 0) no se compra.
+    """
+    min_pct = cfg.get("min_liquidity_to_mcap_pct", 5.0)
+    if min_pct is None:
+        return []
+    try:
+        min_pct = float(min_pct)
+    except (TypeError, ValueError):
+        min_pct = 5.0
+    if min_pct <= 0:
+        return []
+    fdv = float(p.fdv_usd or 0)
+    if fdv <= 0:
+        return ["sin market cap"]
+    liq = float(p.liquidity_usd or 0)
+    ratio = 100.0 * liq / fdv
+    if ratio < min_pct:
+        return [f"liq/mcap {ratio:.1f}%"]
+    return []
 
 
 def dump_change_reasons(cfg, p: Pair):
@@ -1276,6 +1639,10 @@ class Trader:
                 why = onchain_reasons(cfg, p.token, p.pair_address)
                 if why:
                     log(f"SKIP    {p.symbol:<10} on-chain: {', '.join(why)}")
+                    continue
+                why = honeypot_reasons(cfg, p)
+                if why:
+                    log(f"SKIP    {p.symbol:<10} honeypot: {', '.join(why)}")
                     continue
             if why:
                 log(f"SKIP    {p.symbol:<10} {', '.join(why)}")
