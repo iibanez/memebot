@@ -1,25 +1,24 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-31 02:26 UTC_
+_Actualizado: 2026-12-31 02:30 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$210.57** (+5.3%) |
-| Caja disponible | $192.22 |
+| **Valor total (equity)** | **$207.87** (+3.9%) |
+| Caja disponible | $207.87 |
 | Saldo inicial | $200.00 |
-| PnL realizado | $+12.22 |
-| Operaciones cerradas | 6 (ganadoras 5, perdedoras 1, win rate 83%) |
+| PnL realizado | $+7.87 |
+| Operaciones cerradas | 7 (ganadoras 5, perdedoras 2, win rate 71%) |
 
 ## Posiciones abiertas
 
-| Token | Invertido | Valor actual | PnL | Abierta hace |
-|---|---|---|---|---|
-| [AINY](https://dexscreener.com/solana/ednphww437qlmstpjfaff3rriqp8bpzhhcmdhnvb5aqq) | $20.00 | $18.35 | -8.3% | 0 min |
+Ninguna.
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-31 02:30:37 | SELL | AINY | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
 | 2026-12-31 02:26:12 | BUY | AINY | $20.0 |  | entry |
 | 2026-12-31 00:55:22 | SELL | MM | $24.6 | +4.60 (+23.0%) | take profit +25.0% |
 | 2026-12-31 00:31:39 | BUY | MM | $20.0 |  | entry |
@@ -29,6 +28,5 @@ _Actualizado: 2026-12-31 02:26 UTC_
 | 2026-12-30 09:56:24 | BUY | AINN | $20.0 |  | entry |
 | 2026-12-29 21:40:32 | SELL | Wifyear | $24.59 | +4.59 (+23.0%) | take profit +25.0% |
 | 2026-12-29 21:31:21 | BUY | Wifyear | $20.0 |  | entry |
-| 2026-12-29 17:25:25 | SELL | ZEC | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 
 Historial completo: [trades.csv](trades.csv)
