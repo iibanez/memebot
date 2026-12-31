@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2026-12-31 00:25 UTC_
+_Actualizado: 2026-12-31 00:31 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$207.62** (+3.8%) |
-| Caja disponible | $207.62 |
+| **Valor total (equity)** | **$207.66** (+3.8%) |
+| Caja disponible | $187.62 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+7.62 |
 | Operaciones cerradas | 5 (ganadoras 4, perdedoras 1, win rate 80%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [MM](https://dexscreener.com/solana/bfbcefmwkbjewqm5aycepzfwx9kdtj4zagfsz3jr9dnh) | $20.00 | $20.05 | +0.2% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2026-12-31 00:31:39 | BUY | MM | $20.0 |  | entry |
 | 2026-12-30 10:45:30 | SELL | Max | $21.44 | +1.44 (+7.2%) | trailing +9.4% |
 | 2026-12-30 10:40:28 | SELL | AINN | $24.61 | +4.61 (+23.1%) | take profit +25.0% |
 | 2026-12-30 10:06:20 | BUY | Max | $20.0 |  | entry |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-29 17:25:25 | SELL | ZEC | $15.64 | -4.36 (-21.8%) | stop loss -20.0% |
 | 2026-12-29 17:21:16 | BUY | ZEC | $20.0 |  | entry |
 | 2026-12-29 11:25:24 | SELL | 2027 | $21.33 | +1.33 (+6.7%) | trailing +8.9% |
-| 2026-12-29 10:01:17 | BUY | 2027 | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)

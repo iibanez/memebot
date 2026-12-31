@@ -1,6 +1,21 @@
 {
-  "cash": 207.61750419454611,
-  "positions": {},
+  "cash": 187.61750419454611,
+  "positions": {
+    "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump": {
+      "token": "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump",
+      "symbol": "MM",
+      "entry_price": 0.00023855259285870183,
+      "qty": 83419.75981701887,
+      "cost_usd": 20.0,
+      "opened_at": 1798677099.9129066,
+      "peak_price": 0.0002371,
+      "url": "https://dexscreener.com/solana/bfbcefmwkbjewqm5aycepzfwx9kdtj4zagfsz3jr9dnh",
+      "pair_address": "BFbCEFmwkbJEwqM5aYCEpZFwX9kdtJ4zaGfsZ3jr9DnH",
+      "mkt_entry_price": 0.0002371,
+      "last_checked": 1798677099.9129066,
+      "last_liquidity": 35508.25
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
