@@ -1,6 +1,21 @@
 {
-  "cash": 212.21741785373624,
-  "positions": {},
+  "cash": 192.21741785373624,
+  "positions": {
+    "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": {
+      "token": "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump",
+      "symbol": "AINY",
+      "entry_price": 0.0003889080153993002,
+      "qty": 51168.91195870119,
+      "cost_usd": 20.0,
+      "opened_at": 1798683972.1815693,
+      "peak_price": 0.0003866,
+      "url": "https://dexscreener.com/solana/ednphww437qlmstpjfaff3rriqp8bpzhhcmdhnvb5aqq",
+      "pair_address": "EDNphww437qLmsTPjfAFF3rriqp8bpZHhcmdHnvB5aQQ",
+      "mkt_entry_price": 0.0003866,
+      "last_checked": 1798683972.1815693,
+      "last_liquidity": 41235.64
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
