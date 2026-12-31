@@ -1,6 +1,21 @@
 {
-  "cash": 207.87386968907617,
-  "positions": {},
+  "cash": 187.87386968907617,
+  "positions": {
+    "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": {
+      "token": "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg",
+      "symbol": "Optimi",
+      "entry_price": 0.00013231750000000002,
+      "qty": 150395.82821622232,
+      "cost_usd": 20.0,
+      "opened_at": 1798755098.4625742,
+      "peak_price": 0.0001315,
+      "url": "https://dexscreener.com/solana/hn3jeumzv9vtxvy697khhjtpndhibef7yxxugmmaekec",
+      "pair_address": "Hn3JeUMzv9VTxvy697khhjTPnDhibEf7yXXuGMmaEkEC",
+      "mkt_entry_price": 0.0001315,
+      "last_checked": 1798755098.4625742,
+      "last_liquidity": 32875.0
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
