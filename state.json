@@ -1,21 +1,6 @@
 {
-  "cash": 187.61750419454611,
-  "positions": {
-    "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump": {
-      "token": "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump",
-      "symbol": "MM",
-      "entry_price": 0.00023855259285870183,
-      "qty": 83419.75981701887,
-      "cost_usd": 20.0,
-      "opened_at": 1798677099.9129066,
-      "peak_price": 0.0002896249942125995,
-      "url": "https://dexscreener.com/solana/bfbcefmwkbjewqm5aycepzfwx9kdtj4zagfsz3jr9dnh",
-      "pair_address": "BFbCEFmwkbJEwqM5aYCEpZFwX9kdtJ4zaGfsZ3jr9DnH",
-      "mkt_entry_price": 0.0002371,
-      "last_checked": 1798678230.4398184,
-      "last_liquidity": 38355.12
-    }
-  },
+  "cash": 212.21741785373624,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -48,10 +33,11 @@
     "8qBhCNYKGMriCcdjqjezggMMR22YrytV7mX4oPadpump": 1798602670.4973261,
     "kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump": 1798627228.6932623,
     "J4CtARARVFrGiFLp6tVDLJNwAE3DEaeZSbxEgbZ8pump": 1798640193.2266216,
-    "EGWJ2XeywEXJMQ9HC2YK3pP5xhnxiykv4y9cLvEzpump": 1798673776.8447177
+    "EGWJ2XeywEXJMQ9HC2YK3pP5xhnxiykv4y9cLvEzpump": 1798673776.8447177,
+    "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump": 1798678522.7654743
   },
-  "realized_pnl": 7.617504194546141,
-  "wins": 4,
+  "realized_pnl": 12.217417853736263,
+  "wins": 5,
   "losses": 1,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215
