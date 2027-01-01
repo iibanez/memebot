@@ -1,21 +1,6 @@
 {
-  "cash": 181.96379248331672,
-  "positions": {
-    "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": {
-      "token": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
-      "symbol": "GG",
-      "entry_price": 0.00010396622533445421,
-      "qty": 191408.314921338,
-      "cost_usd": 20.0,
-      "opened_at": 1798818686.9026124,
-      "peak_price": 0.0001033,
-      "url": "https://dexscreener.com/solana/2lp6gh2gl4ez1minkr3p9arypmxjlq9pww96ttoy498q",
-      "pair_address": "2LP6Gh2gL4Ez1Minkr3P9arypMXJLq9pWW96ttoy498q",
-      "mkt_entry_price": 0.0001033,
-      "last_checked": 1798819518.5650969,
-      "last_liquidity": 34323.26
-    }
-  },
+  "cash": 224.14982096135788,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -56,10 +41,11 @@
     "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267,
     "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806,
     "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": 1798816224.7490475,
-    "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": 1798789263.589856
+    "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": 1798789263.589856,
+    "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": 1798819823.5483778
   },
-  "realized_pnl": 1.9637924833167286,
-  "wins": 7,
+  "realized_pnl": 24.149820961357882,
+  "wins": 8,
   "losses": 4,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
