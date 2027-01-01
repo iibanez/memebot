@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2027-01-01 14:45 UTC_
+_Actualizado: 2027-01-01 14:50 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$204.82** (+2.4%) |
+| **Valor total (equity)** | **$203.26** (+1.6%) |
 | Caja disponible | $186.30 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+6.30 |
@@ -14,7 +14,7 @@ _Actualizado: 2027-01-01 14:45 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [$LEANBOY](https://dexscreener.com/solana/bsxm5nedzdfv3cdpv9ak59fzx2c1sskf87r4gkx5c1ja) | $20.00 | $18.52 | -7.4% | 24 min |
+| [$LEANBOY](https://dexscreener.com/solana/bsxm5nedzdfv3cdpv9ak59fzx2c1sskf87r4gkx5c1ja) | $20.00 | $16.96 | -15.2% | 29 min |
 
 ## Últimas operaciones
 
