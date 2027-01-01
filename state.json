@@ -1,6 +1,21 @@
 {
-  "cash": 205.42386853688714,
-  "positions": {},
+  "cash": 185.42386853688714,
+  "positions": {
+    "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
+      "token": "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump",
+      "symbol": "$LEANBOY",
+      "entry_price": 0.0007467544515647946,
+      "qty": 26648.652657242725,
+      "cost_usd": 20.0,
+      "opened_at": 1798781493.4137414,
+      "peak_price": 0.0007426,
+      "url": "https://dexscreener.com/solana/bsxm5nedzdfv3cdpv9ak59fzx2c1sskf87r4gkx5c1ja",
+      "pair_address": "Bsxm5NEDzdFV3cdpv9Ak59Fzx2C1SSKf87R4gkx5c1Ja",
+      "mkt_entry_price": 0.0007426,
+      "last_checked": 1798781493.4137414,
+      "last_liquidity": 67287.11
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
