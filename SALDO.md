@@ -1,23 +1,26 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2027-01-01 03:30 UTC_
+_Actualizado: 2027-01-01 03:36 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$209.77** (+4.9%) |
-| Caja disponible | $209.77 |
+| **Valor total (equity)** | **$209.57** (+4.8%) |
+| Caja disponible | $189.77 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+9.77 |
 | Operaciones cerradas | 8 (ganadoras 6, perdedoras 2, win rate 75%) |
 
 ## Posiciones abiertas
 
-Ninguna.
+| Token | Invertido | Valor actual | PnL | Abierta hace |
+|---|---|---|---|---|
+| [SAM](https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp) | $20.00 | $19.80 | -1.0% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2027-01-01 03:36:01 | BUY | SAM | $20.0 |  | entry |
 | 2026-12-31 22:15:25 | SELL | Optimi | $21.9 | +1.90 (+9.5%) | trailing +12.0% |
 | 2026-12-31 22:11:38 | BUY | Optimi | $20.0 |  | entry |
 | 2026-12-31 02:30:37 | SELL | AINY | $15.66 | -4.34 (-21.7%) | stop loss -20.0% |
@@ -27,6 +30,5 @@ Ninguna.
 | 2026-12-30 10:45:30 | SELL | Max | $21.44 | +1.44 (+7.2%) | trailing +9.4% |
 | 2026-12-30 10:40:28 | SELL | AINN | $24.61 | +4.61 (+23.1%) | take profit +25.0% |
 | 2026-12-30 10:06:20 | BUY | Max | $20.0 |  | entry |
-| 2026-12-30 09:56:24 | BUY | AINN | $20.0 |  | entry |
 
 Historial completo: [trades.csv](trades.csv)
