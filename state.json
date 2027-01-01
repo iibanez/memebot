@@ -1,6 +1,21 @@
 {
-  "cash": 201.96379248331672,
-  "positions": {},
+  "cash": 181.96379248331672,
+  "positions": {
+    "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": {
+      "token": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
+      "symbol": "GG",
+      "entry_price": 0.00010396622533445421,
+      "qty": 191408.314921338,
+      "cost_usd": 20.0,
+      "opened_at": 1798818686.9026124,
+      "peak_price": 0.0001033,
+      "url": "https://dexscreener.com/solana/2lp6gh2gl4ez1minkr3p9arypmxjlq9pww96ttoy498q",
+      "pair_address": "2LP6Gh2gL4Ez1Minkr3P9arypMXJLq9pWW96ttoy498q",
+      "mkt_entry_price": 0.0001033,
+      "last_checked": 1798818686.9026124,
+      "last_liquidity": 27597.2
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
