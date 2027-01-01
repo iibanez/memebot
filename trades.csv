@@ -18,3 +18,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2027-01-01 03:36:01,BUY,SAM,EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE,0.0002501,20.0,,,entry
 2027-01-01 03:59:40,SELL,SAM,EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE,0.00020008000000000002,15.65,-4.35,-21.75,stop loss -20.0%
 2027-01-01 05:31:33,BUY,$LEANBOY,5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump,0.0007426,20.0,,,entry
+2027-01-01 05:35:18,SELL,$LEANBOY,5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump,0.0007917009645467976,20.87,0.87,4.37,trailing con hueco +6.6%

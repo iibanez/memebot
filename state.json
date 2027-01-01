@@ -1,21 +1,6 @@
 {
-  "cash": 185.42386853688714,
-  "positions": {
-    "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
-      "token": "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump",
-      "symbol": "$LEANBOY",
-      "entry_price": 0.0007467544515647946,
-      "qty": 26648.652657242725,
-      "cost_usd": 20.0,
-      "opened_at": 1798781493.4137414,
-      "peak_price": 0.0007426,
-      "url": "https://dexscreener.com/solana/bsxm5nedzdfv3cdpv9ak59fzx2c1sskf87r4gkx5c1ja",
-      "pair_address": "Bsxm5NEDzdFV3cdpv9Ak59Fzx2C1SSKf87R4gkx5c1Ja",
-      "mkt_entry_price": 0.0007426,
-      "last_checked": 1798781493.4137414,
-      "last_liquidity": 67287.11
-    }
-  },
+  "cash": 206.2987372427114,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -54,10 +39,11 @@
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
     "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798753888.068678,
     "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267,
-    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806
+    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806,
+    "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": 1798781718.9955704
   },
-  "realized_pnl": 5.42386853688717,
-  "wins": 6,
+  "realized_pnl": 6.298737242711429,
+  "wins": 7,
   "losses": 3,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
