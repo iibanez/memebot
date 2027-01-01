@@ -1,21 +1,6 @@
 {
-  "cash": 189.77321815440737,
-  "positions": {
-    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": {
-      "token": "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE",
-      "symbol": "SAM",
-      "entry_price": 0.0002516185811403685,
-      "qty": 79087.95888527222,
-      "cost_usd": 20.0,
-      "opened_at": 1798774561.962832,
-      "peak_price": 0.0002597175329243823,
-      "url": "https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp",
-      "pair_address": "C2RqLk5rsfWT9Wj5vrmmUS5NcFFaEedT1dTTtEQh3JWP",
-      "mkt_entry_price": 0.0002501,
-      "last_checked": 1798775719.1454751,
-      "last_liquidity": 34993.3
-    }
-  },
+  "cash": 205.42386853688714,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -53,14 +38,16 @@
     "HTXXNGjyhNLnvzeqWE3G32aKKja6La37dYYWnewspump": 1798680092.464903,
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
     "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798753888.068678,
-    "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267
+    "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267,
+    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806
   },
-  "realized_pnl": 9.77321815440741,
+  "realized_pnl": 5.42386853688717,
   "wins": 6,
-  "losses": 2,
+  "losses": 3,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
-    "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197
+    "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
+    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806
   },
   "judge_skip_until": {
     "CFdRm7hZ3acJfnn7goZ5mLx6hmafWgyzRur4hGJcpump": 1798543052.3038285,
