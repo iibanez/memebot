@@ -1,6 +1,21 @@
 {
-  "cash": 224.14982096135788,
-  "positions": {},
+  "cash": 204.14982096135788,
+  "positions": {
+    "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": {
+      "token": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "symbol": "DIABLO",
+      "entry_price": 0.00023597746903418452,
+      "qty": 84330.08490788253,
+      "cost_usd": 20.0,
+      "opened_at": 1798868495.4269993,
+      "peak_price": 0.0002346,
+      "url": "https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym",
+      "pair_address": "6J5kchnaKiLM8b7ZQe8HZ71io2jG3XTzFC7ZP3YUrxYm",
+      "mkt_entry_price": 0.0002346,
+      "last_checked": 1798868495.4269993,
+      "last_liquidity": 45894.48
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
