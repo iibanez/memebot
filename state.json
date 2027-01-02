@@ -8,12 +8,12 @@
       "qty": 35308.10135609995,
       "cost_usd": 20.0,
       "opened_at": 1798902117.7420168,
-      "peak_price": 0.0005605,
+      "peak_price": 0.0005892877653490911,
       "url": "https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym",
       "pair_address": "6J5kchnaKiLM8b7ZQe8HZ71io2jG3XTzFC7ZP3YUrxYm",
       "mkt_entry_price": 0.0005605,
-      "last_checked": 1798902117.7420168,
-      "last_liquidity": 72903.89
+      "last_checked": 1798902318.6305237,
+      "last_liquidity": 72652.25
     }
   },
   "cooldown": {
@@ -61,7 +61,8 @@
     "FZXd8D9hZye3SvxH9hGoGM5fakwUCgfcXc2DJbcvpnf5": 1798833684.805646,
     "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump": 1798901760.0997384,
     "BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": 1798846271.545042,
-    "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": 1798879224.1636455
+    "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": 1798879224.1636455,
+    "2MorrwUZmQAm6Kdf9xoNuxQSWHtAQtHnAR3rEjCrpump": 1798902376.562106
   },
   "realized_pnl": 24.414363988155603,
   "wins": 9,
