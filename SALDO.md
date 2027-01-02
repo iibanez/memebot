@@ -1,11 +1,11 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2027-01-02 07:30 UTC_
+_Actualizado: 2027-01-02 07:36 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$224.41** (+12.2%) |
-| Caja disponible | $204.15 |
+| **Valor total (equity)** | **$223.92** (+12.0%) |
+| Caja disponible | $184.15 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+24.15 |
 | Operaciones cerradas | 12 (ganadoras 8, perdedoras 4, win rate 67%) |
@@ -14,12 +14,14 @@ _Actualizado: 2027-01-02 07:30 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [DIABLO](https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym) | $20.00 | $20.26 | +1.3% | 109 min |
+| [DIABLO](https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym) | $20.00 | $19.29 | -3.6% | 115 min |
+| [SAM](https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp) | $20.00 | $20.48 | +2.4% | 0 min |
 
 ## Últimas operaciones
 
 | Hora (UTC) | Lado | Token | USD | PnL | Motivo |
 |---|---|---|---|---|---|
+| 2027-01-02 07:36:06 | BUY | SAM | $20.0 |  | entry |
 | 2027-01-02 05:41:35 | BUY | DIABLO | $20.0 |  | entry |
 | 2027-01-01 16:10:23 | SELL | GG | $42.19 | +22.19 (+110.9%) | take profit +114.4% |
 | 2027-01-01 15:51:26 | BUY | GG | $20.0 |  | entry |
@@ -29,6 +31,5 @@ _Actualizado: 2027-01-02 07:30 UTC_
 | 2027-01-01 05:31:33 | BUY | $LEANBOY | $20.0 |  | entry |
 | 2027-01-01 03:59:40 | SELL | SAM | $15.65 | -4.35 (-21.8%) | stop loss -20.0% |
 | 2027-01-01 03:36:01 | BUY | SAM | $20.0 |  | entry |
-| 2026-12-31 22:15:25 | SELL | Optimi | $21.9 | +1.90 (+9.5%) | trailing +12.0% |
 
 Historial completo: [trades.csv](trades.csv)
