@@ -1,5 +1,5 @@
 {
-  "cash": 184.14982096135788,
+  "cash": 199.80821557591523,
   "positions": {
     "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": {
       "token": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -12,22 +12,8 @@
       "url": "https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym",
       "pair_address": "6J5kchnaKiLM8b7ZQe8HZ71io2jG3XTzFC7ZP3YUrxYm",
       "mkt_entry_price": 0.0002346,
-      "last_checked": 1798878318.4826767,
-      "last_liquidity": 44127.05
-    },
-    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": {
-      "token": "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE",
-      "symbol": "SAM",
-      "entry_price": 0.00038895361960403517,
-      "qty": 51162.91248364963,
-      "cost_usd": 20.0,
-      "opened_at": 1798875366.2758644,
-      "peak_price": 0.00039092696442339037,
-      "url": "https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp",
-      "pair_address": "C2RqLk5rsfWT9Wj5vrmmUS5NcFFaEedT1dTTtEQh3JWP",
-      "mkt_entry_price": 0.0003867,
-      "last_checked": 1798878318.4826767,
-      "last_liquidity": 45939.95
+      "last_checked": 1798878436.334864,
+      "last_liquidity": 44165.09
     }
   },
   "cooldown": {
@@ -68,7 +54,7 @@
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
     "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798753888.068678,
     "DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": 1798755325.989267,
-    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806,
+    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798878436.334864,
     "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": 1798816224.7490475,
     "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": 1798789263.589856,
     "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": 1798819823.5483778,
@@ -76,13 +62,13 @@
     "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump": 1798840564.7054188,
     "BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": 1798846271.545042
   },
-  "realized_pnl": 24.149820961357882,
+  "realized_pnl": 19.808215575915238,
   "wins": 8,
-  "losses": 4,
+  "losses": 5,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
-    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798775980.0067806,
+    "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798878436.334864,
     "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": 1798816224.7490475
   },
   "judge_skip_until": {
