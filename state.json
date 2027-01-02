@@ -12,8 +12,8 @@
       "url": "https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym",
       "pair_address": "6J5kchnaKiLM8b7ZQe8HZ71io2jG3XTzFC7ZP3YUrxYm",
       "mkt_entry_price": 0.0002346,
-      "last_checked": 1798877423.9865909,
-      "last_liquidity": 44976.42
+      "last_checked": 1798877723.1976967,
+      "last_liquidity": 43472.06
     },
     "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": {
       "token": "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE",
@@ -26,8 +26,8 @@
       "url": "https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp",
       "pair_address": "C2RqLk5rsfWT9Wj5vrmmUS5NcFFaEedT1dTTtEQh3JWP",
       "mkt_entry_price": 0.0003867,
-      "last_checked": 1798877423.9865909,
-      "last_liquidity": 45140.35
+      "last_checked": 1798877723.1976967,
+      "last_liquidity": 44531.83
     }
   },
   "cooldown": {

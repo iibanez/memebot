@@ -1,10 +1,10 @@
 # Saldo (paper trading — dinero ficticio)
 
-_Actualizado: 2027-01-02 08:10 UTC_
+_Actualizado: 2027-01-02 08:15 UTC_
 
 | | |
 |---|---|
-| **Valor total (equity)** | **$220.53** (+10.3%) |
+| **Valor total (equity)** | **$218.90** (+9.5%) |
 | Caja disponible | $184.15 |
 | Saldo inicial | $200.00 |
 | PnL realizado | $+24.15 |
@@ -14,8 +14,8 @@ _Actualizado: 2027-01-02 08:10 UTC_
 
 | Token | Invertido | Valor actual | PnL | Abierta hace |
 |---|---|---|---|---|
-| [DIABLO](https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym) | $20.00 | $19.08 | -4.6% | 149 min |
-| [SAM](https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp) | $20.00 | $17.31 | -13.5% | 34 min |
+| [DIABLO](https://dexscreener.com/solana/6j5kchnakilm8b7zqe8hz71io2jg3xtzfc7zp3yurxym) | $20.00 | $17.88 | -10.6% | 154 min |
+| [SAM](https://dexscreener.com/solana/c2rqlk5rsfwt9wj5vrmmus5ncffaeedt1dttteqh3jwp) | $20.00 | $16.87 | -15.6% | 39 min |
 
 ## Últimas operaciones
 
