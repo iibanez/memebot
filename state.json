@@ -1,6 +1,21 @@
 {
-  "cash": 218.30717352735152,
-  "positions": {},
+  "cash": 198.30717352735152,
+  "positions": {
+    "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump": {
+      "token": "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump",
+      "symbol": "League",
+      "entry_price": 0.0001691979139544855,
+      "qty": 117613.74318925191,
+      "cost_usd": 20.0,
+      "opened_at": 1798911674.9458222,
+      "peak_price": 0.0001681,
+      "url": "https://dexscreener.com/solana/3p8sbjd4dfhacex3agzsxyssnrystw6e4c9wmbeolypg",
+      "pair_address": "3P8sbJD4DFhACEx3AGZsXyssNrYStW6E4c9wMBEoLYPg",
+      "mkt_entry_price": 0.0001681,
+      "last_checked": 1798911674.9458222,
+      "last_liquidity": 26121.35
+    }
+  },
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
