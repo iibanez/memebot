@@ -1,21 +1,6 @@
 {
-  "cash": 198.30717352735152,
-  "positions": {
-    "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump": {
-      "token": "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump",
-      "symbol": "League",
-      "entry_price": 0.0001691979139544855,
-      "qty": 117613.74318925191,
-      "cost_usd": 20.0,
-      "opened_at": 1798911674.9458222,
-      "peak_price": 0.0001824462155492839,
-      "url": "https://dexscreener.com/solana/3p8sbjd4dfhacex3agzsxyssnrystw6e4c9wmbeolypg",
-      "pair_address": "3P8sbJD4DFhACEx3AGZsXyssNrYStW6E4c9wMBEoLYPg",
-      "mkt_entry_price": 0.0001681,
-      "last_checked": 1798911924.3969522,
-      "last_liquidity": 24512.29
-    }
-  },
+  "cash": 213.9459061786944,
+  "positions": {},
   "cooldown": {
     "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump": 1798469459.1857123,
     "DJNX6xDKPEfCcCcRTh5GFsdAsurBnH3KuYxNPMpcpump": 1798469747.1435673,
@@ -62,17 +47,19 @@
     "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump": 1798901760.0997384,
     "BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": 1798846271.545042,
     "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": 1798908623.6771257,
-    "2MorrwUZmQAm6Kdf9xoNuxQSWHtAQtHnAR3rEjCrpump": 1798902376.562106
+    "2MorrwUZmQAm6Kdf9xoNuxQSWHtAQtHnAR3rEjCrpump": 1798902376.562106,
+    "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump": 1798912223.522398
   },
-  "realized_pnl": 18.307173527351516,
+  "realized_pnl": 13.945906178694385,
   "wins": 9,
-  "losses": 6,
+  "losses": 7,
   "loss_cooldown": {
     "BWrLS6oLNidj8i8Sm8KgcuEBYRJ8kS3LyYELwGBR37xq": 1798565125.019215,
     "HN5rbcJgAzAYsB1SXeNmxuL9CbobKyS8SzuUJfYipump": 1798684237.4657197,
     "EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": 1798878436.334864,
     "5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": 1798816224.7490475,
-    "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": 1798908623.6771257
+    "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": 1798908623.6771257,
+    "G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump": 1798912223.522398
   },
   "judge_skip_until": {
     "CFdRm7hZ3acJfnn7goZ5mLx6hmafWgyzRur4hGJcpump": 1798543052.3038285,

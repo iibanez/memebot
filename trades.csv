@@ -30,3 +30,4 @@ time,side,symbol,token,price,usd,pnl_usd,pnl_pct,reason
 2027-01-02 15:01:57,BUY,DIABLO,A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump,0.0005605,20.0,,,entry
 2027-01-02 16:50:23,SELL,DIABLO,A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump,0.0003976201657505937,13.89,-6.11,-30.54,stop loss con hueco -29.1%
 2027-01-02 17:41:14,BUY,League,G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump,0.0001681,20.0,,,entry
+2027-01-02 17:50:23,SELL,League,G38J8gR3v4Ar7iuR6AmWyNoz4uX2Rkouzea5HDSzpump,0.00013448,15.64,-4.36,-21.81,stop loss -20.0%
